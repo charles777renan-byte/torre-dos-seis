@@ -21,7 +21,7 @@ export class MantoDoNinho extends PecaRara {
     const { estado, atributos, jogador } = cena;
     if (this.t > 0 || this.espera > 0 || estado.vida <= 0 || estado.vida > atributos.vidaMax * d.limite) return;
     this.t = d.dura;
-    this.espera = d.espera;
+    this.espera = this.combina ? d.esperaCurta : d.espera;
     this.giro = 0;
     jogador.invulneravel = max(jogador.invulneravel, 0.2);
     jogador.ferido = 0;
@@ -92,7 +92,7 @@ export class LuvasDoOutroLado extends PecaRara {
     this.tique = 0;
     this.x = this.y = 0;
     this.outro = { x: 0, y: 0 };
-    this.espelho = this.imagem('espelho_chao', 12.25);
+    this.espelho = this.imagem('espelho_chao', 11.62);
     this.copia = cena.add.image(0, 0, cena.folha ?? 'arte', cena.quadro?.('parada_0') ?? 0).setDepth(19.8).setTint(VIDRO).setAlpha(0.9).setVisible(false);
     this.luz = cena.add.graphics().setDepth(12.15);
   }
@@ -102,7 +102,7 @@ export class LuvasDoOutroLado extends PecaRara {
     const m = hypot(jogador.dir.x, jogador.dir.y);
     this.x = jogador.x + (m ? jogador.dir.x / m : jogador.olhar) * d.frente;
     this.y = jogador.y + (m ? jogador.dir.y / m : 0) * d.frente;
-    this.t = d.dura;
+    this.t = this.combina ? d.duraMais : d.dura;
     this.tique = 0.15;
     this.espera = d.espera;
     this.refletir();
@@ -184,7 +184,7 @@ export class CajadoDaGoela extends PecaRara {
     this.t = -1;
     this.mordeu = false;
     this.x = this.y = 0;
-    this.sprite = this.imagem('goela', 12.35);
+    this.sprite = this.imagem('goela', 11.64);
   }
 
   procurar() {
@@ -225,7 +225,7 @@ export class CajadoDaGoela extends PecaRara {
     const raio = d.raio * cena.atuais.area;
     const alvos = this.juntar((fn) => cena.horda.noCirculo(x, y, raio, fn));
     alvos.sort((a, b) => hypot(a.x - x, a.y - y) - hypot(b.x - x, b.y - y));
-    let cabem = d.quantos;
+    let cabem = this.combina ? d.cabemMais : d.quantos;
     for (const e of alvos) {
       const comum = !e.elite && !e.tipo.chefe;
       if (comum && cabem > 0) { cabem--; cena.danificar(e, max(dano, e.vidaMax * 1.2), 'peca_goela', x, y, 0); } else cena.danificar(e, dano, 'peca_goela', x, y, 90);
@@ -242,8 +242,8 @@ export class CajadoDaGoela extends PecaRara {
   desenhar() {
     const { sprite, d } = this;
     if (this.t < 0) { if (sprite.visible !== false) sprite.setVisible(false); return; }
-    // Três quadros de chão rachando, um salto, a mordida e a volta para baixo.
+    // Abaixo da camada das magias: com a tela cheia, o contraste as deixa transparentes, e ela é um corpo. Três quadros de chão rachando, um salto, a mordida e a volta para baixo.
     const q = this.t < d.aviso ? floor((this.t / d.aviso) * 3) : 3 + floor(((this.t - d.aviso) / (d.dura - d.aviso)) * (QUADROS_DA_GOELA - 3));
-    sprite.setPosition(round(this.x), round(this.y) - 22).setFrame(min(QUADROS_DA_GOELA - 1, q)).setScale(max(1, this.cena.atuais.area)).setDepth(this.t < d.aviso ? 9.3 : 12.35).setVisible(true);
+    sprite.setPosition(round(this.x), round(this.y) - 22).setFrame(min(QUADROS_DA_GOELA - 1, q)).setScale(max(1, this.cena.atuais.area)).setDepth(this.t < d.aviso ? 9.3 : 11.64).setVisible(true);
   }
 }

@@ -106,16 +106,18 @@ export class MantoDaHoraParada extends PecaRara {
     if (this.pinta <= 0 && folego >= d.dura) return;
     // Doze horas em volta dos pés: as acesas são o tempo que ainda dá para segurar.
     const x = round(jogador.x);
-    const y = round(jogador.y + 6);
+    const y = round(jogador.y + 4);
     const acesas = Math.ceil((folego / d.dura) * HORAS);
-    const r = 24 + 10 * this.pinta;
+    const r = 38 + 14 * this.pinta;
+    const alto = 0.56; // o mostrador deitado no chão
+    if (this.pinta > 0) g.lineStyle(3, CEU, 1).strokeEllipse(x, y, r * 2 + 14, (r * 2 + 14) * alto).lineStyle(1, PONTEIRO, 1).strokeEllipse(x, y, r * 2 + 14, (r * 2 + 14) * alto);
     for (let i = 0; i < HORAS; i++) {
       const a = (i / HORAS) * TAU - PI / 2;
-      const grande = i % 3 === 0 ? 4 : 3;
-      g.fillStyle(i < acesas ? PONTEIRO : APAGADA, i < acesas ? 1 : 0.7).fillRect(round(x + cos(a) * r) - 1, round(y + sin(a) * r * 0.5) - 1, grande, grande);
+      const m = i % 3 === 0 ? 3 : 2;
+      g.fillStyle(i < acesas ? PONTEIRO : APAGADA, i < acesas ? 1 : 0.8).fillRect(round(x + cos(a) * r) - m, round(y + sin(a) * r * alto) - m, m * 2, m * 2);
     }
     if (this.pinta <= 0) return;
     const a = (1 - folego / d.dura) * TAU - PI / 2;
-    g.lineStyle(2, PONTEIRO, 1).lineBetween(x, y, x + cos(a) * r * 0.75, y + sin(a) * r * 0.38);
+    g.lineStyle(3, PONTEIRO, 1).lineBetween(x, y, x + cos(a) * r * 0.82, y + sin(a) * r * 0.82 * alto);
   }
 }

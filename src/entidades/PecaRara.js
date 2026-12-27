@@ -13,6 +13,8 @@ export class PecaRara {
 
   /** { forca, segunda } da peça agora: a Mítica cresce com os guardiões. */
   get dom() { return this.dons.efeitos[this.id]; }
+  /** Cada Única tem uma fusão que combina com ela. */
+  get combina() { return Boolean(this.cena.estado.poderes[this.d.fusao]); }
   get dano() { return this.dons.dano(this.id); }
 
   imagem(textura, camada, quadro = 0) { return this.cena.add.image(0, 0, textura, quadro).setDepth(camada).setVisible(false); }

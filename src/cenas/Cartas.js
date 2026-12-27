@@ -564,8 +564,8 @@ export class Cartas extends Phaser.Scene {
     const g = this.add.graphics();
     ret(g, x, y, l, a, PEDRA.funda, 0.8);
     this.lados.push(g);
-    let yt = y + 3;
-    const frase = (t, cor) => { for (const s of quebrar(t, l - 16)) { this.lados.push(texto(this, x + 8, yt, s, { cor })); yt += 11; } };
+    const linhas = [];
+    const frase = (t, cor) => { for (const s of quebrar(t, l - 16)) linhas.push([s, cor]); };
     const { espaco, dono } = MODELOS[peca.modelo];
     const { heroi } = this.jogo.estado;
     const veste = equipadas(carregar().colecao, heroi);
@@ -574,6 +574,9 @@ export class Cartas extends Phaser.Scene {
     this.lado.setText(dono ? `Com ela: ${descreverConjunto(heroi, conjuntoDe([...veste.filter((q) => MODELOS[q.modelo].espaco !== espaco), peca])).conta}` : '');
     if (this.cartas.length > 1) frase(atual ? `Com você agora: ${MODELOS[atual.modelo].nome}, ${descreverPeca(atual).selo}` : 'Nada equipado neste espaço', PEDRA.fraco);
     for (const dom of descreverPeca(peca).dons) frase(dom.texto, RARIDADES[peca.raridade].cor);
+    // As Míticas de nascença têm mais a dizer: as linhas se juntam um pouco para caber na caixa.
+    const passo = Math.min(11, Math.floor((a - 1) / linhas.length));
+    linhas.forEach(([s, cor], i) => this.lados.push(texto(this, x + 8, y + (passo < 11 ? 0 : 3) + i * passo, s, { cor })));
   }
 
   /** Marca ou solta, como alvo, a fusão que a carta em foco mostra primeiro. */

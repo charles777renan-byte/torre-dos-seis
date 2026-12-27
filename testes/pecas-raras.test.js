@@ -243,6 +243,19 @@ test('Fome de Pedra: engole até dez comuns; elites e chefes só levam a mordida
   assert.equal(de(vazio, 'goela').length, 0, 'um só não vale a fome dela');
 });
 
+test('cada Única combina com uma fusão', async () => {
+  const { FUSOES } = await import('../src/dados/fusoes.js');
+  for (const id of ['ninho', 'outroLado', 'goela']) assert.ok(EFEITOS[id].texto.includes(FUSOES[EFEITOS[id].fusao].nome), id);
+  const p = palco('goela'); p.estado.poderes = { vazio: 1 };
+  for (let i = 0; i < 20; i++) p.por(i, 0, { vida: 5000, vidaMax: 5000 });
+  p.andar(EFEITOS.goela.espera / 2 + 1);
+  assert.equal(p.cena.horda.lista.filter((e) => !e.vivo).length, 16);
+  const n = palco('ninho'); n.estado.poderes = { brasaEterna: 1 }; n.estado.vida = 20; n.dons.aoSofrer({});
+  assert.equal(n.dons.raras.ninho.espera, 40);
+  const l = palco('outroLado'); l.estado.poderes = { prisma: 1 }; l.andar(4.1);
+  assert.ok(l.dons.raras.outroLado.t > 8.5);
+});
+
 test('Nome Emprestado: vem uma magia que você não tem, e ela vai embora', () => {
   const p = palco('milNomes');
   const d = EFEITOS.milNomes;
@@ -266,7 +279,7 @@ test('Hora Parada: parar segura o tempo por três segundos, e correr devolve o f
   perto(p.dons.pressa, 1 / d.ritmo);
 });
 
-test('Duas Escolhas: a cada cinco cartas, uma recusada que ainda cabe vem junto', () => {
+test('Duas Escolhas: a cada quatro cartas, uma recusada que ainda cabe vem junto', () => {
   const e = criarEstado();
   e.equipamento = q.bonusDe([peca('outraMao')]);
   e.poderes = { fogo: 1, gelo: 1, raio: 1, vento: 1 };
