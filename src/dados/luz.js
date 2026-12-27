@@ -25,6 +25,16 @@ export const LUZ_DO_ANDAR = {
   vulcao: { borda: 0x704458, halo: 0xff8038 },
 };
 
+/** No evento a luz cede o lugar: o mundo dele já tem cor e bordas próprias. escuro: quanto sobra do escuro. claro: quanto sobra da luz em volta de você. */
+export const LUZ_DO_EVENTO = {
+  lua: { borda: 0xa8506c, halo: 0xff9070, escuro: 0.5, claro: 0.9 },
+  nevasca: { borda: 0xa0b4e0, halo: 0xe0ecff, escuro: 0.15, claro: 0.35 },
+  tempestade: { borda: 0x5c74b8, halo: 0xc8d8ff, escuro: 0.55, claro: 0.7 },
+  fendas: { borda: 0x7c5cb8, halo: 0xd8b0ff, escuro: 0.45, claro: 0.8 },
+  degelo: { borda: 0x7ca4c8, halo: 0xd8f0ff, escuro: 0.4, claro: 0.7 },
+  erupcao: { borda: 0x985050, halo: 0xff9048, escuro: 0.6, claro: 0.9 },
+};
+
 /** Enfeites que têm luz própria. */
 export const ACESOS = {
   braseiro: 0xffa040, velas: 0xffc070, cogumelos: 0x40e8d0, lampiao: 0xffb050, cristaisDaMina: 0x60a8ff, pedraComBrasa: 0xff8030, lavaEscorrida: 0xff7028,
