@@ -1,11 +1,11 @@
 // Efeitos das peças que são só de um herói, em tons chapados e soltos do corpo, para servirem com qualquer roupa.
 import { PALETA as P } from './paleta.js';
-import { folha, corte } from './efeitosDePoder.js';
+import { folha, rastro } from './efeitosDePoder.js';
 import { gerarEfeitosDeSetsu } from './efeitosDeSetsu.js';
 
 export function gerarEfeitosDePecas(cena) {
-  corte(cena, 'arco_sol', 1.15, [P.w, P.G, P.y, P.f]);
-  corte(cena, 'arco_lamina', 1.6, [P.w, P.G, P.F, P.f]);
+  rastro(cena, 'arco_sol', 1.15, ['#ffffff', '#fff6c0', '#ffe070', '#f4a838', '#a8601c']);
+  rastro(cena, 'arco_lamina', 1.6, ['#ffffff', '#fff0a0', '#ff9a3c', '#f0582c', '#981c1c']);
 
   // Lâmina de fogo presa ao cajado, apontada para a direita: fio reto embaixo, chama em cima.
   folha(cena, 'lamina_sol', 4, 66, 28, (q, dx, dy) => {

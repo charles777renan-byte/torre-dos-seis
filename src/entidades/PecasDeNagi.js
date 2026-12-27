@@ -90,7 +90,9 @@ export class PecasDeNagi extends PecasDoHeroi {
     const raio = golpe.n.raio * atributos.area;
     const lado = ++this.chutes % 2;
     if (!cena.especial?.correndo) jogador.posar(`desliza_${lado}`, 0.3);
-    efeitos.anim(this.arco, 6, x, y, { escala: raio / 60, angulo: this.chutes * 2.1, espelhar: lado === 1, duracao: 0.24, seguir: jogador });
+    const giro = { escala: raio / 60, angulo: this.chutes * 2.1, espelhar: lado === 1 };
+    efeitos.anim(this.arco, 6, x, y, { ...giro, duracao: 0.24, seguir: jogador });
+    golpe.riscar('giro_vento', x, y, giro);
     const dano = golpe.forca(golpe.n.dano) * d.parte[golpe.grau - 1];
     horda.noCirculo(x, y, raio, (e) => cena.danificar(e, dano, GOLPE, x, y, d.empurrao));
     tocar('chute', jogador);

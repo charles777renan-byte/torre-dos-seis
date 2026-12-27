@@ -53,6 +53,7 @@ export class MarteloDeGeada extends Golpe {
     const x = jogador.x + lado * dados.adiante;
     const y = jogador.y + Math.sin(angulo) * dados.adiante * 0.8;
     const raio = n.raio * atributos.area;
+    this.riscar('arco_martelo', jogador.x, jogador.y, { escala: this.alcance(atributos) / 72, angulo, espelhar: Math.cos(angulo) < 0 });
     efeitos.anim('martelada_gelo', 6, x, y + 4, { escala: raio / 44, duracao: 0.36, camada: 9 });
     efeitos.fagulhas('gelo', 6 + this.grau * 2, x, y, 100);
     efeitos.coice(angulo, 3);
