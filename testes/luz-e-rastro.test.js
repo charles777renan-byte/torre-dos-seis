@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { ANDARES } from '../src/dados/andares/index.js';
 import { CONTRASTE } from '../src/dados/contraste.js';
 import { GOLPES } from '../src/dados/golpes.js';
-import { ACESOS, DEITADOS, LUZ, LUZ_DO_ANDAR } from '../src/dados/luz.js';
+import { ACESOS, DEITADOS, LUZ, LUZ_DO_ANDAR, LUZ_DO_EVENTO } from '../src/dados/luz.js';
+import { EVENTOS } from '../src/dados/eventos.js';
 import { ENFEITES_DO_ANDAR } from '../src/arte/enfeites.js';
 
 globalThis.Phaser ??= {};
@@ -85,6 +86,28 @@ test('enfeite aceso brilha, enfeite deitado não faz sombra, e a troca de andar 
   assert.deepEqual(visiveis(c.luz.acesos).map((s) => s.tint), [ACESOS.braseiro]);
   c.cenario.andar = 'minas'; c.luz.desenhar(0);
   assert.equal(c.luz.escuros[0].tint, LUZ_DO_ANDAR.minas.borda);
+});
+
+test('no evento a luz cede o lugar aos poucos, toma a cor dele e depois volta', () => {
+  assert.deepEqual(Object.keys(LUZ_DO_EVENTO).sort(), Object.keys(EVENTOS).sort(), 'evento novo precisa da sua linha');
+  const c = cena();
+  const forcas = [];
+  for (const forca of [0, 0.5, 1]) { c.mundo = { agora: { id: 'nevasca', forca } }; c.luz.desenhar(0); forcas.push(c.luz.escuros[0].alpha); }
+  assert.ok(forcas[0] === 1 && forcas[0] > forcas[1] && forcas[1] > forcas[2]);
+  assert.ok(Math.abs(forcas[2] - LUZ_DO_EVENTO.nevasca.escuro) < 1e-9);
+  assert.equal(c.luz.escuros[0].tint, LUZ_DO_EVENTO.nevasca.borda);
+  c.mundo.agora = null; c.luz.desenhar(0);
+  assert.deepEqual([c.luz.escuros[0].alpha, c.luz.escuros[0].tint, c.luz.halo.alpha], [1, LUZ_DO_ANDAR.masmorra.borda, LUZ.halo.forca]);
+});
+
+test('na queda do guardião o escuro sai de cima dos corpos e volta no fim', () => {
+  const c = cena();
+  c.luz.desenhar(0);
+  assert.equal(c.luz.escuros[1].alpha, LUZ.parteDosCorpos);
+  c.desfecho = { ativo: true, t: 0.6 }; c.luz.desenhar(0);
+  assert.deepEqual([c.luz.escuros[1].alpha, c.luz.escuros[0].alpha], [0, 1]);
+  c.desfecho = { ativo: false, t: -1 }; c.luz.desenhar(0);
+  assert.equal(c.luz.escuros[1].alpha, LUZ.parteDosCorpos);
 });
 
 function luta() {

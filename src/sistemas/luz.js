@@ -1,4 +1,6 @@
-import { ACESOS, DEITADOS, LUZ, LUZ_DO_ANDAR } from '../dados/luz.js';
+import { ACESOS, DEITADOS, LUZ, LUZ_DO_ANDAR, LUZ_DO_EVENTO } from '../dados/luz.js';
+import { DESFECHO } from '../dados/impacto.js';
+import { misturarCor } from './geometria.js';
 import { SOMBRAS } from '../arte/luz.js';
 import { caixaDe } from './restos.js';
 import { TELA } from './tela.js';
@@ -22,6 +24,9 @@ export class Luz {
     this.doChao = cena.cenario.enfeites.map(() => cena.add.image(0, 0, 'sombra_no_chao', 0).setDepth(-5.5).setAlpha(LUZ.sombra.forca).setVisible(false));
     this.acesos = Array.from({ length: LUZ.aceso.maximo }, () => cena.add.image(0, 0, 'luz_redonda').setDepth(LUZ.aceso.camada).setBlendMode(ADD).setScale(LUZ.aceso.escala).setVisible(false));
     this.andar = this.coluna = this.linha = this.versao = null;
+    this.clima = null; // o andar, o evento e a força dele que as cores de agora mostram
+    this.claro = 1; // quanto sobra das luzes do cenário
+    this.sobra = 1; // quanto sobra do escuro
   }
 
   desenhar(tempo) {
@@ -32,19 +37,40 @@ export class Luz {
     for (const e of this.escuros) e.setPosition(x, y);
     this.halo.setPosition(Math.round(jogador.x), Math.round(jogador.y));
     this.arrumarChao();
-    this.acesos.forEach((a, i) => { if (a.visible) a.setAlpha(LUZ.aceso.forca * (0.88 + Math.sin(tempo * 2.6 + i * 1.9) * 0.12)); });
+    this.temperar();
+    this.escuros[1].setAlpha(this.sobra * LUZ.parteDosCorpos * (1 - this.queda()));
+    this.acesos.forEach((a, i) => { if (a.visible) a.setAlpha(LUZ.aceso.forca * this.claro * (0.88 + Math.sin(tempo * 2.6 + i * 1.9) * 0.12)); });
     this.sombrear();
+  }
+
+  /** 0 a 1: na queda do guardião o escuro sai de cima dos corpos, para não apagar os raios nem o clarão dela. */
+  queda() {
+    const { desfecho } = this.cena;
+    return desfecho?.ativo ? Math.max(0, Math.min(1, desfecho.t * 5, (DESFECHO.fim - desfecho.t) * 4)) : 0;
+  }
+
+  /** As cores do andar, que passam às do evento conforme ele chega e voltam quando ele vai. */
+  temperar() {
+    const { cenario, mundo } = this.cena;
+    const agora = mundo?.agora;
+    const evento = LUZ_DO_EVENTO[agora?.id];
+    const f = evento ? Math.round(agora.forca * 20) / 20 : 0;
+    const clima = `${cenario.andar} ${f ? agora.id : ''} ${f}`;
+    if (clima === this.clima) return;
+    this.clima = clima;
+    const { borda, halo } = LUZ_DO_ANDAR[cenario.andar] ?? LUZ_DO_ANDAR.masmorra;
+    const { borda: outra, halo: outro, escuro, claro } = evento ?? { borda, halo, escuro: 1, claro: 1 };
+    this.sobra = 1 - (1 - escuro) * f;
+    this.claro = 1 - (1 - claro) * f;
+    for (const e of this.escuros) e.setTint(misturarCor(borda, outra, f));
+    this.escuros[0].setAlpha(this.sobra);
+    this.halo.setTint(misturarCor(halo, outro, f)).setAlpha(LUZ.halo.forca * this.claro);
   }
 
   /** Os enfeites só mudam quando a tela anda uma casa. */
   arrumarChao() {
     const { cena: { cenario } } = this;
     if (cenario.andar === this.andar && cenario.coluna === this.coluna && cenario.linha === this.linha && cenario.versao === this.versao) return;
-    if (cenario.andar !== this.andar) {
-      const { borda, halo } = LUZ_DO_ANDAR[cenario.andar] ?? LUZ_DO_ANDAR.masmorra;
-      for (const e of this.escuros) e.setTint(borda);
-      this.halo.setTint(halo);
-    }
     this.andar = cenario.andar; this.coluna = cenario.coluna; this.linha = cenario.linha; this.versao = cenario.versao;
     let n = 0;
     cenario.enfeites.forEach((e, i) => {
