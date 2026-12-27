@@ -474,7 +474,7 @@ export class Jogo extends Phaser.Scene {
     if (estado.vida <= 0) { this.morrer(); return; }
     this.pulsar(dt);
     this.niveisPendentes += subiu;
-    if (subiu > 0) this.reliquias.aoSubir();
+    if (subiu > 0) { this.reliquias.aoSubir(); this.dons.aoSubirDeNivel(); }
     this.resolverNiveis();
     if (this.temEscolha && !this.decidindo) this.abrirCartas();
   }

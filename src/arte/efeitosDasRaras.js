@@ -55,6 +55,26 @@ function estrelaCai(cena) {
   });
 }
 
+/** Onda que nasce em você: um anel de cristais apontados para fora, com o miolo que se abre. */
+function ondaDoSaber(cena) {
+  const RAIO = [26, 52, 74, 88, 95, 96, 96];
+  folha(cena, 'onda_do_saber', 7, 200, 200, (q, dx, dy) => {
+    const R = RAIO[q];
+    const d = hypot(dx, dy);
+    if (d > R) return null;
+    const a = atan2(dy, dx) / TAU + 0.5 + q * 0.012;
+    const n = 20;
+    const u = abs(((a * n) % 1) - 0.5) * 2; // 0 no eixo de cada cristal, 1 entre dois
+    const largo = [18, 24, 26, 24, 19, 13, 7][q];
+    const k = (R - d) / largo; // 0 na ponta, 1 no pé
+    if (q > 4 && (floor(a * n) + q) % 3 === 0) return null; // no fim, o anel se parte
+    if (k <= 1 && u < 0.18 + k * 0.72) return u < 0.2 && k > 0.2 ? '#ffffff' : u < 0.5 ? '#aef7ff' : '#4ae0e8';
+    if (k > 1 && k < 1.16) return '#1f8ea8';
+    const dentro = R - largo - 9 - q * 2;
+    return q < 5 && d < dentro && d > dentro - 3 && u > 0.3 ? '#4ae0e8' : null;
+  });
+}
+
 /** O dado: quatro quadros rolando no ar e as seis faces. */
 function dado(cena) {
   const PONTOS = [[], [[0, 0]], [[-1, -1], [1, 1]], [[-1, -1], [0, 0], [1, 1]], [[-1, -1], [1, -1], [-1, 1], [1, 1]], [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]]];
@@ -181,7 +201,7 @@ function goela(cena) {
   });
 }
 
-const PINTORES = { estelar: { estrela_viva: estrelaViva, estrela_cai: estrelaCai }, dado: { dado }, ninho: { ovo_cinza: ovoCinza }, outroLado: { espelho_chao: espelhoChao }, goela: { goela } };
+const PINTORES = { estelar: { estrela_viva: estrelaViva, estrela_cai: estrelaCai }, dado: { dado }, prodigio: { onda_do_saber: ondaDoSaber }, ninho: { ovo_cinza: ovoCinza }, outroLado: { espelho_chao: espelhoChao }, goela: { goela } };
 
 /** Pinta o que as peças vestidas vão usar. O que já existe fica. */
 export function gerarEfeitosDasRaras(cena, modelos = Object.keys(PINTORES)) {

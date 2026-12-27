@@ -30,6 +30,7 @@ export class PecaRara {
   noInstante() {}
   aoAbater() {}
   aoSofrer() {}
+  aoSubirDeNivel() {}
   atropela() { return false; }
   avancar() {}
   limpar() {}

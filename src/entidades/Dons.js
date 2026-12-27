@@ -4,7 +4,7 @@ import { PecasDeAsahi } from './PecasDeAsahi.js';
 import { PecasDeNagi } from './PecasDeNagi.js';
 import { PecasDeSetsu } from './PecasDeSetsu.js';
 import { PecasDaForja } from './PecasDaForja.js';
-import { CajadoEstelar, LuvasDaSorte, MantoDesmedido } from './PecasMiticas.js';
+import { CajadoEstelar, LuvasDaSorte, MantoDesmedido, MantoDoProdigio } from './PecasMiticas.js';
 import { CajadoDaGoela, LuvasDoOutroLado, MantoDoNinho } from './PecasUnicas.js';
 import { CajadoDeMilNomes, MantoDaHoraParada } from './PecasSecretas.js';
 
@@ -12,7 +12,7 @@ import { CajadoDeMilNomes, MantoDaHoraParada } from './PecasSecretas.js';
 const DO_HEROI = { asahi: PecasDeAsahi, nagi: PecasDeNagi, setsu: PecasDeSetsu };
 
 /** Peças de efeito grande: cada uma tem a sua classe, criada só para quem a veste. */
-const RARAS = { estelar: CajadoEstelar, desmedido: MantoDesmedido, dado: LuvasDaSorte, ninho: MantoDoNinho, outroLado: LuvasDoOutroLado, goela: CajadoDaGoela, milNomes: CajadoDeMilNomes, horaParada: MantoDaHoraParada };
+const RARAS = { estelar: CajadoEstelar, desmedido: MantoDesmedido, dado: LuvasDaSorte, prodigio: MantoDoProdigio, ninho: MantoDoNinho, outroLado: LuvasDoOutroLado, goela: CajadoDaGoela, milNomes: CajadoDeMilNomes, horaParada: MantoDaHoraParada };
 
 const VERDE = 0xb6e87a;
 const FIO = 0xe8fffc;
@@ -74,6 +74,7 @@ export class Dons {
   ritmoDoTempo(dt) { return this.raras.horaParada?.ritmo(dt) ?? 1; }
   /** Quanto as magias aceleram para não sentir a Hora Parada. */
   get pressa() { return this.raras.horaParada?.pressa ?? 1; }
+  aoSubirDeNivel() { for (const r of this.listaDeRaras) r.aoSubirDeNivel(); }
   /** Um comum encostou em você. Devolve true se isso não fere. */
   atropela(e) { return this.raras.desmedido?.atropela(e) ?? false; }
 

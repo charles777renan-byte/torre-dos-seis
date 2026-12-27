@@ -276,6 +276,12 @@ iIJJhwtTtThJJh
     t.l(7, 6, 7, 10, 'Y'); t.l(8, 6, 8, 10, 'y'); t.l(5, 8, 7, 6, 'Y'); t.l(10, 8, 8, 6, 'y');
     t.r(6, 14, 2, 1, 'N'); t.r(9, 14, 2, 1, 'N'); t.r(5, 15, 3, 1, '0'); t.r(9, 15, 3, 1, '0');
   },
+  // Manto de cristal com três setas de ouro que sobem.
+  peca_prodigio: (t) => {
+    capa(t, 'e', 'l', 'ν', 'Y', 'y');
+    for (const [y, c] of [[5, 'w'], [8, 'Y'], [11, 'y']]) { t.l(7, y, 4, y + 3, c); t.l(8, y, 11, y + 3, c); }
+    for (const [x, y] of [[1, 5], [14, 3], [0, 10], [15, 9]]) { t.p(x, y, 'a'); t.p(x, y + 1, 'A'); }
+  },
   // Luvas verdes de carteado com um dado na palma.
   peca_dado: (t) => {
     luvas(t, 'l', 'e', 'ν', 'z', 'y');

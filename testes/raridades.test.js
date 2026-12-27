@@ -29,7 +29,7 @@ test('cada raridade traz o seu diferencial, e o Épico em diante tem efeito com 
   }
   assert.equal(feitas.filter((id) => MODELOS[id].fixa === UNICO).length, 5);
   assert.equal(feitas.filter((id) => MODELOS[id].fixa === SECRETO).length, 6);
-  assert.equal(feitas.filter((id) => MODELOS[id].fixa === MITICO).length, 3);
+  assert.equal(feitas.filter((id) => MODELOS[id].fixa === MITICO).length, 4);
   assert.equal(q.forcaDoEfeito(peca('raiz', 2, 10)), 0);
   perto(q.forcaDoEfeito(peca('raiz', EPICO)), 1);
 });
@@ -256,7 +256,7 @@ test('o mostruário tem as peças altas e os Únicos, mas nenhuma Secreta', () =
   const guarda = { getItem: (k) => caixa[k] ?? null, setItem: (k, v) => { caixa[k] = v; } };
   encherMostruario(guarda);
   const { pecas } = carregar(guarda).colecao;
-  const todas = 3 + 3 * comuns.length + 5 + 3; // cinco Únicas e três que nascem Míticas
+  const todas = 3 + 3 * comuns.length + 5 + 4; // cinco Únicas e quatro que nascem Míticas
   assert.equal(pecas.length, todas);
   assert.ok(pecas.every((x) => x.raridade !== SECRETO));
   // Um mostruário feito antes de um modelo novo o recebe uma vez só, sem mexer no resto.

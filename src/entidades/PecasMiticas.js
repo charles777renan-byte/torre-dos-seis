@@ -254,6 +254,35 @@ export class MantoDesmedido extends PecaRara {
   }
 }
 
+// ---------- Manto do Prodígio ----------
+
+export class MantoDoProdigio extends PecaRara {
+  constructor(cena, dons) {
+    super(cena, dons, 'prodigio');
+    this.solta = false;
+  }
+
+  /** A onda sai no quadro seguinte: se houver cartas para escolher, você a vê quando elas fecham. */
+  aoSubirDeNivel() { this.solta = true; }
+
+  avancar() {
+    if (!this.solta) return;
+    this.solta = false;
+    const { cena, d, dom } = this;
+    const { x, y } = cena.jogador;
+    const raio = d.raio * cena.atuais.area;
+    cena.energia.atrairTudo();
+    cena.efeitos.anim('onda_do_saber', 7, x, y, { escala: raio / 96, duracao: 0.42, camada: 12.4, marca: false });
+    cena.efeitos.fagulhas('luz', 12, x, y - 6, 130);
+    cena.efeitos.tremer(2, 140);
+    tocar('ondaDoSaber', { x, y });
+    // Empurrar passa por ferir: sem a segunda parte, o golpe não tira quase nada.
+    this.ferir((fn) => cena.horda.noCirculo(x, y, raio, fn), dom.segunda ? this.dano : 1, x, y, d.empurrao);
+  }
+
+  limpar() { this.solta = false; }
+}
+
 // ---------- Luvas da Sorte ----------
 
 const FACES = [null, ['Vento', 0x9ff0d8], ['Gelo', 0xaee4ff], ['Mana', 0x4ae0e8], ['Cura', 0x9af07a], ['Fúria', 0xffb04a], ['Tudo', 0xffe27a]];

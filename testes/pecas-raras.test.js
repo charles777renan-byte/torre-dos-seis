@@ -19,15 +19,15 @@ const q = await import('../src/sistemas/equipamentos.js');
 const treino = await import('../src/sistemas/treino.js');
 const loja = await import('../src/sistemas/loja.js');
 
-const NOVAS = { estelar: MITICO, desmedido: MITICO, dado: MITICO, goela: UNICO, ninho: UNICO, outroLado: UNICO, milNomes: SECRETO, horaParada: SECRETO, outraMao: SECRETO };
+const NOVAS = { estelar: MITICO, desmedido: MITICO, dado: MITICO, prodigio: MITICO, goela: UNICO, ninho: UNICO, outroLado: UNICO, milNomes: SECRETO, horaParada: SECRETO, outraMao: SECRETO };
 const nascidas = Object.keys(NOVAS).filter((id) => NOVAS[id] === MITICO);
 const peca = (modelo, nivel = 1) => ({ n: 1, modelo, raridade: MODELOS[modelo].fixa, nivel, extra: null });
 const perto = (a, b, folga = 1e-6) => assert.ok(Math.abs(a - b) < folga, `${a} ≠ ${b}`);
 
 // ---------- Fichas ----------
 
-test('três de cada raridade alta, uma por espaço, com texto limpo e ícone próprio', () => {
-  for (const r of [MITICO, UNICO, SECRETO]) assert.deepEqual(Object.keys(NOVAS).filter((id) => NOVAS[id] === r).map((id) => MODELOS[id].espaco).sort(), ['cajado', 'luvas', 'manto']);
+test('cada raridade alta tem peça para os três espaços, com texto limpo e ícone próprio', () => {
+  for (const r of [MITICO, UNICO, SECRETO]) assert.deepEqual([...new Set(Object.keys(NOVAS).filter((id) => NOVAS[id] === r).map((id) => MODELOS[id].espaco))].sort(), ['cajado', 'luvas', 'manto']);
   const vistos = Object.values(ICONES_DESENHADOS).map((m) => m.flat().join(''));
   for (const id of Object.keys(NOVAS)) {
     assert.equal(MODELOS[id].fixa, NOVAS[id]);
@@ -68,7 +68,7 @@ test('um guardião do andar 5 em diante pode trazer uma; depois de seis sem nenh
   q.receber(p, simples, 0, 4);
   assert.ok(!p.semMitica, 'as Ruínas não contam');
   for (let i = 0; i < NASCIDAS_MITICAS.protegida; i++) q.receber(p, simples, 0, 6);
-  for (const falta of [3, 2, 1]) {
+  for (const falta of [4, 3, 2, 1]) {
     p.semMitica = NASCIDAS_MITICAS.protegida;
     const o = q.ofertaDoChefe(6, p, 'asahi');
     const [m] = veio(o);
@@ -77,14 +77,14 @@ test('um guardião do andar 5 em diante pode trazer uma; depois de seis sem nenh
     assert.equal(p.semMitica, 0);
   }
   p.semMitica = 99;
-  assert.equal(veio(q.ofertaDoChefe(12, p, 'asahi')).length, 0, 'quem tem as três não vê outra');
+  assert.equal(veio(q.ofertaDoChefe(12, p, 'asahi')).length, 0, 'quem tem todas não vê outra');
 });
 
 test('nenhuma sai na loja; na sala de testes, tudo menos as Secretas', () => {
   for (let i = 0; i < 300; i++) { const p = q.colecaoInicial(); const l = loja.lojaNova(); loja.novaVitrine(p, l, { heroi: 'asahi', livres: ['asahi'], andar: 4, bloco: 3 }); assert.ok(l.vitrine.every((o) => !NOVAS[o.modelo])); }
-  assert.deepEqual(treino.pecasDoTreino('nascidas', 'nagi', null).map((x) => x.modelo), nascidas);
+  assert.deepEqual(treino.pecasDoTreino('nascidas', 'nagi', null).map((x) => x.modelo), ['estelar', 'desmedido', 'dado']);
   const vistas = new Set();
-  for (let e = 'nenhuma', i = 0; i < 12; i++) { e = treino.girarRaras(e); for (const x of treino.pecasDoTreino(e, 'nagi', null)) vistas.add(x.modelo); }
+  for (let e = 'nenhuma', i = 0; i < 14; i++) { e = treino.girarRaras(e); for (const x of treino.pecasDoTreino(e, 'nagi', null)) vistas.add(x.modelo); }
   assert.deepEqual(Object.keys(MODELOS).filter((id) => MODELOS[id].fixa && !vistas.has(id)).map((id) => MODELOS[id].fixa), Array(6).fill(SECRETO));
 });
 
@@ -198,6 +198,21 @@ test('Sorte Lançada: cada face faz o que diz, e dois iguais valem em dobro', (t
   perto(atuais.dano, 1 + d.furia * 2 * furia.dons.efeitos.dado.forca);
   const tudo = lancar(6, 3);
   assert.ok(de(tudo, 'dado').length && tudo.cena.curado && tudo.cena.horda.presos.length && tudo.cena.puxou === 2 && tudo.dons.raras.dado.furia > 0);
+});
+
+test('Manto do Prodígio: a mana vale pelo menos 40% a mais, e subir de nível puxa a mana e solta a onda', () => {
+  const uma = q.bonusDe([peca('prodigio')]).mana;
+  assert.ok(uma >= 0.4 && uma < 0.6, `${uma}`);
+  assert.ok(uma > q.bonusDe([{ n: 1, modelo: 'aprendiz', raridade: MITICO, nivel: 1, extra: null }]).mana * 4, 'bem acima das Luvas de Aprendiz');
+  const p = palco('prodigio');
+  const [perto1, longe] = [p.por(60), p.por(400)];
+  p.andar(1);
+  assert.equal(p.cena.puxou, 0);
+  p.dons.aoSubirDeNivel(); p.andar(0.1);
+  assert.equal(p.cena.puxou, 1);
+  assert.deepEqual(de(p, 'prodigio').map((x) => x.e), [perto1]);
+  assert.ok(longe.vivo);
+  p.andar(1); assert.equal(p.cena.puxou, 1, 'uma onda por vez');
 });
 
 test('Berço de Cinzas: com pouca vida o golpe vira ovo; ele protege, choca, cura e só volta depois', () => {

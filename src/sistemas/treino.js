@@ -78,7 +78,7 @@ export const AJUSTES = {
 /** O que dá para vestir na sala: nada, a sua roupa, as três peças do herói numa raridade, ou uma das "Raras", que o botão vai trocando. */
 export const PECAS_NO_TREINO = { nenhuma: 'Nenhuma', minhas: 'Minhas', epico: 'Épicas', lendario: 'Lendárias', mitico: 'Míticas', forja: 'Raras' };
 /** As que cabem em qualquer herói. Cada Única vem sozinha, porque só se veste uma. As Secretas ficam para você achar. */
-export const RARAS_NO_TREINO = { forja: 'as duas da Forja', nascidas: 'as três que nascem Míticas', ...Object.fromEntries(Object.entries(MODELOS).filter(([, m]) => m.fixa === UNICO).map(([id, m]) => [id, m.nome])) };
+export const RARAS_NO_TREINO = { forja: 'as duas da Forja', nascidas: 'três que nascem Míticas', prodigio: MODELOS.prodigio.nome, ...Object.fromEntries(Object.entries(MODELOS).filter(([, m]) => m.fixa === UNICO).map(([id, m]) => [id, m.nome])) };
 /** A próxima da roda, ou a primeira para quem vem de fora dela. */
 export function girarRaras(escolha) { const ids = Object.keys(RARAS_NO_TREINO); return ids[(ids.indexOf(escolha) + 1) % ids.length]; }
 const RARIDADE_NO_TREINO = { epico: EPICO, lendario: LENDARIO, mitico: MITICO };
@@ -87,8 +87,8 @@ const RARIDADE_NO_TREINO = { epico: EPICO, lendario: LENDARIO, mitico: MITICO };
 export function pecasDoTreino(escolha, heroi, colecao) {
   if (escolha === 'minhas') return equipadas(lerColecao(colecao, [HEROI_PADRAO, heroi]), heroi);
   if (escolha === 'forja') return Object.keys(MODELOS).filter((id) => MODELOS[id].bloco === 3 && !MODELOS[id].dono).map((modelo, i) => ({ n: i + 1, modelo, raridade: LENDARIO, nivel: 1, extra: null }));
-  if (escolha === 'nascidas') return Object.keys(MODELOS).filter((id) => MODELOS[id].fixa === MITICO).map((modelo, i) => ({ n: i + 1, modelo, raridade: MITICO, nivel: 1, extra: null }));
-  if (RARAS_NO_TREINO[escolha]) return [{ n: 1, modelo: escolha, raridade: UNICO, nivel: 1, extra: null }];
+  if (escolha === 'nascidas') return ['estelar', 'desmedido', 'dado'].map((modelo, i) => ({ n: i + 1, modelo, raridade: MITICO, nivel: 1, extra: null }));
+  if (RARAS_NO_TREINO[escolha]) return [{ n: 1, modelo: escolha, raridade: MODELOS[escolha].fixa, nivel: 1, extra: null }];
   const raridade = RARIDADE_NO_TREINO[escolha];
   return raridade === undefined ? [] : modelosDe(heroi).map((modelo, i) => ({ n: i + 1, modelo, raridade, nivel: 1, extra: null }));
 }
