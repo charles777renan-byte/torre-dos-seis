@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estilos para a interface</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #1b1830; color: #f2ead8; font: 16px/1.45 "Trebuchet MS", "Segoe UI", sans-serif; display: flex; flex-direction: column; align-items: center; }
+  nav { width: 100%; max-width: 1280px; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; }
+  button { font: inherit; color: inherit; background: #2f2a4c; border: 0; padding: 9px 14px; cursor: pointer; }
+  button[aria-pressed=true] { background: #ffd35c; color: #1b1830; font-weight: 700; }
+  button:focus-visible { outline: 3px solid #4ae0e8; outline-offset: 2px; }
+  #telas button { background: none; padding: 6px 10px; border-bottom: 3px solid transparent; }
+  #telas button[aria-pressed=true] { color: #ffd35c; border-color: #ffd35c; }
+  #telas { padding-top: 0; }
+  p { margin: 0; padding: 0 12px 10px; width: 100%; max-width: 1280px; }
+  canvas { width: 100%; max-width: 1280px; image-rendering: pixelated; display: block; cursor: pointer; }
+  small { padding: 12px; color: #b9b2d0; font-size: 15px; }
+  .so nav, .so p, .so small { display: none; }
+</style>
+</head>
+<body>
+<nav id="direcoes" aria-label="Direções"></nav>
+<p id="frase"></p>
+<nav id="telas" aria-label="Telas"></nav>
+<canvas id="tela" width="640" height="360" tabindex="0" aria-label="Prévia da interface"></canvas>
+<small>Setas mudam o foco. Enter ou clique segue para a próxima tela. São desenhos para escolher: o jogo ainda não mudou.</small>
+<script type="module">
+import { usar } from './base.js';
+import { torre } from './torre.js';
+import { livro } from './livro.js';
+import { cachecol3 as cachecol } from './cachecol.js';
+import { sistema } from './sistema.js';
+import { manga } from './manga.js';
+import { arcano } from './arcano.js';
+import { sol } from './sol.js';
+import { cristal } from './cristal.js';
+const DIRECOES = [cristal, sistema, manga, arcano, sol, torre, livro, cachecol];
+const TELAS = ['Início', 'Preparação', 'Durante a luta', 'Subir de nível'];
+const q = new URLSearchParams(location.search);
+let d = Number(q.get('d') ?? 0); let s = Number(q.get('s') ?? 0); let foco = Number(q.get('f') ?? (s === 3 ? 1 : 0));
+if (q.has('so')) document.body.classList.add('so');
+const tela = document.getElementById('tela'); const ctx = tela.getContext('2d');
+const botoes = (id, nomes, ir) => nomes.map((n, i) => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => ir(i); document.getElementById(id).append(b); return b; });
+const bd = botoes('direcoes', DIRECOES.map((x, i) => x.nome), (i) => { d = i; s = Math.min(s, DIRECOES[d].telas.length - 1); foco = s === 3 ? 1 : 0; refazer(); marcar(); });
+let bs = []; const nomes = () => DIRECOES[d].telas.map((x, i) => x.nome ?? TELAS[i]);
+const refazer = () => { document.getElementById('telas').replaceChildren(); bs = botoes('telas', nomes(), (i) => irPara(i)); };
+function marcar() { bd.forEach((b, i) => b.setAttribute('aria-pressed', i === d)); bs.forEach((b, i) => b.setAttribute('aria-pressed', i === s)); document.getElementById('frase').textContent = DIRECOES[d].frase; }
+function irPara(i) { s = i; foco = s === 3 ? 1 : 0; marcar(); }
+const atual = () => DIRECOES[d].telas[s];
+addEventListener('keydown', (e) => {
+  const { n, linha } = atual(); const passo = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -linha, ArrowDown: linha }[e.key];
+  if (passo) { foco = Math.max(0, Math.min(n - 1, foco + passo)); e.preventDefault(); }
+  if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') irPara((s + 1) % DIRECOES[d].telas.length);
+});
+const onde = (e) => { const r = tela.getBoundingClientRect(); const x = ((e.clientX - r.left) / r.width) * 640; const y = ((e.clientY - r.top) / r.height) * 360; for (let i = 0; i < atual().n; i++) { const [a, b, l, h] = atual().zona(i, foco); if (x >= a && x < a + l && y >= b && y < b + h) return i; } return -1; };
+tela.onmousemove = (e) => { const i = onde(e); if (i >= 0) foco = i; };
+tela.onclick = (e) => { if (onde(e) >= 0) irPara((s + 1) % DIRECOES[d].telas.length); };
+refazer(); marcar();
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const quadro = (ms) => { usar(ctx, () => { ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, 640, 360); atual().desenhar(calmo ? 1 : ms / 1000, foco); }); };
+window.quadro = quadro;
+const girar = (ms) => { quadro(ms); requestAnimationFrame(girar); };
+requestAnimationFrame(girar);
+/** Folha com as quatro telas de cada direção, para conferir. */
+window.folha = (dir, de = 0, ate = 4, col = 2) => { const telas = DIRECOES[dir].telas.slice(de, ate); const c = Object.assign(document.createElement('canvas'), { width: 640 * col, height: 360 * Math.ceil(telas.length / col) }); const g = c.getContext('2d'); telas.forEach((x, i) => { const p = document.createElement('canvas'); p.width = 640; p.height = 360; const pc = p.getContext('2d'); pc.imageSmoothingEnabled = false; usar(pc, () => x.desenhar(1.3, de + i === 3 ? 1 : 0)); g.drawImage(p, (i % col) * 640, Math.floor(i / col) * 360); }); document.body.replaceChildren(c); c.style.maxWidth = 'none'; c.style.width = `${c.width}px`; };
+if (q.has('folha')) folha(Number(q.get('folha')), Number(q.get('de') ?? 0), Number(q.get('ate') ?? 4), Number(q.get('col') ?? 2));
+</script>
+</body>
+</html>

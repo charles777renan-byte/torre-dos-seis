@@ -1,0 +1,1 @@
+import { writeFileSync } from 'node:fs'; import { pintar } from './cenario.mjs'; const [, , ...ids] = process.argv; for (const id of ids) for (const f of ['baixa', 'aviso', 'cheia']) writeFileSync(`cen_${id}_${f}.rgb`, pintar(id, f, 60, 40, 640, 360));

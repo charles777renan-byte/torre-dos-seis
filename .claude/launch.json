@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "acorde", "runtimeExecutable": "node", "runtimeArgs": ["servidor.js"], "port": 5180 }
+  ]
+}
