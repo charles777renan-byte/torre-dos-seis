@@ -1,7 +1,7 @@
 import { HEROIS } from '../dados/herois.js';
 import { MODELOS, RARIDADES, EPICO, LENDARIO, MITICO, SECRETO } from '../dados/equipamentos.js';
 import { carregar, registrarFusao, mudarColecao } from '../sistemas/salvamento.js';
-import { brilhoComEscolha, sortearCartas, sortearNaBigorna, sortearIniciais, sortearTracos, sortearEmblemas, banirCarta, podeBanir, aplicarCarta, descreverCarta, dicaDeFusao, dadosDoPoder } from '../sistemas/cartas.js';
+import { brilhoComEscolha, sortearCartas, sortearNaBigorna, sortearIniciais, sortearTracos, sortearEmblemas, banirCarta, podeBanir, aplicarCarta, levarRecusada, descreverCarta, dicaDeFusao, dadosDoPoder } from '../sistemas/cartas.js';
 import { sortearReliquias, guardarReliquia, cheia } from '../sistemas/reliquias.js';
 import { sorteProtegida } from '../sistemas/loja.js';
 import { ofertaDoChefe, conjuntoDe, descreverConjunto, descreverPeca, receber, equipadas, espacosDePoder } from '../sistemas/equipamentos.js';
@@ -229,7 +229,7 @@ export class Cartas extends Phaser.Scene {
   escolherPeca(i) {
     this.jogo.achadas.push(this.cartas[i].peca);
     if (this.jogo.premios.length) { this.jogo.premios.shift(); tocar('equipar'); this.seguir(); return; }
-    if (!TESTE && !this.jogo.teste) this.jogo.estado.conquistas.push(...mudarColecao((c) => { receber(c, this.cartas.map((q) => q.peca), i); return true; }).conquistas);
+    if (!TESTE && !this.jogo.teste) this.jogo.estado.conquistas.push(...mudarColecao((c) => { receber(c, this.cartas.map((q) => q.peca), i, this.jogo.estado.andar); return true; }).conquistas);
     this.jogo.pecasPendentes--;
     this.jogo.oferta = null;
     tocar('equipar');
@@ -623,6 +623,8 @@ export class Cartas extends Phaser.Scene {
     if (this.peca) { this.escolherPeca(i); return; }
     if (this.reliquia) { this.escolherReliquia(carta); return; }
     aplicarCarta(jogo.estado, carta);
+    const junto = this.deNivel && !this.inicial ? levarRecusada(jogo.estado, this.cartas, i) : null;
+    if (junto) jogo.recadear(`${descreverCarta(junto).nome} veio junto`);
     if (this.deNivel) jogo.estado.primeiraLivre = false;
     if (this.inicial) this.comecar(carta);
     jogo.recalcular();

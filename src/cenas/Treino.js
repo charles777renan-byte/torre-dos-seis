@@ -21,7 +21,7 @@ import { SEGUNDA } from '../dados/bigorna.js';
 import { nomesDasRupturas, textoDaRuptura, valorDaRuptura } from '../sistemas/relatorio.js';
 import { maximoDaRuptura, rupturaCom, rupturaDe } from '../sistemas/rupturas.js';
 import { COR_DO_BRILHO, COR_DO_LUME, marcasDaRuptura } from './Interface.js';
-import { MAGIAS_NO_TREINO, alternar, fusoesProntas, girarAmuleto, girarCaminho, girarMagia, herdeirasDe, girarTecnica, nivelMaximo, prepararFormas, PECAS_NO_TREINO, COMECOS, FASES, LUMES_NO_TREINO, BRILHOS_NO_TREINO, andarDaSala, girarBrilho, girarLume, quemRompeu } from '../sistemas/treino.js';
+import { MAGIAS_NO_TREINO, alternar, fusoesProntas, girarAmuleto, girarCaminho, girarMagia, herdeirasDe, girarTecnica, nivelMaximo, prepararFormas, PECAS_NO_TREINO, RARAS_NO_TREINO, girarRaras, COMECOS, FASES, LUMES_NO_TREINO, BRILHOS_NO_TREINO, andarDaSala, girarBrilho, girarLume, quemRompeu } from '../sistemas/treino.js';
 import { dadosDoPoder, valoresAtuais } from '../sistemas/cartas.js';
 import { CAMINHOS } from '../dados/caminhos.js';
 import { HERANCAS } from '../dados/herancas.js';
@@ -156,16 +156,17 @@ export class Treino extends Phaser.Scene {
     this.chave(330, 63, l, 'imortal', 'Não cair', 'Quando a vida acaba, ela volta cheia. Desligado, você cai como numa subida.');
     this.chave(330, 91, l, 'pronto', 'Tudo recarregado', 'Esquiva, habilidade e Despertar sempre prontos.');
     this.chave(330, 119, l, 'semCartas', 'Cartas ao subir de nível', 'Ligado, os níveis, emblemas e baús abrem as escolhas, como numa subida.', true);
-    this.rotulo(330, 152, 'Peças');
+    const { pecas } = treino.ajustes;
+    this.rotulo(330, 152, RARAS_NO_TREINO[pecas] ? `Peças: ${RARAS_NO_TREINO[pecas]}` : 'Peças');
     const temDele = modelosDe(estado.heroi).length > 0;
     const { nome: dono } = HEROIS[estado.heroi];
     // Quem ainda não tem peças próprias luta sem nada: o botão aceso diz isso.
-    const escolha = temDele || ['minhas', 'forja'].includes(treino.ajustes.pecas) ? treino.ajustes.pecas : 'nenhuma';
+    const escolha = RARAS_NO_TREINO[pecas] ? 'forja' : temDele || pecas === 'minhas' ? pecas : 'nenhuma';
     let px = 330; // cada botão tem a largura do seu nome: os seis enchem a mesma linha
     Object.entries(PECAS_NO_TREINO).filter(([id]) => temDele || ['nenhuma', 'minhas', 'forja'].includes(id)).forEach(([id, nome]) => {
       const pl = larguraDe(nome) + 13;
-      const sobre = id === 'nenhuma' ? 'Luta sem equipamento.' : id === 'minhas' ? `O que ${dono} está vestindo no seu progresso.` : id === 'forja' ? 'Cajado de Pavio e Manto de Fuligem, lendários, no nível 1. Servem em qualquer herói.' : `As três peças que só ${dono} veste, ${nome.toLowerCase()}, no nível 1.`;
-      this.bloco(px, 167, pl, nome, `${sobre} Mudar recomeça a sala, com a mesma build.`, () => this.recomecar({ ajustes: { pecas: id } }), { tom: escolha === id ? 'azul' : 'pedra', titulo: `Peças: ${nome.toLowerCase()}` });
+      const sobre = id === 'nenhuma' ? 'Luta sem equipamento.' : id === 'minhas' ? `O que ${dono} está vestindo no seu progresso.` : id === 'forja' ? `Cada clique troca: as da Forja, as que nascem Míticas e cada Única. Agora vem: ${RARAS_NO_TREINO[girarRaras(pecas)]}.` : `As três peças que só ${dono} veste, ${nome.toLowerCase()}, no nível 1.`;
+      this.bloco(px, 167, pl, nome, `${sobre} Mudar recomeça a sala, com a mesma build.`, () => this.recomecar({ ajustes: { pecas: id === 'forja' ? girarRaras(pecas) : id } }), { tom: escolha === id ? 'azul' : 'pedra', titulo: `Peças: ${nome.toLowerCase()}` });
       px += pl + 2;
     });
     this.rotulo(330, 200, 'Agora');

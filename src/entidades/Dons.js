@@ -4,9 +4,15 @@ import { PecasDeAsahi } from './PecasDeAsahi.js';
 import { PecasDeNagi } from './PecasDeNagi.js';
 import { PecasDeSetsu } from './PecasDeSetsu.js';
 import { PecasDaForja } from './PecasDaForja.js';
+import { CajadoEstelar, LuvasDaSorte, MantoDesmedido } from './PecasMiticas.js';
+import { CajadoDaGoela, LuvasDoOutroLado, MantoDoNinho } from './PecasUnicas.js';
+import { CajadoDeMilNomes, MantoDaHoraParada } from './PecasSecretas.js';
 
 /** Quem cuida das peças que são só de um herói. */
 const DO_HEROI = { asahi: PecasDeAsahi, nagi: PecasDeNagi, setsu: PecasDeSetsu };
+
+/** Peças de efeito grande: cada uma tem a sua classe, criada só para quem a veste. */
+const RARAS = { estelar: CajadoEstelar, desmedido: MantoDesmedido, dado: LuvasDaSorte, ninho: MantoDoNinho, outroLado: LuvasDoOutroLado, goela: CajadoDaGoela, milNomes: CajadoDeMilNomes, horaParada: MantoDaHoraParada };
 
 const VERDE = 0xb6e87a;
 const FIO = 0xe8fffc;
@@ -46,6 +52,10 @@ export class Dons {
     const Classe = DO_HEROI[cena.estado.heroi];
     this.doHeroi = Classe ? new Classe(cena, this) : null;
     this.daForja = new PecasDaForja(cena, this); // Cajado de Pavio e Manto de Fuligem
+    this.raras = {};
+    for (const { modelo } of cena.pecas) if (RARAS[modelo] && this.efeitos[modelo]) this.raras[modelo] = new RARAS[modelo](cena, this);
+    this.listaDeRaras = Object.values(this.raras);
+    this.quieto = 0; // segundos sem se mover, para quem conta isso
     this.bolha = cena.add.image(0, 0, 'arte', 'bolha').setDepth(20.4).setAlpha(0.8).setTint(VERDE).setVisible(false);
     this.linhas = cena.add.graphics().setDepth(12.1);
     // Quem veste Lendário ou melhor solta centelhas da cor da peça.
@@ -55,6 +65,17 @@ export class Dons {
   }
 
   get efeitos() { return this.cena.estado.equipamento.efeitos; }
+
+  /** Quantas vezes o seu tamanho normal: o Manto Desmedido muda isto. */
+  get tamanho() { return this.raras.desmedido?.escala ?? 1; }
+  /** A magia que o Cajado de Mil Nomes emprestou: { id, nivel }, ou null. */
+  get emprestada() { return this.raras.milNomes?.emprestada ?? null; }
+  /** Quanto o tempo da torre anda neste quadro. Chame uma vez por quadro, com o tempo de verdade. */
+  ritmoDoTempo(dt) { return this.raras.horaParada?.ritmo(dt) ?? 1; }
+  /** Quanto as magias aceleram para não sentir a Hora Parada. */
+  get pressa() { return this.raras.horaParada?.pressa ?? 1; }
+  /** Um comum encostou em você. Devolve true se isso não fere. */
+  atropela(e) { return this.raras.desmedido?.atropela(e) ?? false; }
 
   /** Dano de um efeito: cresce com o nível de Asahi e com a força da peça. */
   dano(id) {
@@ -76,6 +97,7 @@ export class Dons {
   /** Atributos que mudam a cada instante. */
   noInstante(atuais) {
     this.doHeroi?.noInstante(atuais);
+    for (const r of this.listaDeRaras) r.noInstante(atuais);
     if (this.jura > 0 && this.efeitos.juramento) atuais.dano *= 1 + EFEITOS.juramento.dano * this.efeitos.juramento.forca;
     if (this.embalo > 0 && this.efeitos.viagem) atuais.dano *= 1 + EFEITOS.viagem.dano * this.efeitos.viagem.forca;
   }
@@ -103,12 +125,14 @@ export class Dons {
   aoAbater(e) {
     this.doHeroi?.aoAbater(e);
     this.daForja.aoAbater(e);
+    for (const r of this.listaDeRaras) r.aoAbater(e);
     if (!this.efeitos.forja || this.pesado || ++this.abates < EFEITOS.forja.abates) return;
     this.abates = 0;
     this.pesado = true;
   }
 
   aoEsquivar(x, y) {
+    this.cena.estado.feitos.esquivas++;
     if (this.efeitos.penas) this.fila.push({ id: 'penas', x, y });
     const { nevisco } = this.efeitos;
     if (nevisco) {
@@ -138,6 +162,7 @@ export class Dons {
     const { jogador, estado } = this.cena;
     if (causa?.chefe) estado.feitos.golpesDoChefe++;
     this.daForja.aoSofrer(jogador.x, jogador.y);
+    for (const r of this.listaDeRaras) r.aoSofrer(causa);
     if (this.efeitos.brasas) {
       this.fila.push({ id: 'brasas', x: jogador.x, y: jogador.y });
       if (this.efeitos.brasas.segunda) jogador.devolverEsquiva();
@@ -172,6 +197,7 @@ export class Dons {
   // ---------- A cada quadro ----------
 
   avancar(dt) {
+    this.contarQuieto(dt);
     this.verAliados();
     this.correr(dt);
     if (this.jura > 0) {
@@ -184,7 +210,21 @@ export class Dons {
     this.fisgar(dt);
     this.doHeroi?.avancar(dt);
     this.daForja.avancar(dt);
+    for (const r of this.listaDeRaras) r.avancar(dt);
     for (const g of this.fila.splice(0, 12)) this.golpear(g);
+  }
+
+  /** O maior tempo sem se mover neste andar, depois do primeiro passo. */
+  contarQuieto(dt) {
+    const { cena: { jogador, estado: { feitos } } } = this;
+    if (!jogador.parada) { this.quieto = 0; feitos.andou = true; } else if (feitos.andou) feitos.imovel = Math.max(feitos.imovel ?? 0, this.quieto += dt);
+  }
+
+  /** O que ficou no chão é do andar que passou. */
+  aoTrocarDeAndar() {
+    this.quieto = 0;
+    this.daForja.limpar();
+    for (const r of this.listaDeRaras) r.limpar();
   }
 
   /** Solta um golpe da fila: círculo de dano com o efeito de cada peça. */
@@ -435,6 +475,7 @@ export class Dons {
   desenhar(tempo) {
     this.doHeroi?.desenhar(tempo);
     this.daForja.desenhar(tempo);
+    for (const r of this.listaDeRaras) r.desenhar(tempo);
     const { jogador } = this.cena;
     this.bolha.setVisible(this.casca.escudo).setPosition(Math.round(jogador.x), Math.round(jogador.y) - 5 + Math.round(Math.cos(tempo * 4)));
     const g = this.linhas.clear();

@@ -254,6 +254,74 @@ iIJJhwtTtThJJh
     for (const [x, y] of [[10, 4], [12, 6], [3, 8], [5, 10]]) { t.p(x, y, 'M'); t.p(x + 1, y + 1, 'M'); }
     t.p(13, 3, 'w'); t.p(6, 7, 'w');
   },
+  // Haste azul-noite com um pedaço de céu na ponta: três estrelas ligadas.
+  peca_estelar: (t) => {
+    haste(t, 'З', 'Ы');
+    t.d(10, 5, 5.6, 'Ы'); t.d(10, 5, 4.7, 'Л');
+    t.l(7, 6, 10, 2, 'ю'); t.l(10, 2, 13, 5, 'ю'); t.l(13, 5, 10, 8, 'ю'); t.l(10, 8, 7, 6, 'ю');
+    for (const [x, y] of [[7, 6], [10, 2], [13, 5], [10, 8]]) t.p(x, y, 'w');
+    t.g(9, 1, '.w.\nwYw\n.w.'); t.p(8, 3, 'П'); t.p(12, 7, 'Y'); t.p(14, 0, 'Y'); t.p(4, 3, 'ю'); t.p(3, 9, 'w'); t.p(13, 12, 'ю'); t.p(14, 12, 'w');
+  },
+  // Manto grande demais para o quadro: a barra passa dos lados e engole um par de botas pequenas.
+  peca_desmedido: (t) => {
+    t.pintar((x, y) => {
+      if (y < 1 || y > 13) return null;
+      const m = 4 + (y - 1) * 0.36;
+      if (abs(x - 7.5) > m) return null;
+      if (y > 11) return (x + y) % 3 ? 'z' : 'y';
+      const dobra = (x + (y > 7 ? 1 : 0)) % 4;
+      return x < 5 ? (dobra === 1 ? 'κ' : 'ι') : x < 10 ? (dobra === 3 ? 'λ' : 'κ') : dobra === 0 ? 'κ' : 'λ';
+    });
+    t.r(3, 1, 10, 3, 'Γ'); t.r(4, 1, 8, 1, 'Б'); t.p(7, 4, 'Y'); t.p(8, 4, 'y');
+    t.l(7, 6, 7, 10, 'Y'); t.l(8, 6, 8, 10, 'y'); t.l(5, 8, 7, 6, 'Y'); t.l(10, 8, 8, 6, 'y');
+    t.r(6, 14, 2, 1, 'N'); t.r(9, 14, 2, 1, 'N'); t.r(5, 15, 3, 1, '0'); t.r(9, 15, 3, 1, '0');
+  },
+  // Luvas verdes de carteado com um dado na palma.
+  peca_dado: (t) => {
+    luvas(t, 'l', 'e', 'ν', 'z', 'y');
+    t.g(8, 7, '.wwwwww.\nwББББББД\nwБKББKБД\nwББББББД'); t.g(8, 11, 'wБББKББД\nwББББББД\nwБKББKБД\n.ДДДДДД.');
+    t.p(3, 2, 'Y'); t.p(2, 3, 'y'); t.p(4, 3, 'y'); t.p(3, 4, 'y');
+  },
+  // Haste de osso com uma boca redonda cheia de dentes.
+  peca_goela: (t) => {
+    haste(t, 'Б', 'Д');
+    t.d(10, 5, 5.6, '9'); t.d(10, 5, 4.8, '7'); t.d(9.6, 4.6, 3.9, '8'); t.d(10, 5, 3.6, '0'); t.d(10, 5, 2, 'K');
+    for (const [x, y, a, b] of [[10, 1, 10, 3], [10, 9, 10, 7], [6, 5, 8, 5], [14, 5, 12, 5]]) t.l(x, y, a, b, 'w');
+    for (const [x, y] of [[7, 2], [13, 2], [7, 8], [13, 8]]) t.p(x, y, 'w');
+    t.p(8, 3, 'Б'); t.p(12, 3, 'Б'); t.p(8, 7, 'Б'); t.p(12, 7, 'Б'); t.p(4, 14, 'Γ'); t.p(13, 13, 'Γ'); t.p(14, 14, 'Δ'); t.p(12, 14, 'Δ');
+  },
+  // Manto de cinza com um ovo trincado aceso nas costas.
+  peca_ninho: (t) => {
+    capa(t, 'φ', 'է', 'ը', 'թ', 'գ');
+    t.pintar((x, y) => { const v = (y - 9) / (y < 9 ? 4.6 : 3.7); const u = (x - 7.5) / 3.3; const d = u * u + v * v; return d > 1 ? null : d > 0.68 ? 'թ' : u + v < -0.3 ? 'ը' : 'թ'; });
+    t.l(7, 6, 8, 8, 'ա'); t.l(8, 8, 6, 10, 'ա'); t.l(6, 10, 8, 12, 'բ'); t.l(8, 8, 10, 9, 'բ');
+    t.p(1, 13, 'բ'); t.p(14, 12, 'գ'); t.p(2, 3, 'գ'); t.p(13, 2, 'բ'); t.p(15, 7, 'ա'); t.p(0, 8, 'գ');
+  },
+  // Luvas de vidro: a de trás é o reflexo da outra.
+  peca_outroLado: (t) => {
+    luvas(t, 'Ф', 'Ч', 'Ш', 'χ', 'φ');
+    t.l(15, 1, 1, 15, 'w'); t.l(14, 1, 0, 15, 'Э');
+    t.p(10, 3, 'w'); t.p(11, 4, 'w'); t.p(3, 8, 'w'); t.p(13, 12, 'Ч'); t.p(14, 11, 'w'); t.p(12, 13, 'Ш');
+  },
+  // Haste com uma etiqueta para cada nome.
+  peca_milNomes: (t) => {
+    haste(t, 'υ', 'ω');
+    t.g(7, 0, '.fffff.\nfFFFFFf\n.fffff.'); t.g(9, 4, '.aaaaa.\naAAAAAa\n.aaaaa.'); t.g(6, 8, '.eeeee.\nelllLLe\n.eeeee.');
+    t.g(1, 4, '.PPP.\nPMMMP\n.PPP.'); t.l(8, 1, 11, 1, 'K'); t.l(10, 5, 13, 5, 'K'); t.l(7, 9, 9, 9, 'K'); t.l(2, 5, 3, 5, 'K');
+    t.p(14, 9, 'w'); t.p(3, 1, 'w'); t.p(15, 2, 'Y');
+  },
+  // Manto azul com o ponteiro parado nas costas e a areia que não cai.
+  peca_horaParada: (t) => {
+    capa(t, 'З', 'Л', 'Ы', 'φ', 'ю');
+    t.d(7.5, 9, 3.6, 'φ'); t.d(7.5, 9, 2.7, 'w'); t.l(7, 9, 7, 7, 'K'); t.l(7, 9, 9, 9, 'K');
+    for (const [x, y] of [[1, 3], [14, 4], [0, 9], [15, 10], [2, 1], [13, 1]]) t.p(x, y, 'ю');
+  },
+  // Duas mãos, uma clara e uma escura, cada uma com a sua carta.
+  peca_outraMao: (t) => {
+    luvas(t, 'v', 'u', 'X', 'y', 'Y');
+    t.g(10, 0, 'wwwww\nwTTTw\nwTMTw\nwMMMw\nwTMTw\nwwwww'); t.g(4, 9, 'wwwww\nwTTTw\nwTaTw\nwaaaw\nwTaTw\nwwwww');
+    t.p(1, 3, 'M'); t.p(14, 13, 'a');
+  },
   icone_moeda: (t) => {
     t.pintar((x, y) => { const r = hypot(x - 7.5, y - 7.5); return r > 6.6 ? null : r > 5.4 ? (x + y < 14 ? 'Y' : 'C') : r > 4.6 ? 'z' : 'y'; });
     t.g(5, 4, '.C..C.\n.CCCC.\n..CC..\n..CC..\n..CC..\n.CCCC.\n.CCCC.'); t.p(5, 5, 'Y'); t.p(4, 6, 'Y');

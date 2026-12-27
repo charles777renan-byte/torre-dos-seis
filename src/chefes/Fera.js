@@ -72,6 +72,7 @@ export class Fera extends Chefe {
 
   /** O truque da luta deu certo. */
   tombar({ tempo, fragil, cabeca = null }) {
+    if (this.cena.estado?.feitos) this.cena.estado.feitos.tombos++;
     const { e, cena } = this;
     this.arranque = null;
     this.agenda.length = 0;

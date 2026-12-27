@@ -1,6 +1,6 @@
 import { moedasDosPactos } from './pactos.js';
 import { moedasDaProvacao } from './provacoes.js';
-import { MODELOS, EFEITOS, RARIDADES, RARIDADE_MAXIMA, RARO, EPICO, LENDARIO, MITICO, UNICO, VIVA, SORTE_PROTEGIDA, NIVEL_MAX_PECA, POR_NIVEL, CUSTO_DO_NIVEL, PECAS_DA_FORJA, LIMITE_DE_PECAS, CHANCES, EXTRAS, ESPACOS, INICIAIS, MOEDAS, CONJUNTOS, COMBINA } from '../dados/equipamentos.js';
+import { MODELOS, EFEITOS, RARIDADES, RARIDADE_MAXIMA, RARO, EPICO, LENDARIO, MITICO, UNICO, VIVA, SORTE_PROTEGIDA, NASCIDAS_MITICAS, NIVEL_MAX_PECA, POR_NIVEL, CUSTO_DO_NIVEL, PECAS_DA_FORJA, LIMITE_DE_PECAS, CHANCES, EXTRAS, ESPACOS, INICIAIS, MOEDAS, CONJUNTOS, COMBINA } from '../dados/equipamentos.js';
 import { ESPACOS_DE_PODER } from '../dados/jogador.js';
 import { PODERES } from '../dados/poderes.js';
 import { FUSOES } from '../dados/fusoes.js';
@@ -267,7 +267,7 @@ export function lerColecao(lido, livres = [HEROI_PADRAO]) {
     return vale;
   }).map((q) => ({ n: q.n, modelo: q.modelo, raridade: q.raridade, nivel: q.nivel, extra: RARIDADES[q.raridade].extra && Object.hasOwn(EXTRAS, q.extra ?? '') ? q.extra : null, ...(q.trancada === true ? { trancada: true } : {}) }));
   if (!pecas.length) return lerColecao({ moedas: lido.moedas }, livres);
-  const p = { moedas: moedasLidas(lido.moedas), pecas, equipado: {}, azar: inteiro(lido.azar, 0, 1e6) ? lido.azar : 0 };
+  const p = { moedas: moedasLidas(lido.moedas), pecas, equipado: {}, azar: inteiro(lido.azar, 0, 1e6) ? lido.azar : 0, ...(inteiro(lido.semMitica, 1, 1e6) ? { semMitica: lido.semMitica } : {}) };
   const antigo = Object.keys(ESPACOS).some((e) => Number.isInteger(lido.equipado?.[e]));
   const base = antigo ? lido.equipado : lido.equipado?.[HEROI_PADRAO];
   for (const h of livres) p.equipado[h] = roupaDe(p, (antigo ? null : lido.equipado?.[h]) ?? base, h);
@@ -366,7 +366,7 @@ export function subirNivel(p, n) {
 
 /** Moedas que uma peça rende ao sair da coleção: o valor dela e metade do que os níveis custaram. */
 export const valorDeVenda = (q) => RARIDADES[q.raridade].venda + Math.floor(gastoEm(q) / 2);
-export const podeSair = (p, q) => !feitaAMao(q) && !q.trancada && !quemUsa(p, q).length;
+export const podeSair = (p, q) => !MODELOS[q.modelo].fixa && !q.trancada && !quemUsa(p, q).length;
 
 export function vender(p, n) {
   const q = pecaDe(p, n);
@@ -454,11 +454,17 @@ export function ofertaDoChefe(andar, p, heroi, sorte = Math.random, protegida = 
     const i = ja >= 0 ? ja : semEpico.length ? 2 : Math.floor(sorte() * 3);
     oferta[i] = nova(ja < 0 && semEpico.length ? tirar(semEpico) : oferta[i].modelo, EPICO);
   }
+  // Uma Mítica de nascença entra no lugar da primeira. Na estreia de um herói, as três são dele.
+  const { andar: desde, chance, protegida: certa } = NASCIDAS_MITICAS;
+  if (andar >= desde && !(dele.length && !dele.some((id) => tem(id)))) {
+    const novas = Object.keys(MODELOS).filter((id) => MODELOS[id].fixa === MITICO && !tem(id));
+    if (novas.length && ((p.semMitica ?? 0) >= certa || sorte() < chance[blocoDoAndar(andar) - 1])) oferta[0] = nova(tirar(novas), MITICO);
+  }
   return oferta;
 }
 
 /** Guarda a escolhida; as outras viram moedas. Com a coleção cheia, ela também. Devolve as moedas. */
-export function receber(p, oferta, i) {
+export function receber(p, oferta, i, andar = 1) {
   let rende = 0;
   oferta.forEach((q, k) => {
     if (k === i && p.pecas.length < LIMITE_DE_PECAS) p.pecas.push({ ...q, n: p.pecas.reduce((m, x) => Math.max(m, x.n), 0) + 1 });
@@ -466,6 +472,7 @@ export function receber(p, oferta, i) {
   });
   p.moedas += rende;
   p.azar = oferta.some((q) => q.raridade >= EPICO) ? 0 : (p.azar ?? 0) + 1;
+  if (andar >= NASCIDAS_MITICAS.andar) p.semMitica = oferta.some((q) => MODELOS[q.modelo].fixa) ? 0 : (p.semMitica ?? 0) + 1;
   return rende;
 }
 

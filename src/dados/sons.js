@@ -5,6 +5,7 @@
 // gira: quanto a altura varia a cada vez     volta: som contínuo, sem emenda
 import { baque, estilhaco, pedras, labareda, descarga, bolhas, onda, corteNoAr, rajada, nota, coro, rosnado, trompa, tambor, puxada, CORPOS } from '../som/materiais.js';
 import { DA_FORJA } from './sonsDaForja.js';
+import { DAS_PECAS } from './sonsDasPecas.js';
 
 /** Uma nota por elemento, todas da mesma escala de cinco notas: quaisquer duas combinam. As seis primeiras são usadas pela ordem. */
 export const NOTAS = { fogo: 523.25, gelo: 587.33, raio: 659.25, vento: 783.99, sombra: 880, luz: 1046.5, terra: 392, agua: 1174.66, sangue: 440, tempo: 1318.51 };
@@ -588,6 +589,7 @@ export const SONS = {
 
   // ---------- Forja ----------
   ...DA_FORJA,
+  ...DAS_PECAS,
 };
 
 /** Quantas variações fabricar de cada som. */
