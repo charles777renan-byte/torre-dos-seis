@@ -87,6 +87,7 @@ import { gerarEfeitosDasRaras } from '../arte/efeitosDasRaras.js';
 import { comecarAndar } from '../sistemas/feitos.js';
 import { TELA } from '../sistemas/tela.js';
 import { Contraste } from '../sistemas/contraste.js';
+import { Luz } from '../sistemas/luz.js';
 
 const FONTE_DE_ALIADO = 'legiao'; // uma das fusões que as relíquias e os emblemas tratam como aliados
 const RITMO_DE_GUARDAR = 10; // segundos de luta entre uma gravação e outra dos ganhos
@@ -204,6 +205,7 @@ export class Jogo extends Phaser.Scene {
     this.uniao = new Uniao(this);
     this.golpe = criarGolpe(this);
     this.especial = criarEspecial(this, this.idEspecial);
+    this.luz = new Luz(this);
     this.contraste = new Contraste(this);
     this.olho = { x: this.jogador.x, y: this.jogador.y, folga: 0, ceu: 0 }; // para onde a tela olha
     this.morrendo = -1;
@@ -1018,6 +1020,7 @@ export class Jogo extends Phaser.Scene {
     this.efeitos.desenhar();
     this.desfecho.desenhar();
     this.celebracao.desenhar();
+    this.luz.desenhar(this.estado.tempo);
     this.contraste.desenhar(); // por último: ele copia o que os outros já puseram no lugar
   }
 }

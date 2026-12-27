@@ -31,7 +31,7 @@ export class Cajadada extends Golpe {
     const { x, y } = jogador;
     const volta = batida % 2;
     jogador.posar(volta ? 'corte_1' : 'corte_0', 0.2);
-    cena.efeitos.anim(this.pecas?.arco ?? 'arco_cajado', 6, x, y, { escala: alcance / 60, angulo, espelhar: volta === 1, seguir: jogador, duracao: 0.22 });
+    this.riscar(this.pecas?.arco ?? 'arco_cajado', x, y, { escala: alcance / 60, angulo, espelhar: volta === 1 });
     cena.horda.noLeque(x, y, alcance, angulo, this.pecas?.golpeMaior?.abertura ?? dados.abertura, (e) => cena.danificar(e, this.forca(n.dano[volta]), dados.id, x, y, dados.empurrao));
     tocar('cajadada', jogador);
   }

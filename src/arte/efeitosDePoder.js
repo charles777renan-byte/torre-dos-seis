@@ -52,6 +52,28 @@ export function corte(cena, chave, abertura, tons) {
   });
 }
 
+/** Sorte fixa por posição. */
+const grao = (x, s) => mod(Math.sin(x * 12.9898 + s * 78.233) * 43758.5453, 1);
+
+/** O rastro de uma arma, de raio 60 e apontado para a direita: a lâmina de luz corre de ponta a ponta, e a cauda se desfia em fios. Tons do fio para dentro, do claro ao escuro. */
+export function rastro(cena, chave, abertura, tons) {
+  const R = 60;
+  folha(cena, chave, 6, 136, 136, (q, dx, dy) => {
+    const r = Math.hypot(dx, dy);
+    if (r > R + 5 || r < 20) return null;
+    const a = Math.atan2(dy, dx);
+    const cabeca = -abertura + Math.min(1, (q + 1) / 3) * abertura * 2;
+    const cauda = q < 3 ? -abertura : -abertura + ((q - 2) / 3.9) * abertura * 2;
+    const f = (a - cauda) / (cabeca - cauda); // 0 na cauda, 1 na ponta
+    if (f < 0 || f > 1) return null;
+    const fora = R + Math.sin(a * 5 + 1) * 1.2 - r;
+    if (fora < 0) return fora > -4 && grao(Math.floor(a * 16), q) > 0.8 ? tons[2] : null; // faíscas que escapam
+    const m = fora / (27 * f ** 0.6 * Math.min(1, (1 - f) * 7 + 0.25) * (1 - q * 0.05));
+    if (m > 1 || (m > 0.12 && grao(Math.floor(fora / 2.2), 3) > f * 1.25 + 0.22)) return null;
+    return m < 0.2 ? tons[0] : m < 0.42 ? tons[1] : m < 0.66 ? tons[2] : m < 0.86 ? tons[3] : tons[4];
+  });
+}
+
 export function gerarEfeitosDePoder(cena) {
   const fogo = [P.G, P.F, P.f, P.g];
   const gelo = [P.w, P.i, P.I, P.J];
