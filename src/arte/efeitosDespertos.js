@@ -3,15 +3,10 @@ import { PALETA as P } from './paleta.js';
 import { folha } from './efeitosDePoder.js';
 import { capsula, elipse, poligono } from './boneco.js';
 import { pintar } from './efeitosDeRai.js';
+import { PINTURAS_2 } from './efeitosDespertos2.js';
+import { AZUL, OURO, VAZIO, TAU, mod, grao, xadrez } from './tintaDesperta.js';
 
 const { sin, cos, abs, floor, max, min, hypot, atan2, PI } = Math;
-const TAU = PI * 2;
-const mod = (a, n) => ((a % n) + n) % n;
-const grao = (x, y, s = 0) => mod(sin(floor(x) * 12.9898 + floor(y) * 78.233 + s) * 43758.5453, 1);
-const xadrez = (x, y) => (floor(x) + floor(y)) % 2 === 0;
-const AZUL = ['#16226a', '#2450c8', '#4a9cf8', '#a8e4ff', '#ffffff'];
-const OURO = ['#7a4a14', '#c88a24', '#ffd35c', '#fff2b0', '#ffffff'];
-const VAZIO = ['#0a0616', '#2a1458', '#6a34b8', '#b890ff', '#f0e4ff'];
 
 const PINTURAS = {
   // Coração do Incêndio: funil de fogo azul, com a boca laranja só na borda.
@@ -307,6 +302,7 @@ const PINTURAS = {
       return d < alto * 0.45 ? P.I : mod((a / TAU) * 16 + d / 14, 1) < 0.5 ? OURO[2] : P.J;
     });
   },
+  ...PINTURAS_2,
 };
 export const DESENHADAS = Object.keys(PINTURAS);
 

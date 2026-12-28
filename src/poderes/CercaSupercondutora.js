@@ -13,6 +13,7 @@ export class CercaSupercondutora extends Poder {
     this.vida = 0;
     this.t = 0;
     this.faisca = 0;
+    this.presos = new Set(); // quem esta cerca já pegou
   }
 
   medidor() { return Math.max(0, Math.min(1, 1 - this.espera / this.dados.recarga)); }
@@ -25,6 +26,7 @@ export class CercaSupercondutora extends Poder {
       this.espera = this.dados.recarga * atributos.recarga;
       this.vida = n.duracao;
       this.fincados = 0;
+      this.presos.clear();
       this.t = 0;
       this.anterior = { x: jogador.x, y: jogador.y };
     }
@@ -86,6 +88,7 @@ export class CercaSupercondutora extends Poder {
         if (!e.vivo || e.cercaAte > agora || distanciaAoSegmento(e.x, e.y, a.x, a.y, b.x, b.y) > 4 + e.raio) continue;
         e.cercaAte = agora + dados.imunidade;
         const dano = n.dano * atributos.dano;
+        this.provar(this.presos.add(e.serie).size);
         cena.horda.prender(e, dados.trava, dano * 0.5, 'cerca');
         cena.danificar(e, dano, 'cerca', a.x, a.y, 0);
       }

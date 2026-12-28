@@ -65,4 +65,66 @@ export const DESPERTAS = {
     resumo: 'Um segundo rio, dourado, corre ao contrário por fora. A cada 5 s os dois transbordam e jogam longe quem carregavam.',
     forca: 1.55, noChefe: 0.9, fora: 42, parte: 0.9, transborda: 5, jato: 3, porVolta: 0.8, arremesso: 260,
   },
+
+  // Parte 2
+  magma: {
+    nome: 'Caldeira Viva', cor: 0xffb02e,
+    prova: { texto: 'Derrube 18 inimigos perto de um só vulcão.', curto: 'num só vulcão', meta: 18, melhor: true },
+    resumo: 'O vulcão não apaga mais. Cinco rios de lava correm dele atrás da horda, e a cada 14 mortos por perto ele explode.',
+    forca: 3, noChefe: 1.2, rios: 5, duraRio: 2.6, comprimento: 135, corre: 190, meia: 11, ritmo: 0.35, parte: 0.5, segue: 170, mortos: 14, raio: 110, explode: 2.6,
+  },
+  bosque: {
+    nome: 'Mãe da Mata', cor: 0xb8e070,
+    prova: { texto: 'Mantenha 12 vinhas de pé por 60 s, somando tudo.', curto: 'com 12 vinhas', meta: 60, sufixo: ' s' },
+    resumo: 'As vinhas viram uma árvore com boca. As raízes buscam os mais fortes e os arrastam até ela. Farta, ela atira frutos.',
+    forca: 1.5, noChefe: 0.45, raizes: 8, alcance: 125, longe: 84, fica: 2.6, ritmo: 0.7, puxao: 150, boca: 44, mordida: 1.5, mastiga: 0.45, farta: 12, frutos: 6, raioFruto: 38, parteFruto: 1.6,
+  },
+  marCongelado: {
+    nome: 'Inverno Inteiro', cor: 0xdff8ff,
+    prova: { texto: 'Quebre o gelo 25 vezes encostando numa ponta.', curto: 'toques', meta: 25 },
+    resumo: 'O gelo corre para seis lados e vira um floco do tamanho da tela. Encoste numa ponta: ele se quebra de fora para dentro.',
+    forca: 1.4, noChefe: 0.55, bracos: 6, placas: 5, comeco: 40, passo: 27, largura: 0.55, recarga: 1.1, espera: 1.2, raio: 80, fim: 1.6,
+  },
+  cerca: {
+    nome: 'Teia Polar', cor: 0x9fe0ff,
+    prova: { texto: 'Prenda 16 inimigos com uma só cerca.', curto: 'numa só cerca', meta: 16, melhor: true },
+    resumo: 'As lâminas ficam no chão e se ligam umas às outras. Com dez de pé, a teia inteira descarrega de uma vez.',
+    forca: 1.1, noChefe: 1, nos: 10, ritmo: 0.5, liga: 130, solta: 230, carga: 0.8, imunidade: 0.8, folga: 22, descarga: 2.4,
+  },
+  adiado: {
+    nome: 'Último Trovão', cor: 0xffe88a,
+    prova: { texto: 'Derrube 12 inimigos com uma só leva de raios.', curto: 'numa só leva', meta: 12, melhor: true },
+    resumo: 'Um orbe guarda parte de todo dano da luta. A cada 3 s ele cai no mais forte e se ramifica por até 14 inimigos.',
+    forca: 4.6, noChefe: 0.2, carga: 3, avisa: 0.6, guarda: 0.45, principal: 3, galhos: 14, pulo: 95, alcance: 170, raio: 56,
+  },
+  exercito: {
+    nome: 'Carga dos Séculos', cor: 0xc8c0ff,
+    prova: { texto: 'Erga 24 mortos de uma vez.', curto: 'de uma vez', meta: 24, melhor: true },
+    resumo: 'Os mortos voltam a cavalo: a cada 3,5 s, duas fileiras saem de você para lados opostos. Mais mortos, fileiras mais largas.',
+    forca: 3.2, noChefe: 4.2, cada: 3.5, minimo: 4, maximo: 8, porMortes: 4, velocidade: 340, dura: 0.85, raio: 20, vao: 32, parte: 1, arremesso: 200,
+  },
+  eclipse: {
+    nome: 'Eclipse Total', cor: 0xffd890,
+    prova: { texto: 'Acerte 16 inimigos com um só clarão.', curto: 'num só clarão', meta: 16, melhor: true },
+    resumo: 'O sol e a lua se separam: ela arrasta a horda, ele queima. Quando um cobre o outro, um clarão enorme varre tudo.',
+    forca: 1.9, noChefe: 0.6, longe: 92, ciclo: 2.6, giro: 1.5, abre: 0.85, raioSol: 36, sol: 1.6, clarao: 1.15,
+  },
+  revoada: {
+    nome: 'Ave da Alvorada', cor: 0xfff0b0,
+    prova: { texto: 'Recupere 40 de vida com as aves.', curto: 'de vida', meta: 40 },
+    resumo: 'As aves viram uma só, enorme. Ela cruza a horda de ponta a ponta, deixa cair penas acesas e cura mais rápido.',
+    forca: 1.75, noChefe: 2.3, velocidade: 300, curva: 5, asa: 40, garra: 2.6, intervalo: 0.45, cadaPena: 0.11, pena: 0.9, raioPena: 26, curaPorSegundo: 4,
+  },
+  foices: {
+    nome: 'Luas Ceifadoras', cor: 0xff8a70,
+    prova: { texto: 'Pegue 200 foices na volta.', curto: 'foices', meta: 200 },
+    resumo: 'Três luas de lâmina rondam você, abrindo e fechando, e crescem a cada corte. A cada 15 mortes, ceifam a tela.',
+    forca: 0.75, noChefe: 3.4, luas: 3, giro: 3.6, dentro: 42, fora: 100, longe: 180, respira: 1.4, raio: 24, maximo: 1.7, esfria: 5, intervalo: 0.35, mortos: 15, duraCeifa: 1.1, ceifa: 2,
+  },
+  furia: {
+    nome: 'Inferno Rubro', cor: 0xff7a40,
+    prova: { texto: 'Tenha 10 inimigos em chamas ao mesmo tempo.', curto: 'em chamas', meta: 10, melhor: true },
+    resumo: 'Cada labareda solta duas ondas, e até cinco com pouca vida. Quem cai em chamas explode e passa o fogo adiante.',
+    forca: 1.4, noChefe: 1, ondas: 2, aMais: 3, entre: 0.16, parte: 0.75, raioEstouro: 36, parteEstouro: 0.8, estouros: 3,
+  },
 };

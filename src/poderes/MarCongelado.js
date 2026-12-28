@@ -45,7 +45,7 @@ export class MarCongelado extends Poder {
       f.ordem = Array.from({ length: f.quantas }, (_, i) => (perto ? f.quantas - 1 - i : i));
       f.bonus = perto === undefined ? 1 : dados.bonus;
       f.quebra = 0;
-      if (perto !== undefined) this.cena.efeitos.luz.explode(8, jogador.x, jogador.y);
+      if (perto !== undefined) { this.cena.efeitos.luz.explode(8, jogador.x, jogador.y); this.provar(1); }
     }
     // 3. A rachadura passa de placa em placa.
     if ((f.quebra -= dt) > 0) return;

@@ -49,6 +49,7 @@ export class ExercitoDeOntem extends Poder {
     const agora = cena.estado.tempo;
     // Os elites voltam primeiro; se poucos morreram, os últimos a cair voltam repetidos.
     const lista = this.mortos.filter((m) => agora - m.quando <= dados.memoria).sort((a, b) => b.elite - a.elite).slice(0, n.soldados);
+    this.provar(lista.length);
     while (lista.length < dados.minimo) {
       const a = Math.random() * 6.28;
       lista.push({ ...this.ultimo, elite: false, x: jogador.x + Math.cos(a) * 40, y: jogador.y + Math.sin(a) * 34 });

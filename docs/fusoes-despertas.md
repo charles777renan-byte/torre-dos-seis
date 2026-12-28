@@ -1,6 +1,6 @@
 # Fusões Despertas
 
-Parte 1 de 4 (10, 10, 10 e 15), construída em 28/12/2026. Falta o teste no computador de quem joga.
+Partes 1 e 2 de 4 (10, 10, 10 e 15), construídas em 28/12/2026. Falta o teste no computador de quem joga.
 
 ## Como funciona
 
@@ -28,6 +28,23 @@ Cada um dos dez elementos aparece duas vezes.
 | Martírio | Perder e recuperar, somando, 100 de vida | **Cem Velas** | As lanças ficam fincadas e queimam. Com 12, todas voltam para você |
 | Trono de Espinhos | 30 derrubados pelos espinhos sem sair do lugar | **Jardim do Rei** | Quando você sai, os espinhos ficam lutando por 9 s. Até dois jardins |
 | Rio Circular | 20 inimigos dando meia volta no rio | **Dois Rios** | Um rio dourado corre ao contrário por fora. A cada 5 s os dois transbordam |
+
+## As dez da parte 2
+
+De novo, cada elemento aparece duas vezes.
+
+| Fusão | Prova | Forma | O que muda |
+|---|---|---|---|
+| Coração de Magma | 18 mortos perto de um só vulcão | **Caldeira Viva** | O vulcão não apaga, solta cinco rios de lava e explode a cada 14 mortos por perto |
+| Bosque Faminto | 12 vinhas de pé por 60 s, somando | **Mãe da Mata** | Uma árvore com boca: as raízes arrastam os mais fortes, e farta ela atira frutos |
+| Mar Congelado | Quebrar o gelo 25 vezes encostando na ponta | **Inverno Inteiro** | Seis faixas de gelo de uma vez, em floco, que se quebram de fora para dentro |
+| Cerca Supercondutora | 16 presos numa só cerca | **Teia Polar** | As lâminas ficam e se ligam entre si. Com dez, a teia toda descarrega |
+| Trovão Adiado | 12 mortos numa só leva de raios | **Último Trovão** | Um orbe guarda parte do dano da luta e cai no mais forte, com até 14 galhos |
+| Exército de Ontem | 24 mortos erguidos de uma vez | **Carga dos Séculos** | Os mortos voltam a cavalo, em duas fileiras para lados opostos |
+| Eclipse | 16 acertos num só clarão | **Eclipse Total** | A lua arrasta, o sol queima, e quando se cobrem vem um clarão enorme |
+| Revoada Clara | 40 de vida recuperada pelas aves | **Ave da Alvorada** | Uma ave só, enorme, cruza a horda e deixa cair penas acesas |
+| Dança das Foices | 200 foices pegas na volta | **Luas Ceifadoras** | Três luas de lâmina rondam você e a cada 15 mortes ceifam a tela |
+| Fúria Rubra | 10 inimigos em chamas ao mesmo tempo | **Inferno Rubro** | Duas a cinco ondas por labareda, mais com pouca vida. Quem cai em chamas explode |
 
 ## Decisões pequenas
 
@@ -82,8 +99,34 @@ Em quantas subidas do robô cuidadoso a prova saiu, e o tempo do meio:
 
 O Martírio pede perder vida, e o cuidadoso quase não apanha. O distraído cumpriu 24 de 25.
 
+### Parte 2
+
+Dano por segundo da forma contra a fusão no nível 3, e as provas na última rodada dos robôs:
+
+| Forma | Horda | Chefe | Cuidadoso cumpriu | Tempo do meio |
+|---|---|---|---|---|
+| Caldeira Viva | 1,5× | 1,7× | 3 de 6 | 12 min 1 s |
+| Mãe da Mata | não comparável | 2,2× | 7 de 7 | 3 min 14 s |
+| Inverno Inteiro | 1,5× | 1,9× | 7 de 7 | 4 min 14 s |
+| Teia Polar | 2,4× | 1,8× | 7 de 7 | 4 min 30 s |
+| Último Trovão | 1,1× | 2,0× | 7 de 7 | 5 min 53 s |
+| Carga dos Séculos | não comparável | 1,6× | 7 de 7 | 3 min 18 s |
+| Eclipse Total | 1,5× | 2,0× | 6 de 7 | 13 min 26 s |
+| Ave da Alvorada | 1,7× | 1,9× | 3 de 7 | 1 min 28 s |
+| Luas Ceifadoras | 1,1× | 1,5× | 7 de 7 | 1 min 46 s |
+| Inferno Rubro | 1,6× | 1,8× | 5 de 7 | 13 min 56 s |
+
+- **Não comparável:** o Bosque e o Exército vivem de mortos, e na medida quase ninguém morre. As duas formas ficaram no mesmo patamar das outras.
+- O Último Trovão guarda dano das outras magias. Sozinho, na medida, ele rende menos do que numa luta com quatro magias.
+- As provas do Magma (22 para 18), do Eclipse (18 para 16), da Revoada (50 para 40) e da Fúria (12 para 10) ficaram um pouco mais fáceis **depois** desta rodada, porque alguém ficava no quase. Não foram medidas de novo.
+
+| Robô | Vitórias com despertar | Vitórias sem |
+|---|---|---|
+| Cuidadoso | 67 de 69 (97%) | 61 de 62 (98%) |
+| Distraído | 27 de 165 (16%) | 12 de 165 (7%) |
+
 Conta de cada quadro com 300 inimigos e três formas juntas: igual ou menor que a das fusões comuns. O desenho na tela só dá para conferir num computador com placa de vídeo.
 
 ## Para as próximas partes
 
-Uma forma nova pede: a linha em `src/dados/despertas.js`, a classe em `src/despertas/`, o desenho em `src/arte/efeitosDespertos.js` e a chamada `this.provar(...)` na fusão. O teste `testes/despertas.test.js` confere o resto.
+Uma forma nova pede: a linha em `src/dados/despertas.js`, a classe em `src/despertas/`, o desenho em `src/arte/efeitosDespertos.js` (ou num arquivo ao lado, como `efeitosDespertos2.js`) e a chamada `this.provar(...)` na fusão. O teste `testes/despertas.test.js` confere o resto.

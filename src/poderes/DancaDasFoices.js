@@ -77,6 +77,7 @@ export class DancaDasFoices extends Poder {
   }
 
   pegar(f) {
+    this.provar(1);
     this.espera = Math.min(this.espera, this.dados.tempoDaPega);
     this.cena.efeitos.luz.explode(5, f.x, f.y);
     tocar('foicePega');
