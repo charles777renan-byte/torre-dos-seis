@@ -440,7 +440,10 @@ export class ModoTeste {
   circular() {
     const { jogador, mundo, horda } = this.cena;
     const alvo = mundo.chefes[0]?.e;
-    this.meio ??= alvo && Math.hypot(alvo.x - jogador.x, alvo.y - jogador.y) < 170 ? alvo : { ...(horda.maisDenso?.(jogador.x, jogador.y, 110, 50) ?? jogador) };
+    if (!this.meio) {
+      const m = alvo && Math.hypot(alvo.x - jogador.x, alvo.y - jogador.y) < 170 ? alvo : horda.maisDenso(jogador.x, jogador.y, 130, 50) ?? jogador;
+      this.meio = m === alvo ? alvo : { x: m.x, y: m.y, raio: 0 };
+    }
     const raio = 46 + (this.meio.raio ?? 0);
     const [dx, dy] = [jogador.x - this.meio.x, jogador.y - this.meio.y];
     const d = Math.hypot(dx, dy) || 1;

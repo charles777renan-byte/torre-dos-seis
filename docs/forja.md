@@ -83,7 +83,7 @@ Cada um pede uma coisa diferente: isca, força, escolha e pressa. Todo ataque av
 - **Como luta:** o mais rápido dos seis (104), com pouca vida (90). Começa sempre com Raio. Luta com duas adagas curvas.
 - **Como chega:** quando a Fênix cai de vez, os cabos se soltam, e uma cena curta mostra Rai na loja de Kuri. Dali em diante você o escolhe na Preparação.
 
-**Dom, Embalo Elétrico:** a cada 300 px corridos, o próximo ataque é crítico. Uma faísca nos pés mostra quando está pronto.
+**Dom, Embalo Elétrico:** a cada 300 px corridos, o golpe seguinte é crítico. Uma faísca nos pés mostra quando está pronto.
 
 **Golpe, Par de Faíscas:** três estocadas rápidas à frente, a cada 1,3 s. Se a primeira for crítica, a faísca salta para mais dois inimigos.
 
@@ -235,3 +235,35 @@ Entregue em 27/12/2026. A pergunta para o seu teste: **os andares continuam surp
 - **Com 300 inimigos,** um quadro leva uns 2 ms nos dois andares. O limite para 60 FPS é 16,7 ms.
 - **Andares 1 a 10:** comparados com a versão anterior, com o mesmo sorteio, deram idênticos.
 - **Escadaria:** no andar 12 ela podia abrir debaixo de você e subir sozinha. Agora abre ao lado, com os prêmios mais juntos se a ilha for pequena, e o que estiver sob os seus pés só vale depois de você sair e voltar.
+
+## 12. Parte 3: o que ficou no jogo
+
+Entregue em 28/12/2026. A pergunta para o seu teste: **Rai é diferente dos outros três?**
+
+**O que entrou:** Rai jogável, com dom, golpe, habilidade, três peças, conjunto, cinco conquistas e sete skins. A cena da loja de Kuri agora termina com ele acordando e se apresentando. Quem já tinha visto a cena volta direto para essa hora.
+
+**Onde mora no código:**
+- **Golpe e habilidade:** `src/golpes/ParDeFaiscas.js` e `src/especiais/CircuitoFechado.js`. **Dom e peças:** `src/entidades/PecasDeRai.js`.
+- **Desenhos:** `src/arte/rai.js`, `skinsDeRai.js`, `skinsRarasDeRai.js` e `efeitosDeRai.js`. **Cena:** `src/cenas/AcolhidaDeRai.js`.
+- **Robô:** `circular()`, em `src/sistemas/teste.js`, dá a volta com o fio.
+
+**O que mudou do desenho:**
+
+| Coisa | Antes | Como ficou | Por quê |
+|---|---|---|---|
+| Fio Solto no Lendário | 3 s | 6 s | a esquiva volta em 3 s: dois fios nunca estariam no chão juntos |
+| Embalo Elétrico | o próximo ataque | o golpe seguinte | deixa claro que é o golpe das adagas, e não uma magia |
+
+**Medido com o robô atento:**
+
+| Subida | Vence o bloco |
+|---|---|
+| Do 9, sem peças | 62% (53 subidas) |
+| Do 9, com as três peças dele | 68% (53 subidas) |
+| Do 5, sem peças | 74% (27 subidas) |
+| Do 1, sem peças | 66% (32 subidas) |
+
+- **Comparação, do 9 com as três peças:** Asahi 81% (26 subidas), Setsu 74% (27) e Nagi 67% (33).
+- **Habilidade, com 70 inimigos em volta:** o Circuito Fechado acerta uns 34, o Bloco Eterno 40, a Carga em Chamas 33 e Oito Ventos 21. Numa subida inteira o robô quase nunca fecha a volta em volta de muita gente. Quanto ela rende na mão de uma pessoa, só o seu teste diz.
+- **Com 300 inimigos,** a conta de um quadro leva 0,65 ms com ele e 0,64 ms com Setsu.
+- **Os outros heróis:** com o mesmo sorteio, as subidas que se repetem iguais na versão anterior deram idênticas também nesta (Asahi e Nagi do 1, Setsu do 9). Nas outras, a versão anterior já varia de uma vez para a outra.
