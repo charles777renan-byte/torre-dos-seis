@@ -359,6 +359,7 @@ export class Jogador {
     if ((estado.andar ?? 1) >= TETO_POR_GOLPE.andar) dano = Math.min(dano, this.cena.atributos.vidaMax * (causa?.chefe ? TETO_POR_GOLPE.chefe : TETO_POR_GOLPE.comum));
     dano *= (this.cena.atributos.defesa ?? 1) * (this.cena.dons?.amparo() ?? 1) * jaVisto(estado.tracos, causa);
     for (const p of Object.values(this.cena.poderes ?? {})) dano = p.amortecer(dano);
+    dano = this.cena.marcas?.amortecer(dano, causa) ?? dano;
     this.cena.reliquias.aoSofrer?.(this.x, this.y);
     dano = this.cena.reliquias.absorver?.(dano) ?? dano;
     if (dano <= 0) { this.invulneravel = JOGADOR.invulneravel; return false; }

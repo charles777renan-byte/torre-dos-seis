@@ -75,9 +75,9 @@ Hoje: Um buraco suga a horda e implode. Cada morto dentro dele aumenta a implos�
 Marca nova: **Peso do Vazio**
 
 - **Moles:** É esticada e puxa os vizinhos junto.
-- **Bichos:** Voadores caem no chão e perdem 2 s.
+- **Bichos:** Cai no chão e perde 1 s. Se voa, perde 2 s.
 - **Gente:** Se agarra a um colega, e os dois são puxados.
-- **Duros:** É amassado: perde a proteção e leva mais dano por trás.
+- **Duros:** É amassado: perde a proteção e leva mais dano por 3 s.
 - **Guardiões:** O buraco abre dentro dele e guarda parte do dano por 3 s, depois solta.
 
 ### Coração de Magma (Fogo + Terra)
@@ -114,7 +114,7 @@ Marca nova: **Lembrança do Fogo**
 - **Bichos:** Tem medo do lugar que queimou e não passa ali.
 - **Gente:** Volta a queimar cada vez que tenta atacar.
 - **Duros:** Guarda o calor: esquenta até estourar em cacos.
-- **Guardiões:** O dano de fogo dos últimos 3 s volta uma vez, pela metade.
+- **Guardiões:** O fogo volta 1 s depois e cobra parte do dano que já fez.
 
 ## Parte 2: os seis primeiros elementos
 
@@ -148,8 +148,8 @@ Hoje: Cortes instantâneos em alvos distantes. O fôlego cheio dobra os cortes.
 
 Marca nova: **Corte em Brasa**
 
-- **Moles:** O corte divide a gosma em duas metades fracas, que já nascem queimando.
-- **Bichos:** Leva um segundo corte se tentar correr.
+- **Moles:** Ao cair, divide-se em duas metades em brasa, que correm até os vizinhos.
+- **Bichos:** Um segundo corte o alcança meio segundo depois.
 - **Gente:** Larga a arma quente e fica 2 s sem ferir você.
 - **Duros:** A lâmina acha a emenda: um corte em cada quatro vale o triplo.
 - **Guardiões:** Os últimos cinco cortes se repetem ao mesmo tempo.
@@ -163,7 +163,7 @@ Marca nova: **Vela Acesa**
 - **Moles:** Queima devagar e ilumina: os vizinhos levam mais dano perto dela.
 - **Bichos:** Corre com a chama e a passa para quem encosta.
 - **Gente:** Entra em pânico e corre para o meio dos colegas.
-- **Duros:** A chama mora por dentro e não apaga até ele cair.
+- **Duros:** A chama mora por dentro e demora três vezes mais para apagar.
 - **Guardiões:** A chama se divide em três, que voltam nele uma por uma.
 
 ### Farol Solar (Fogo + Luz)
@@ -197,10 +197,10 @@ Hoje: Guardas de gelo provocam a horda e, ao cair, congelam tudo em volta.
 Marca nova: **Toque do Fundo**
 
 - **Moles:** Vira uma estátua de gelo que a horda precisa contornar.
-- **Bichos:** Rosna para o guarda e esquece você por 3 s.
+- **Bichos:** Rosna para o guarda mais próximo e esquece você por 3 s.
 - **Gente:** Treme de frio e ataca na metade do ritmo.
 - **Duros:** Ao cair, levanta como um guarda de gelo por 4 s.
-- **Guardiões:** Um guarda aparece ao lado e segura o próximo golpe dele.
+- **Guardiões:** Um guarda bate nele e segura metade do próximo golpe que você levar dele.
 
 ### Prisma (Gelo + Luz)
 
@@ -247,7 +247,7 @@ Marca nova: **Dedo do Céu**
 - **Moles:** Se encolhe de medo e anda devagar.
 - **Bichos:** Olha para cima e para por 1 s.
 - **Gente:** Ajoelha: não ataca enquanto o pilar não cai.
-- **Duros:** O pilar o parte ao meio, se ele tiver menos de 15% da vida.
+- **Duros:** Com menos de 15% da vida, um pilar o parte ao meio.
 - **Guardiões:** Um pilar maior cai nele, mais forte quanto mais vida ele tiver.
 
 ### Revoada Clara (Vento + Luz)
@@ -438,7 +438,7 @@ Marca nova: **Espinho de Rubi**
 
 Hoje: Seu coração pulsa e solta descargas na horda. Quanto menos vida, mais rápido ele bate.
 
-Marca nova: **Compasso**
+Marca nova: **Mesmo Pulso**
 
 - **Moles:** Pulsa junto com você e fere os vizinhos a cada batida.
 - **Bichos:** O coração dispara: ele corre e se cansa, depois para.
