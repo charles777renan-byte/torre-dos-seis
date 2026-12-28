@@ -768,6 +768,7 @@ export class Jogo extends Phaser.Scene {
     pontos *= parteDaCura(estado);
     const entrou = Math.min(pontos, Math.max(0, atributos.vidaMax - estado.vida));
     estado.vida += entrou;
+    if (entrou > 0 && this.marcas) this.marcas.curouEm = estado.tempo;
     for (const id in this.poderes) this.poderes[id].aoCurar(entrou, pontos - entrou);
     this.reliquias.aoCurar(pontos - entrou);
   }

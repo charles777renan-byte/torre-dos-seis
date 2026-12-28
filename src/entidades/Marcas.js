@@ -30,6 +30,7 @@ export class Marcas {
     this.curou = 0;
     this.traco = null;
     this.anteparo = null; // { ate, segura }
+    this.sofreuEm = this.curouEm = -1; // quando você levou o último golpe e se curou pela última vez
     this.revide = null; // a zona que espera o guardião acertar você
     this.contas = { comeco: 0, queda: 0, golpe: 0, guardiao: 0 };
     this.contexto = { id: null, base: 0, solto: false };
@@ -88,6 +89,7 @@ export class Marcas {
 
   /** Um guarda ficou à sua frente: o próximo golpe do guardião perde uma parte. */
   amortecer(dano, causa) {
+    this.sofreuEm = this.agora;
     if (causa?.chefe && this.revide) this.revide.t = 0; // a luz guardada cai agora
     if (!causa?.chefe || !this.anteparo || this.anteparo.ate < this.agora) return dano;
     const { segura } = this.anteparo;

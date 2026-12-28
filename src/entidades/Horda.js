@@ -143,7 +143,7 @@ export class Horda {
       estreia: false, // está se apresentando: nada o prende. Ver Momentos.solo
       naFila: false, vez: 0, atirou: false, plantada: false, pertinho: false, aonde: null, postoX: 0, postoY: 0, // ver Automatos e Torretas
       queimouNa: 0, // em que maré a lava já o pegou
-      marca: null, marcaAte: 0, marcaPronta: 0, marcaDano: 0, marcaMem: null, jeito: null, erra: 0, golpeMarcado: 0, arrasto: 1, arrastoAte: 0, tom: 0xffffff, tomAte: 0, barras: null, // ver Marcas
+      marca: null, marcaAte: 0, marcaPronta: 0, marcaDano: 0, marcaMem: null, jeito: null, erra: 0, fraco: false, golpeMarcado: 0, arrasto: 1, arrastoAte: 0, tom: 0xffffff, tomAte: 0, barras: null, // ver Marcas
       daCena: false, cacador: false, segurou: -1, // faz parte de uma cena do andar, e quando o broquel dele segurou o último golpe
     });
     e.modulo = this.moduloDe(t);
