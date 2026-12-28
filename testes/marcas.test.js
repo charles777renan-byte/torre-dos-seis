@@ -259,3 +259,18 @@ test('todo texto de marca cabe em duas linhas da página do Grimório', () => {
     for (const tipo of TIPOS) assert.ok(quebrar(`${m[tipo]}.`, 268).length <= 2, `${id} ${tipo}: ${m[tipo]}`);
   }
 });
+
+test('duas fusões no mesmo instante: a marca atrasada não mexe na memória da outra', () => {
+  // Era assim que um inimigo ficava sem lugar no mapa, e a partida parava mais tarde, nos cristais de mana.
+  for (const antes of prontas) for (const depois of prontas) for (const bicho of Object.values(DOS_TIPOS)) {
+    if (antes === depois) continue;
+    const cena = luta();
+    const e = cena.chamar(bicho, 40, 0);
+    for (let vez = 0; vez < 2; vez++) {
+      cena.marcas.aoFerir(e, 40, 40, antes);
+      cena.marcas.aoFerir(e, 40, 40, depois);
+      cena.passar(0.1);
+    }
+    for (const campo of ['x', 'y', 'vida', 'arrasto', 'manso', 'tonto']) assert.ok(Number.isFinite(e[campo]), `${antes} e ${depois} em ${bicho}: ${campo} = ${e[campo]}`);
+  }
+});
