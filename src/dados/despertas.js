@@ -15,7 +15,7 @@ export const DESPERTAS = {
     nome: 'Solstício', cor: 0xffe0b0,
     prova: { texto: 'Estoure 5 congelados com um só giro de fogo.', curto: 'num só giro', meta: 5, melhor: true },
     resumo: 'Gelo e fogo batem juntos, um de cada lado, e trocam de lado a cada golpe. O vapor fica no ar e cozinha quem passa.',
-    forca: 3.5, noChefe: 0.55, recarga: 1.15, nuvens: 7, raioNuvem: 42, duraNuvem: 2.4, ritmoNuvem: 0.4, parteNuvem: 0.35,
+    forca: 4.6, noChefe: 0.3, recarga: 1.15, nuvens: 7, raioNuvem: 42, duraNuvem: 2.4, ritmoNuvem: 0.4, parteNuvem: 0.35,
   },
   enguias: {
     nome: 'Leviatã', cor: 0x6ad0ff,
@@ -27,7 +27,7 @@ export const DESPERTAS = {
     nome: 'Juízo Final', cor: 0xfff4b0,
     prova: { texto: 'Derrube 3 elites com os pilares.', curto: 'elites', meta: 3 },
     resumo: 'Um pilar enorme desce e caminha do mais forte ao próximo. No fim, explode em cruz. Se você não se move quando ele desce, vêm dois.',
-    forca: 6, noChefe: 0.62, dura: 3.4, recarga: 0.6, velocidade: 270, ritmo: 0.2, parte: 0.42, raio: 1.05, fim: 2.2, raioDoFim: 104, visita: 0.35,
+    forca: 7, noChefe: 0.42, dura: 3.4, recarga: 0.6, velocidade: 270, ritmo: 0.2, parte: 0.42, raio: 1.05, fim: 2.2, raioDoFim: 104, visita: 0.35,
   },
   vazio: {
     nome: 'Horizonte Final', cor: 0xb890ff,
