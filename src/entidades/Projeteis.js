@@ -11,6 +11,7 @@ export class Projeteis {
 
   /** "quem" é o inimigo que atirou, para um projétil devolvido achar o caminho de volta. */
   disparar(x, y, angulo, velocidade, dano, causa, dono = null, vida = 6, quem = dono?.e ?? null) {
+    if (quem && !dono && this.cena.marcas?.aoAtacar(quem)) angulo += Math.random() < 0.5 ? 1.3 : -1.3; // a marca de uma fusão o fez errar
     const p = this.livres.pop();
     if (!p) return null;
     Object.assign(p, { x, y, vx: Math.cos(angulo) * velocidade, vy: Math.sin(angulo) * velocidade, dano, causa, dono, vida, quem, serie: quem?.serie, nosso: false });

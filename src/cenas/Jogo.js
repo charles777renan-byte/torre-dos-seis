@@ -17,6 +17,7 @@ import { uniaoDe } from '../sistemas/uniao.js';
 import { doPacto, manaExtra, parteDaCura } from '../sistemas/pactos.js';
 import { DESPERTAR } from '../dados/despertar.js';
 import { Herancas } from '../entidades/Herancas.js';
+import { Marcas } from '../entidades/Marcas.js';
 import { Brasas } from '../entidades/Brasas.js';
 import { dadosDoPoder, descreverCarta, fusoesDisponiveis, resolverNiveis } from '../sistemas/cartas.js';
 import { REGRA, BRILHO } from '../dados/rupturas.js';
@@ -83,6 +84,7 @@ import { criarEspecial } from '../especiais/index.js';
 import { folhaDe } from '../arte/vestir.js';
 import { prepararAndar } from '../arte/sobDemanda.js';
 import { gerarEfeitosDaForja } from '../arte/efeitosDaForja.js';
+import { gerarSinaisDasMarcas } from '../arte/sinaisDasMarcas.js';
 import { gerarEfeitosDasRaras } from '../arte/efeitosDasRaras.js';
 import { comecarAndar } from '../sistemas/feitos.js';
 import { TELA } from '../sistemas/tela.js';
@@ -156,6 +158,7 @@ export class Jogo extends Phaser.Scene {
     this.recalcular();
     if (!ponto) this.estado.vida = this.atributos.vidaMax;
     gerarEfeitosDaForja(this);
+    gerarSinaisDasMarcas(this);
     gerarEfeitosDasRaras(this, this.pecas.map((q) => q.modelo));
     prepararAndar(ANDARES[(this.estado.andar - 1) % ANDARES.length]);
     this.cenario = new Cenario(this);
@@ -202,6 +205,7 @@ export class Jogo extends Phaser.Scene {
     this.brilhosDeAgora = { quantos: 0, ate: 0 };
     this.brasas = new Brasas(this);
     this.herancas = new Herancas(this);
+    this.marcas = new Marcas(this); // o que cada fusão deixa em cada tipo de inimigo
     this.uniao = new Uniao(this);
     this.golpe = criarGolpe(this);
     this.especial = criarEspecial(this, this.idEspecial);
@@ -447,6 +451,7 @@ export class Jogo extends Phaser.Scene {
     this.golpe.avancar(dt, atuais);
     this.efeitos.apice = false;
     this.brasas.avancar(dt);
+    this.marcas.avancar(dt);
     this.herancas.avancar(dt);
     this.uniao.avancar(dt);
     this.reliquias.avancar(dt, jogador.andado);
@@ -643,6 +648,7 @@ export class Jogo extends Phaser.Scene {
       e.ky = dy * f;
     }
     if (!repetido) for (const id in this.poderes) this.poderes[id].aoFerir(e, efetivo, fonte);
+    if (!repetido && !this.herancas.agindo) this.marcas?.aoFerir(e, valor, efetivo, fonte, this.ardendo);
     if (!this.ardendo && !repetido) { this.reliquias.aoFerir(e, valor, fonte); this.dons.aoFerir(e, valor, fonte, empurrao); this.tracos.aoFerir(e, valor, fonte, critico, empurrao); this.herancas.aoFerir(e, valor, fonte); }
     e.controle?.aoLevar?.(passa, ox, oy); // o Colosso conta em que peça você bate
     if (e.vida <= 0 && this.treino?.eternos) e.vida = e.vidaMax;
@@ -712,6 +718,7 @@ export class Jogo extends Phaser.Scene {
   /** "fonte" é quem deu o último golpe; no Tempo Parado, ninguém em especial. */
   abater(e, fonte = null) {
     e.vivo = false;
+    this.marcas?.aoAbater(e);
     const monte = this.ossadas.guardar(e); // o monte nasce onde ele caiu, então esse corpo não voa
     const parte = Boolean(e.tipo.parte) && !e.engolido; // o Slime de Magma se abre em dois no lugar
     if (e.tipo.estoura && !e.engolido) this.horda.centelhas.cair(e);
@@ -761,6 +768,7 @@ export class Jogo extends Phaser.Scene {
     pontos *= parteDaCura(estado);
     const entrou = Math.min(pontos, Math.max(0, atributos.vidaMax - estado.vida));
     estado.vida += entrou;
+    if (entrou > 0 && this.marcas) this.marcas.curouEm = estado.tempo;
     for (const id in this.poderes) this.poderes[id].aoCurar(entrou, pontos - entrou);
     this.reliquias.aoCurar(pontos - entrou);
   }
@@ -1009,6 +1017,7 @@ export class Jogo extends Phaser.Scene {
     this.projeteis.desenhar(this.estado.tempo);
     this.brasas.desenhar(this.estado.tempo);
     this.herancas.desenhar(this.estado.tempo);
+    this.marcas.desenhar(this.estado.tempo);
     this.uniao.desenhar();
     this.especial.desenhar(this.estado.tempo);
     this.reliquias.desenhar(this.estado.tempo);

@@ -16,6 +16,8 @@ import { ESPECIAIS } from '../dados/especiais.js';
 import { HEROIS, HEROI_PADRAO } from '../dados/herois.js';
 import { tocar } from '../sistemas/som.js';
 import { FUSOES, fusaoDoPar } from '../dados/fusoes.js';
+import { MARCAS, TIPOS_DE_INIMIGO } from '../dados/marcas.js';
+import { gerarSinaisDasMarcas } from '../arte/sinaisDasMarcas.js';
 import { REGRA, RUPTURAS } from '../dados/rupturas.js';
 import { valoresDe } from '../dados/bigorna.js';
 import { rupturaCom } from '../sistemas/rupturas.js';
@@ -53,6 +55,8 @@ export class Grimorio extends Phaser.Scene {
   /** Com "jogo", a aba das fusões conhece a partida: revela mais e deixa marcar a que você quer seguir. */
   create({ volta, aba = 0, jogo = null, topo = 0, foco = null }) {
     const { width, height } = TELA;
+    this.naMarca = false; // a página da fusão mostra a marca dela no lugar do resumo
+    gerarSinaisDasMarcas(this);
     this.volta = volta;
     this.jogo = jogo;
     this.estado = jogo?.estado ?? null;
@@ -71,6 +75,8 @@ export class Grimorio extends Phaser.Scene {
     painelDePedra(this, this.fundo, 10, 40, 308, 308, titulo);
     painelDePedra(this, this.fundo, 328, 40, 302, 308, ' ');
     this.titulo = texto(this, 342, 47, '', { cor: PEDRA.texto });
+    this.botaoDaMarca = null;
+    if (!aba) this.porBotaoDaMarca();
     const alvo = this.estado && alvoAtual(this.estado);
     this.nav = navegar(this, itens, { inicial: foco ?? Math.max(0, itens.findIndex((q) => q.id === alvo)), aoFocar: (q) => this.mostrar(q) });
     if (this.escondidos) this.input.on('wheel', (_p, _o, _x, dy) => this.rolar(Math.sign(dy)));
@@ -78,6 +84,7 @@ export class Grimorio extends Phaser.Scene {
     aoTeclar(this, {
       ...this.nav.teclas, ArrowUp: vertical(-1), KeyW: vertical(-1), ArrowDown: vertical(1), KeyS: vertical(1),
       ...Object.fromEntries(ABAS.map((_, i) => [`Digit${i + 1}`, () => this.trocar(i)])),
+      KeyE: () => this.virarPagina(),
       Tab: () => this.trocar(aba + 1), KeyQ: () => this.trocar(aba + 1),
       Escape: () => this.voltar(), KeyP: () => this.voltar(), KeyG: () => this.voltar(),
     });
@@ -290,7 +297,45 @@ export class Grimorio extends Phaser.Scene {
     for (const o of this.partes) o.destroy();
     this.partes = [];
     if (this.aba) this.paginaDeItem(q);
-    else { this.pintarEscada(q); this.paginaDeFusao(q); }
+    else {
+      this.pintarEscada(q);
+      for (const o of this.botaoDaMarca?.partes ?? []) o.setVisible(q.vista);
+      if (this.naMarca && q.vista) this.paginaDaMarca(q);
+      else this.paginaDeFusao(q);
+    }
+  }
+
+  /** No alto da página: vira entre a fusão e a marca que ela deixa. */
+  porBotaoDaMarca() {
+    const b = this.botaoDaMarca = botao(this, 522, 43, 98, { a: 19, tecla: 'E', nome: 'Ver marca' });
+    this.add.zone(b.x, b.y, b.l, b.a).setOrigin(0).setInteractive({ useHandCursor: true }).on('pointerover', () => b.pintar(true)).on('pointerout', () => b.pintar(false)).on('pointerdown', () => this.virarPagina());
+  }
+
+  virarPagina() {
+    const q = this.casas?.[this.nav.foco];
+    if (this.aba || !q?.vista) return;
+    tocar('menu');
+    this.naMarca = !this.naMarca;
+    this.botaoDaMarca.nome = this.naMarca ? 'Ver fusão' : 'Ver marca';
+    this.botaoDaMarca.pintar(false);
+    this.mostrar(q);
+  }
+
+  /** O que a marca da fusão faz em cada tipo de inimigo, com o sinal que aparece em cima dele. */
+  paginaDaMarca({ id }) {
+    const g = this.pagina();
+    const f = FUSOES[id];
+    const m = MARCAS[id];
+    this.titulo.setText('Marca da fusão');
+    vaga(g, 344, 70, 34, f.cor, fundoDaCor(f.cor));
+    this.partes.push(this.add.image(361, 87, 'arte', f.icone).setScale(2), texto(this, 388, 70, m.nome, { escala: 2, cor: PEDRA.ouro }), texto(this, 388, 93, f.nome, { cor: PEDRA.fraco }));
+    Object.entries(TIPOS_DE_INIMIGO).forEach(([tipo, t], i) => {
+      const y = 112 + i * 46;
+      ret(g, 344, y, 270, 1, PEDRA.junta);
+      if (i < 4) this.partes.push(this.add.image(352, y + 12, 'sinal_marca', i).setTint(f.cor));
+      else { ret(g, 346, y + 9, 13, 6, PEDRA.funda); ret(g, 347, y + 10, 8, 4, f.cor); }
+      this.partes.push(texto(this, 364, y + 5, t.nome, { cor: PEDRA.texto }), texto(this, 614, y + 5, t.regra, { origem: 1, cor: PEDRA.fraco }), texto(this, 346, y + 18, `${m[tipo]}.`, { largura: 268, cor: PEDRA.texto }));
+    });
   }
 
   /** Escreve no meio da página e devolve onde o texto termina. */

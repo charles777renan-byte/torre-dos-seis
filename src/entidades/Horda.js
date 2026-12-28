@@ -143,6 +143,7 @@ export class Horda {
       estreia: false, // está se apresentando: nada o prende. Ver Momentos.solo
       naFila: false, vez: 0, atirou: false, plantada: false, pertinho: false, aonde: null, postoX: 0, postoY: 0, // ver Automatos e Torretas
       queimouNa: 0, // em que maré a lava já o pegou
+      marca: null, marcaAte: 0, marcaPronta: 0, marcaDano: 0, marcaMem: null, jeito: null, erra: 0, fraco: false, golpeMarcado: 0, arrasto: 1, arrastoAte: 0, tom: 0xffffff, tomAte: 0, barras: null, // ver Marcas
       daCena: false, cacador: false, segurou: -1, // faz parte de uma cena do andar, e quando o broquel dele segurou o último golpe
     });
     e.modulo = this.moduloDe(t);
@@ -153,6 +154,7 @@ export class Horda {
     if (t.atravessa) this.mirar(e);
     this.maiorRaio = Math.max(this.maiorRaio, e.raio);
     e.sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.MULTIPLY).setVisible(true).setPosition(x, y).setScale(tamanho).setRotation(0).setAlpha(1);
+    if (e.sprite.flipY) e.sprite.flipY = false; // o corpo de antes pode ter caído de costas
     this.vivos.push(e);
     this.cena.mundo.evento?.aoSurgir(e);
     return e;
@@ -302,7 +304,7 @@ export class Horda {
   encostar(e, dano, contato = false) {
     const { jogador } = this.cena;
     if (!e.elite && (this.cena.dons?.atropela?.(e) || jogador.atropelar?.(e))) return;
-    if (e.manso <= 0) jogador.ferir(dano, e.tipo, contato);
+    if (e.manso <= 0 && !this.cena.marcas?.aoAtacar(e)) jogador.ferir(dano, e.tipo, contato);
   }
 
   /** O corpo volta para a pilha dos que podem nascer. */
@@ -341,6 +343,7 @@ export class Horda {
     const pressaGeral = this.cena.mundo.velocidade;
     const { especial } = this.cena;
     const abraco = this.abraco;
+    const { marcas } = this.cena;
     const { distancia } = this.cena.poderes; // Distância Infinita, se estiver com você
 
     this.par ^= 1;
@@ -404,12 +407,18 @@ export class Horda {
 
       if (e.marcha > 0 && (e.marcha -= dt) <= 0) e.atravessa = Boolean(e.tipo.atravessa);
       if (e.sobrecarga > 0) e.sobrecarga -= dt;
-      const pressa = pressaGeral * especial.ritmoDe(e) * (distancia?.ritmoEm(dist) ?? 1);
+      const pressa = pressaGeral * especial.ritmoDe(e) * (distancia?.ritmoEm(dist) ?? 1) * (e.arrastoAte > 0 ? marcas.ritmoDe(e) : 1);
       e.fase += dt * e.tipo.ritmo * pressa;
       e.perto = dist < e.raio + PERTO;
       if (abraco > 0 && dist < e.raio + 6 + ABRACO.folga) this.tontear(e, abraco); // antes de cada um decidir como anda
       if (e.bote > 0) e.bote -= dt;
       if (e.tonto > 0) e.tonto -= dt;
+      if (e.jeito && marcas.mover(e, dt, pressa)) { // a marca de uma fusão manda no passo dele
+        if ((i & 1) === this.par) this.separar(i, e, dt * 2);
+        if (dist < e.raio + 6) this.encostar(e, e.dano, !e.elite);
+        if (e.manso > 0) e.manso -= dt;
+        continue;
+      }
       let ritmo = pressa * (e.sobrecarga > 0 ? 1.5 : 1) * (e.tonto > 0 ? 0.45 : 1);
       if (e.tipo.choca) { if ((e.espera -= dt) <= 0) { this.cena.eclodir(e); continue; } }
       else if (e.modulo) {
@@ -502,6 +511,7 @@ export class Horda {
 
   /** O andar foi vencido: todos se desfazem, sem contar como abate. */
   dissipar() {
+    this.cena.marcas?.limpar();
     this.alcateias.limpar();
     this.cantos.limpar();
     for (const m of this.modulos) m.limpar();
@@ -671,7 +681,7 @@ export class Horda {
       const branco = e.brilho > 0;
       const aceso = !branco && !e.pedra && e.aceso > 0; // depois do branco, a cor do elemento clareia o desenho sem apagar o rosto
       const modo = branco || e.pedra ? Phaser.TintModes.FILL : aceso ? Phaser.TintModes.SCREEN : Phaser.TintModes.MULTIPLY;
-      const cor = branco ? 0xffffff : aceso ? enfraquecer(corDoCorpo(e.elemento), ACERTO.forca * Math.sqrt(e.aceso / ACERTO.cor)) : e.preso > 0 ? (e.gelo ? GELO : CHOQUE) : e.sobrecarga > 0 ? 0xffe14a : e.cor ?? (e.tipo.chefe ? 0xffffff : e.queima > 0 ? 0xffa070 : e.molhado > 0 ? MOLHADO : e.tonto > 0 ? tonto : this.escuro ? this.escuro(e) : 0xffffff);
+      const cor = branco ? 0xffffff : aceso ? enfraquecer(corDoCorpo(e.elemento), ACERTO.forca * Math.sqrt(e.aceso / ACERTO.cor)) : e.preso > 0 ? (e.gelo ? GELO : CHOQUE) : e.sobrecarga > 0 ? 0xffe14a : e.cor ?? (e.tipo.chefe ? 0xffffff : e.queima > 0 ? 0xffa070 : e.tomAte > agora ? e.tom : e.molhado > 0 ? MOLHADO : e.tonto > 0 ? tonto : this.escuro ? this.escuro(e) : 0xffffff);
       if (s.tintMode !== modo) s.setTintMode(modo);
       if (s.tintTopLeft !== cor) s.setTint(cor);
       if (e.gelo && e.preso > 0 && cascas < this.cascas.length) {

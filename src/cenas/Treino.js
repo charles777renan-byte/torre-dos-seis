@@ -16,6 +16,7 @@ import { ANDARES, BLOCOS, blocoCompleto } from '../dados/andares/index.js';
 import { EVENTOS } from '../dados/eventos.js';
 import { CHEFES } from '../dados/chefes.js';
 import { INIMIGOS } from '../dados/inimigos.js';
+import { TIPOS_DE_INIMIGO, tipoDoInimigo } from '../dados/marcas.js';
 import { RUPTURAS, LUME, BRILHO } from '../dados/rupturas.js';
 import { SEGUNDA } from '../dados/bigorna.js';
 import { nomesDasRupturas, textoDaRuptura, valorDaRuptura } from '../sistemas/relatorio.js';
@@ -403,7 +404,7 @@ export class Treino extends Phaser.Scene {
     Object.entries(INIMIGOS).forEach(([id, d], i) => {
       const x = 24 + (i % 12) * 49;
       const y = 73 + Math.floor(i / 12) * 45; // três fileiras de doze
-      this.casa(x, y, 47, 43, { nome: d.nome, icone: d.quadros[0], cor: PEDRA.pedra }, { ligada: true, corte: 37, naMao: d.broquel ? ESCUDO : null, sobre: `Chama ${treino.quantos} em volta de você. ${d.matilha ? 'Cada um vem com mais dois. ' : d.buraco ? 'No gelo, sai de um buraco; fora dele, cai no chão. ' : ''}A força segue o andar e o momento em que você está.`, acao: () => treino.inimigos(id) });
+      this.casa(x, y, 47, 43, { nome: d.nome, icone: d.quadros[0], cor: PEDRA.pedra }, { ligada: true, corte: 37, naMao: d.broquel ? ESCUDO : null, sobre: `Chama ${treino.quantos} em volta de você. ${d.matilha ? 'Cada um vem com mais dois. ' : d.buraco ? 'No gelo, sai de um buraco; fora dele, cai no chão. ' : ''}Tipo: ${TIPOS_DE_INIMIGO[tipoDoInimigo(d)].nome}. A força segue o andar e o momento em que você está.`, acao: () => treino.inimigos(id) });
     });
     this.chave(24, 211, 193, 'eternos', 'Inimigos não caem', 'Eles levam o dano e continuam de pé: bom para medir o dano por segundo.');
     this.chave(224, 211, 193, 'congelado', 'Mundo parado', 'Só você se mexe e ataca. Bom para olhar os efeitos com calma.');
