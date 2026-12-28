@@ -30,6 +30,7 @@ export class Marcas {
     this.curou = 0;
     this.traco = null;
     this.anteparo = null; // { ate, segura }
+    this.revide = null; // a zona que espera o guardião acertar você
     this.contas = { comeco: 0, queda: 0, golpe: 0, guardiao: 0 };
     this.contexto = { id: null, base: 0, solto: false };
   }
@@ -87,6 +88,7 @@ export class Marcas {
 
   /** Um guarda ficou à sua frente: o próximo golpe do guardião perde uma parte. */
   amortecer(dano, causa) {
+    if (causa?.chefe && this.revide) this.revide.t = 0; // a luz guardada cai agora
     if (!causa?.chefe || !this.anteparo || this.anteparo.ate < this.agora) return dano;
     const { segura } = this.anteparo;
     this.anteparo = null;
@@ -398,7 +400,7 @@ export class Marcas {
 
   limpar() {
     for (const l of [this.zonas, this.ecos]) { for (const z of l) { this.largarImagem(z.img); z.vivo = false; } l.length = 0; }
-    this.anteparo = null;
+    this.anteparo = this.revide = null;
     this.fila.length = this.adiados.length = this.fios.length = 0;
   }
 

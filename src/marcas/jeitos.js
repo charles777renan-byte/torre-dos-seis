@@ -20,7 +20,7 @@ export const JEITOS = {
   /** Parado. */
   para() {},
   /** No chão: quem voa cai. */
-  caido(e, j) { if (j.sobe === undefined) { j.sobe = e.sobe; e.sobe = min(0, e.sobe); } },
+  caido(e, j) { if (j.sobe === undefined) { j.sobe = e.sobe; e.sobe = min(0, e.sobe); if (j.avesso) e.sprite.flipY = true; } },
   /** Para longe de um ponto, ou de você. */
   foge(e, j, dt, v, cena) {
     const de = j.de ?? cena.jogador;
@@ -79,5 +79,6 @@ export const JEITOS = {
 /** O que cada jeito mudou no corpo volta ao lugar quando ele acaba. */
 export function desfazer(e, j) {
   if (j.sobe !== undefined) e.sobe = j.sobe;
+  if (j.avesso) e.sprite.flipY = false;
   if (j.nome === 'pula') e.altura = 0;
 }

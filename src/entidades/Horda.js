@@ -154,6 +154,7 @@ export class Horda {
     if (t.atravessa) this.mirar(e);
     this.maiorRaio = Math.max(this.maiorRaio, e.raio);
     e.sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.MULTIPLY).setVisible(true).setPosition(x, y).setScale(tamanho).setRotation(0).setAlpha(1);
+    if (e.sprite.flipY) e.sprite.flipY = false; // o corpo de antes pode ter caído de costas
     this.vivos.push(e);
     this.cena.mundo.evento?.aoSurgir(e);
     return e;
