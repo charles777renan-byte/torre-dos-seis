@@ -1,0 +1,34 @@
+# Roda todos os testes a cada envio, em qualquer branch que tenha este arquivo.
+# Máquina padrão do GitHub, gratuita em repositório público.
+name: Testes
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um envio novo na mesma branch cancela o anterior, que já ficou velho.
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    name: Testes ${{ matrix.parte }} de 4
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false # uma parte com erro não esconde o resultado das outras
+      matrix:
+        parte: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # O projeto não tem dependências, então não há "npm install".
+      - run: npm test -- --test-shard=${{ matrix.parte }}/4
