@@ -60,11 +60,13 @@ const FONTES = 6;
 
 /** De onde vieram as moedas, só o que rendeu algo. Cabem seis linhas: com mais que isso, o que se arriscou vira uma, e depois o que a torre pagou. */
 export function linhasDosGanhos(g) {
-  const { pactos = 0, provacao = 0, missoes = 0 } = g;
-  const montar = (torre, risco) => [['Tempo', g.tempo], ...torre, ['Novidades', g.novidades], ['Missões', missoes], ['Bolso', g.bolso], ...risco].filter(([, v]) => v);
-  const [soltos, juntos] = [[['Pactos', pactos], ['Provação', provacao]], [['Riscos', pactos + provacao]]];
+  const { pactos = 0, provacao = 0, missoes = 0, dia = 0 } = g;
+  const montar = (torre, guilda, risco) => [['Tempo', g.tempo], ...torre, ...guilda, ['Novidades', g.novidades], ['Bolso', g.bolso], ...risco].filter(([, v]) => v);
+  const riscos = [['Riscos', pactos + provacao]];
   const torre = [['Guardiões', g.guardioes], ['Bloco', g.bloco]];
-  return [montar(torre, soltos), montar(torre, juntos)].find((l) => l.length <= 6) ?? montar([['Guardiões', g.guardioes + g.bloco]], juntos);
+  const juntos = [['Guardiões', g.guardioes + g.bloco]];
+  const guilda = [['Missões', missoes], ['Do dia', dia]];
+  return [montar(torre, guilda, [['Pactos', pactos], ['Provação', provacao]]), montar(torre, guilda, riscos), montar(juntos, guilda, riscos)].find((l) => l.length <= 6) ?? montar(juntos, [['Prêmios', missoes + dia]], riscos);
 }
 
 /** O resumo da subida: o que você fez, de onde veio o dano e o que fica com você. */
@@ -127,7 +129,7 @@ export class Fim extends Phaser.Scene {
 
   subida(estado, antes, batidos) {
     const missoes = missoesDe(estado);
-    painelDePedra(this, this.g, 10, 62, 196, 206, 'Esta subida');
+    painelDePedra(this, this.g, 10, 62, 196, 206, estado.dia ? 'Andar do Dia' : 'Esta subida');
     if (antes) texto(this, 196, 69, 'recorde', { origem: 1, cor: PEDRA.brilho });
     [
       ['Andar', String(estado.andar), 'andar', antes?.andar && String(antes.andar)],

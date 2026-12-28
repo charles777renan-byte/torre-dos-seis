@@ -49,8 +49,8 @@ export class AvisoDaGuilda {
     const { tempo } = this.jogo.estado;
     const fila = this.jogo.missoesAgora;
     if (!this.agora) {
-      // A faixa da torre fala primeiro: as duas dividem o mesmo pé de tela.
-      if ((!fila.length && !this.porLer) || this.jogo.mundo.faixa()) return;
+      // A torre e os recados falam primeiro: eles dividem o mesmo pé de tela.
+      if ((!fila.length && !this.porLer) || this.jogo.mundo.faixa() || this.jogo.recado) return;
       if (this.porLer) { this.porLer = false; this.abrir(TITULO, this.jogo.estado.missoes.ids, LEITURA, tempo); return; }
       this.abrir('Missão cumprida', [fila.shift()], CUMPRIDA, tempo);
       tocar('conquista');

@@ -1,3 +1,4 @@
+import { daTorreNoDia } from './dia.js';
 import { MOEDAS_POR_PROVACAO, PROVACOES } from '../dados/provacoes.js';
 import { BLOCOS } from '../dados/andares/index.js';
 
@@ -46,8 +47,8 @@ export function vencerProvacao(p, bloco, n) {
 // ---------- Na luta ----------
 
 const nivel = (estado) => estado?.provacao ?? 0;
-/** O valor de uma regra, se ela já vale nesta subida; senão, "sem". */
-const regra = (estado, campo, sem) => { const i = PROVACOES.findIndex((d) => campo in d); return nivel(estado) > i ? PROVACOES[i][campo] : sem; };
+/** O valor de uma regra, se ela já vale nesta subida; senão, "sem". O Andar do Dia não tem Provação: as dele entram no lugar. */
+const regra = (estado, campo, sem) => { if (estado?.dia) return daTorreNoDia(estado, campo, sem); const i = PROVACOES.findIndex((d) => campo in d); return nivel(estado) > i ? PROVACOES[i][campo] : sem; };
 
 export const vidaNaProvacao = (estado) => regra(estado, 'vida', 1);
 export const pressaNaProvacao = (estado) => regra(estado, 'velocidade', 1);

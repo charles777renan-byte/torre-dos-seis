@@ -16,6 +16,7 @@ import { criarEstado } from './estado.js';
 import { PROVACAO_MAXIMA } from './provacoes.js';
 import { bonusDe } from './equipamentos.js';
 import { contaNova, contaPerdida } from './conta.js';
+import { voltarDia } from './dia.js';
 import { voltarMissoes } from './missoes.js';
 import { lerCrescimento } from './rupturas.js';
 import { MOSTRUARIO, registrarPartida, progressoTravado } from './salvamento.js';
@@ -126,6 +127,7 @@ export function voltarEstado(ponto) {
   e.conta = ponto.estado.conta ? { ...contaNova(), parado: contaPerdida().parado, ...ponto.estado.conta } : contaPerdida(ponto.estado, ponto.pecas);
   if (!Array.isArray(e.conquistas)) e.conquistas = [];
   e.missoes = voltarMissoes(e.missoes);
+  e.dia = voltarDia(e.dia);
   Object.assign(e.despertar, { ativo: 0, exaustao: 0 });
   e.equipamento = bonusDe(ponto.pecas, e.chefes);
   if (!e.vila || typeof e.vila !== 'object') e.vila = criarEstado().vila;

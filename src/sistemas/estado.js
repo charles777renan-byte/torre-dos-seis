@@ -52,6 +52,7 @@ export function criarEstado(heroi = HEROI_PADRAO) {
     primeiraLivre: false, // Página Aberta, da loja: a primeira escolha troca sem gastar
     manaGuardada: 0, // partes de nível a receber no próximo instante
     vila: { moradores: {}, prato: null, gasto: false, primeira: null }, // o que veio da Vila; ver sistemas/vila.js
+    dia: null, // o Andar do Dia: { data, bloco, regras, vezes }; ver sistemas/dia.js
     provacao: 0, // a de Orin, escolhida antes de subir; ver sistemas/provacoes.js
     prometida: null, // a magia que o Arquimago garante na primeira escolha de quem já começa com outra
     sorteios: SORTEIOS_INICIAIS,

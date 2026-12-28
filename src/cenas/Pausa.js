@@ -20,6 +20,7 @@ import { andarDe } from '../sistemas/torre.js';
 import { LUME, BRILHO, RUPTURAS } from '../dados/rupturas.js';
 import { rupturasDe, valorDe } from '../sistemas/rupturas.js';
 import { nomesDasRupturas, resumoDaRuptura, textoDaRuptura } from '../sistemas/relatorio.js';
+import { COR_DO_DIA, REGRAS } from '../dados/dia.js';
 import { missoesDe } from '../sistemas/missoes.js';
 import { PREMIO } from '../dados/missoes.js';
 import { TESTE } from '../sistemas/teste.js';
@@ -237,6 +238,7 @@ export class Pausa extends Phaser.Scene {
     const { lumes = 0, brilhos = 0 } = estado;
     const mais = (n) => `+${Math.round(n * 100)}%`;
     const linhas = [...fichaDeAtributos(estado), { nome: 'Trocas', texto: `${estado.sorteios}${estado.sorteioGratis ? ' + 1 grátis' : ''}` }, { nome: 'Banimentos', texto: String(estado.banimentos) },
+      ...(estado.dia ? [{ nome: 'Andar do Dia', texto: '2 regras', cor: COR_DO_DIA, sobre: estado.dia.regras.map((id) => `${REGRAS[id].texto}.`).join(' ') }] : []),
       ...(lumes ? [{ nome: 'Lume', texto: String(lumes), cor: COR_DO_LUME, sobre: `A luz dos guardiões que caíram: ${mais(LUME.dano * lumes)} de dano e ${mais(LUME.vida * lumes)} de vida. Cada guardião vencido, do quarto em diante, deixa mais uma.` }] : []),
       ...(brilhos ? [{ nome: 'Brilho', texto: String(brilhos), cor: COR_DO_BRILHO, sobre: `O que cada nível dá quando não há mais carta: até agora, ${mais(BRILHO.dano * brilhos)} de dano e +${BRILHO.vidaMax * brilhos} de vida máxima.` }] : [])];
     // Com o Lume e o Brilho, as linhas se apertam para continuar dentro do painel.

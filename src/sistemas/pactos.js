@@ -1,3 +1,4 @@
+import { doDia } from './dia.js';
 import { PACTOS, LIMITE_DE_PACTOS, MOEDAS_POR_PACTO } from '../dados/pactos.js';
 
 export const pactosFeitos = (estado) => Object.keys(estado.pactos ?? {}).length;
@@ -20,14 +21,14 @@ export function aceitarPacto(estado, id) {
   return true;
 }
 
-/** Soma de um número entre os pactos aceitos: 0 se nenhum mexe nele. */
-export const doPacto = (estado, campo) => { let v = 0; for (const id in estado.pactos) v += PACTOS[id][campo] ?? 0; return v; };
+/** Soma de um número entre os pactos aceitos e as regras do Andar do Dia: 0 se nenhum mexe nele. */
+export const doPacto = (estado, campo) => { let v = estado.dia ? doDia(estado, campo) : 0; for (const id in estado.pactos) v += PACTOS[id][campo] ?? 0; return v; };
 
 /** Quanto os cristais rendem a mais, somando peças e pactos. */
 export const manaExtra = (estado) => estado.equipamento.mana + doPacto(estado, 'mana');
 
 /** Por quanto toda cura é multiplicada. */
-export const parteDaCura = (estado) => 1 - doPacto(estado, 'cura');
+export const parteDaCura = (estado) => Math.max(0.25, 1 - doPacto(estado, 'cura'));
 
 /** Parte a mais das moedas da subida. */
 export const moedasDosPactos = (estado) => Math.min(LIMITE_DE_PACTOS, pactosFeitos(estado)) * MOEDAS_POR_PACTO;

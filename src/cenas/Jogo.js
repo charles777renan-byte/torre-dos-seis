@@ -62,7 +62,9 @@ import { Santuarios } from '../entidades/Santuarios.js';
 import { Bigorna } from '../entidades/Bigorna.js';
 import { Escadaria } from '../entidades/Escadaria.js';
 import { Ossadas } from '../entidades/Ossadas.js';
-import { carregar, registrarAndar, registrarPartida, registrarProvacao, libertar, cenaPorVer, travarProgresso, conferirConquistas } from '../sistemas/salvamento.js';
+import { carregar, comecarDia, registrarAndar, registrarPartida, registrarProvacao, libertar, cenaPorVer, travarProgresso, conferirConquistas } from '../sistemas/salvamento.js';
+import { especialDoDia, hoje, levarDia } from '../sistemas/dia.js';
+import { REGRAS } from '../dados/dia.js';
 import { conferirMissoes, levarMissoes } from '../sistemas/missoes.js';
 import { anunciar, calarAvisos } from '../sistemas/conquistas.js';
 import { fotografar, guardarSubida, largarSubida, voltarEstado } from '../sistemas/subida.js';
@@ -103,12 +105,15 @@ const SEGURADO = 0xaab4c4; // o número do que ficou no broquel
 export class Jogo extends Phaser.Scene {
   constructor() { super('Jogo'); }
 
-  /** Sem "especial", "pecas" ou "heroi" informados, usa o que foi escolhido na preparação. "ponto" continua uma subida guardada. "comeco" é o andar em que ela começa. */
-  create({ especial, pecas, heroi, ponto = null, treino = null, comeco = null, provacao = 0 } = {}) {
+  /** Sem "especial", "pecas" ou "heroi" informados, usa o que foi escolhido na preparação. "ponto" continua uma subida guardada. "comeco" é o andar em que ela começa. "dia" é o Andar do Dia: true ou, nas medições, o que ele traz. */
+  create({ especial, pecas, heroi, ponto = null, treino = null, comeco = null, provacao = 0, dia = null } = {}) {
     // O Phaser repete os dados da última vez quando a cena recomeça sem nenhum: um ponto só vale uma vez.
     this.scene.settings.data = {};
     travarProgresso(Boolean(treino));
+    if (dia === true) dia = comecarDia(hoje());
+    if (dia) { ({ heroi } = dia); comeco = BLOCOS[dia.bloco].de; }
     const salvo = carregar();
+    if (dia && !TESTE) especial = especialDoDia(salvo, heroi);
     this.setsuLivre = Boolean(salvo.herois.setsu); // o ninho do andar 8 já está vazio
     if (treino) { heroi = treino.heroi; especial = treino.especial; pecas = pecasDoTreino(treino.ajustes?.pecas, heroi ?? HEROI_PADRAO, salvo.colecao); }
     this.estado = ponto ? voltarEstado(ponto) : criarEstado(heroi ?? (TESTE ? HEROI_PADRAO : salvo.heroi));
@@ -118,7 +123,8 @@ export class Jogo extends Phaser.Scene {
     if (ponto) this.estado.vila.moradores = { ...salvo.vila.moradores };
     else if (treino) this.estado.vila = { moradores: { ...treino.vila?.moradores }, prato: treino.vila?.prato ?? null, gasto: false, primeira: null };
     else if (!TESTE) this.estado.vila = levarDaVila(salvo.vila);
-    if (!ponto) this.estado.provacao = TESTE ? provacao : treino ? treino.provacao ?? 0 : provacaoDoComeco(salvo, this.estado.comeco); // antes do Mundo, que a lê ao entrar no andar
+    if (dia) this.estado.dia = levarDia(dia); // antes do Mundo, que lê as regras e sorteia os eventos
+    else if (!ponto) this.estado.provacao = TESTE ? provacao : treino ? treino.provacao ?? 0 : provacaoDoComeco(salvo, this.estado.comeco); // antes do Mundo, que a lê ao entrar no andar
     // A skin muda só a folha de onde saem os quadros. As medições usam sempre a roupa de sempre.
     this.skin = TESTE ? null : (treino?.veste ?? salvo.colecao.veste)[this.estado.heroi] ?? null;
     this.folha = folhaDe(this, this.estado.heroi, this.skin);
@@ -218,6 +224,7 @@ export class Jogo extends Phaser.Scene {
     this.morrendo = -1;
     this.batida = 0;
     if (ponto) this.retomar(ponto);
+    else for (const id of this.estado.dia?.regras ?? []) this.recadear(`Regra do dia: ${REGRAS[id].texto}`);
 
     this.scene.launch('Interface', { jogo: this });
     aoTeclar(this, {
@@ -270,7 +277,7 @@ export class Jogo extends Phaser.Scene {
   }
 
   /** Subir outra vez é com quem estava subindo, que numa subida guardada pode não ser quem está na Preparação. */
-  deNovo(cena) { return this.treino && cena === 'Jogo' ? { treino: this.treino.foto() } : cena === 'Jogo' ? { heroi: this.estado.heroi, especial: this.idEspecial, comeco: this.estado.comeco ?? 1 } : undefined; }
+  deNovo(cena) { return this.treino && cena === 'Jogo' ? { treino: this.treino.foto() } : cena === 'Jogo' && this.estado.dia ? { dia: true } : cena === 'Jogo' ? { heroi: this.estado.heroi, especial: this.idEspecial, comeco: this.estado.comeco ?? 1 } : undefined; }
 
   /** A subida terminou: some o ponto e ficam os recordes, as moedas e as descobertas. */
   encerrar() {
