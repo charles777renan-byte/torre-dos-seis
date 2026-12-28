@@ -24,7 +24,7 @@ export class MomentosDoVulcao {
     this.via = null; // { x, y, ux, uy, longe }: por onde ela passa
     this.lajes = Array.from({ length: PONTE.lajes }, () => ({ x: 0, y: 0, em: 0, afunda: false }));
     this.quantas = 0;
-    this.passou = 0; // até onde você já andou por ela
+    this.passou = 0; // até onde você já andou por ela, desde que a lava encheu
     this.fio = 0; // a próxima laje a ganhar um cristal
     this.semFio = 0;
     // Ilha
@@ -175,7 +175,7 @@ export class MomentosDoVulcao {
     if (!mare.ativa || (this.subiu && mare.nivel <= 0) || (!this.subiu && mare.fase === 'baixa')) { this.via = null; return; } // a lava foi embora: as lajes acabam sozinhas
     const em = this.naPonte();
     if (em !== null) {
-      this.passou = Math.max(this.passou, em);
+      if (this.subiu) this.passou = Math.max(this.passou, em); // com o chão seco, ir ver o caminho e voltar não gasta a ponte
       const { centelhas } = cena.horda;
       if (centelhas) centelhas.semInchar = Math.max(centelhas.semInchar, 0.3); // não há para onde desviar: ali, nenhuma incha
     }
