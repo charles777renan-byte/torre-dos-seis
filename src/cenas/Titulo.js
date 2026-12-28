@@ -1,5 +1,5 @@
 import { COR } from '../arte/paleta.js';
-import { carregar, cenaPorVer } from '../sistemas/salvamento.js';
+import { MOSTRUARIO, carregar, cenaPorVer } from '../sistemas/salvamento.js';
 import { lerSubida, encerrarPendente } from '../sistemas/subida.js';
 import { temNovidade } from '../sistemas/equipamentos.js';
 import { temNaLoja } from '../sistemas/loja.js';
@@ -74,8 +74,8 @@ export class Titulo extends Phaser.Scene {
       ...outros.map(([nome, usar, aviso], i) => botao(this, CENTRO - 56, 142 + i * 31, 112, { a: 25, escala: 2, nome, usar, aviso })),
     ];
     itens.push(botao(this, width - 82, 38, 72, { a: 20, nome: 'Testes', sobre: 'Uma sala para testar tudo. Nada dela é salvo.', usar: () => { tocar('confirmar'); this.scene.start('Jogo', { treino: {} }); } }));
-    // Só depois do primeiro bloco: antes dele, a data não teria o que escolher.
-    if (Object.keys(salvo.blocos).length) {
+    // Só depois do primeiro bloco: antes dele, a data não teria o que escolher. No mostruário, desde já.
+    if (MOSTRUARIO || Object.keys(salvo.blocos).length) {
       const dia = diaDe(salvo);
       itens.push(botao(this, 470, 146, 158, { a: 23, escala: 2, nome: 'Andar do Dia', sobre: `Hoje: ${HEROIS[dia.heroi].nome}, ${BLOCOS[dia.bloco].nome} e duas regras.`, usar: abrir('AndarDoDia') }));
     }
