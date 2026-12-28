@@ -51,6 +51,9 @@ export class JardimDoRei extends forma(TronoDeEspinhos, 'trono') {
     }
   }
 
+  /** Coroado, o próprio trono também fura mais fundo. */
+  furar(n, atributos, vezes) { super.furar({ ...n, dano: n.dano * this.forma.assento }, atributos, vezes); }
+
   plantar() {
     const q = this.jardins.reduce((a, b) => (b.t < a.t ? b : a));
     Object.assign(q, { t: this.forma.dura, x: this.x, y: this.y, forca: Math.floor(this.forca), golpe: 0.2, brota: 0 });

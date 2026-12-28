@@ -83,7 +83,7 @@ import { Pedras } from '../entidades/Pedras.js';
 import { Projeteis } from '../entidades/Projeteis.js';
 import { Energia } from '../entidades/Energia.js';
 import { criarPoder } from '../poderes/index.js';
-import { DESPERTAS } from '../dados/despertas.js';
+import { AO_DESPERTAR, DESPERTAS } from '../dados/despertas.js';
 import { FUSOES } from '../dados/fusoes.js';
 import { contarProva, desperta, provaDe } from '../sistemas/despertas.js';
 import { criarEspecial } from '../especiais/index.js';
@@ -541,8 +541,10 @@ export class Jogo extends Phaser.Scene {
     }
     for (const id of Object.keys(this.estado.poderes)) {
       const acordada = desperta(this.estado, id);
-      if (this.poderes[id] && Boolean(this.poderes[id].acordada) !== acordada) { this.poderes[id].destruir(); delete this.poderes[id]; }
+      const mudou = Boolean(this.poderes[id]) && Boolean(this.poderes[id].acordada) !== acordada;
+      if (mudou) { this.poderes[id].destruir(); delete this.poderes[id]; }
       this.poderes[id] ??= criarPoder(this, id, acordada);
+      if (mudou && acordada) this.festejar(id);
       if (id in this.estado.provas || !provaDe(this.estado, id)) continue;
       this.estado.provas[id] = 0;
       if (!this.treino) this.mundo.esperar({ titulo: 'Prova da fusão', texto: DESPERTAS[id].prova.texto, cor: FUSOES[id].cor, falta: 4 });
@@ -551,6 +553,13 @@ export class Jogo extends Phaser.Scene {
     if (emprestada) this.poderes[emprestada.id] ??= criarPoder(this, emprestada.id);
     this.herancas.sincronizar();
     this.seis = uniaoDe(this.estado); // os elementos da União dos Seis, ou null
+  }
+
+  /** A forma acabou de acordar: ela o cura e abre espaço em volta. */
+  festejar(id) {
+    const { x, y } = this.jogador;
+    this.curar(AO_DESPERTAR.cura);
+    this.horda.noCirculo(x, y, AO_DESPERTAR.raio, (e) => { this.horda.tontear(e, AO_DESPERTAR.tonto); this.danificar(e, 1, id, x, y, AO_DESPERTAR.empurrao, true); });
   }
 
   /** Uma fusão avançou na prova dela. A forma nova entra no quadro seguinte, em sincronizarPoderes: aqui um golpe ainda pode estar no meio. */
