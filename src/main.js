@@ -27,6 +27,8 @@ import { Taverna } from './cenas/Taverna.js';
 import { Expedicao } from './cenas/Expedicao.js';
 import { Provacoes } from './cenas/Provacoes.js';
 import { PrimeiraMagia } from './cenas/PrimeiraMagia.js';
+import { AndarDoDia } from './cenas/AndarDoDia.js';
+import { Missoes } from './cenas/Missoes.js';
 import { Trajes } from './cenas/Trajes.js';
 import { Opcoes } from './cenas/Opcoes.js';
 import { ligarTela, TELA } from './sistemas/tela.js';
@@ -44,7 +46,7 @@ const jogo = window.__phaser = new Phaser.Game({
   banner: false,
   audio: { noAudio: true },
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, ...TELA },
-  scene: [Inicio, Titulo, Jogo, Interface, Cartas, Pausa, Historia, Vitoria, Fim, Fusao, Grimorio, Preparo, Arsenal, Oficina, Opcoes, Mapa, Resgate, Acolhida, Treino, Loja, Conquistas, Skins, Vila, Taverna, Trajes, Expedicao, Provacoes, PrimeiraMagia, Medalha, AcolhidaDeRai],
+  scene: [Inicio, Titulo, Jogo, Interface, Cartas, Pausa, Historia, Vitoria, Fim, Fusao, Grimorio, Preparo, Arsenal, Oficina, Opcoes, Mapa, Resgate, Acolhida, Treino, Loja, Conquistas, Skins, Vila, Taverna, Trajes, Expedicao, Provacoes, PrimeiraMagia, Missoes, AndarDoDia, Medalha, AcolhidaDeRai],
 });
 
 ligarTela(jogo);

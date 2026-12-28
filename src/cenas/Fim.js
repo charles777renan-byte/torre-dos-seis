@@ -22,6 +22,7 @@ import { MORADORES, PERTENCE } from '../dados/vila.js';
 import { calarAvisos, estaPronta, moedasDe } from '../sistemas/conquistas.js';
 import { CONQUISTAS, MEDALHAS, medalhaDe } from '../dados/conquistas.js';
 import { ambientar } from '../sistemas/musica.js';
+import { missoesDe } from '../sistemas/missoes.js';
 import { TESTE } from '../sistemas/teste.js';
 import { tocar } from '../sistemas/som.js';
 import { aoTeclar } from '../sistemas/teclado.js';
@@ -56,6 +57,17 @@ export const OUTRAS_FONTES = {
   torreta: { nome: 'Torretas', cor: 0xffa050, icone: 'icone_torreta' },
 };
 const FONTES = 6;
+
+/** De onde vieram as moedas, só o que rendeu algo. Cabem seis linhas: com mais que isso, o que se arriscou vira uma, e depois o que a torre pagou. */
+export function linhasDosGanhos(g) {
+  const { pactos = 0, provacao = 0, missoes = 0, dia = 0 } = g;
+  const montar = (torre, guilda, risco) => [['Tempo', g.tempo], ...torre, ...guilda, ['Novidades', g.novidades], ['Bolso', g.bolso], ...risco].filter(([, v]) => v);
+  const riscos = [['Riscos', pactos + provacao]];
+  const torre = [['Guardiões', g.guardioes], ['Bloco', g.bloco]];
+  const juntos = [['Guardiões', g.guardioes + g.bloco]];
+  const guilda = [['Missões', missoes], ['Do dia', dia]];
+  return [montar(torre, guilda, [['Pactos', pactos], ['Provação', provacao]]), montar(torre, guilda, riscos), montar(juntos, guilda, riscos)].find((l) => l.length <= 6) ?? montar(juntos, [['Prêmios', missoes + dia]], riscos);
+}
 
 /** O resumo da subida: o que você fez, de onde veio o dano e o que fica com você. */
 export class Fim extends Phaser.Scene {
@@ -116,7 +128,8 @@ export class Fim extends Phaser.Scene {
   }
 
   subida(estado, antes, batidos) {
-    painelDePedra(this, this.g, 10, 62, 196, 206, 'Esta subida');
+    const missoes = missoesDe(estado);
+    painelDePedra(this, this.g, 10, 62, 196, 206, estado.dia ? 'Andar do Dia' : 'Esta subida');
     if (antes) texto(this, 196, 69, 'recorde', { origem: 1, cor: PEDRA.brilho });
     [
       ['Andar', String(estado.andar), 'andar', antes?.andar && String(antes.andar)],
@@ -125,13 +138,16 @@ export class Fim extends Phaser.Scene {
       ['Abates', milhar(estado.abates), 'abates', antes && milhar(antes.abates)],
       ['Chefes', String(estado.chefes)],
       ['Frenesi', FRENESI.graus[estado.frenesi.melhor - 1]?.nome ?? 'Nenhum'],
-    ].forEach(([nome, valor, chave, antigo], i) => {
-      const y = 90 + i * 29;
+      ...(missoes.length ? [['Missões', `${missoes.filter((m) => m.cumprida).length} de ${missoes.length}`]] : []),
+    ].forEach(([nome, valor, chave, antigo], i, { length }) => {
+      const passo = length > 6 ? 25 : 29;
+      const y = 90 + i * passo;
       const novo = batidos.includes(chave);
-      ret(this.g, 16, y, 184, 27, i % 2 ? PEDRA.ardosia : PEDRA.faixa);
-      texto(this, 24, y + 7, nome, { cor: PEDRA.fraco });
-      texto(this, chave ? 138 : 194, y + 7, valor, { origem: 1, cor: PEDRA.texto });
-      if (chave && (antigo || novo)) texto(this, 194, y + 7, novo ? 'Novo!' : antigo, { origem: 1, cor: novo ? PEDRA.sobe : PEDRA.fraco });
+      ret(this.g, 16, y, 184, passo - 2, i % 2 ? PEDRA.ardosia : PEDRA.faixa);
+      const yt = y + Math.floor((passo - 15) / 2);
+      texto(this, 24, yt, nome, { cor: PEDRA.fraco });
+      texto(this, chave ? 138 : 194, yt, valor, { origem: 1, cor: PEDRA.texto });
+      if (chave && (antigo || novo)) texto(this, 194, yt, novo ? 'Novo!' : antigo, { origem: 1, cor: novo ? PEDRA.sobe : PEDRA.fraco });
     });
   }
 
@@ -207,9 +223,7 @@ export class Fim extends Phaser.Scene {
   /** De onde vieram as moedas: só o que rendeu algo aparece. */
   partes(ganhos) {
     if (!ganhos) return;
-    const { pactos, provacao = 0 } = ganhos;
-    const risco = pactos && provacao && ganhos.bolso ? [['Riscos', pactos + provacao]] : [['Pactos', pactos], ['Provação', provacao]]; // só cabem seis: com tudo rendendo, o que se arriscou vira uma linha
-    const renderam = [['Tempo', ganhos.tempo], ['Guardiões', ganhos.guardioes], ['Bloco', ganhos.bloco], ['Novidades', ganhos.novidades], ['Bolso', ganhos.bolso], ...risco].filter(([, v]) => v);
+    const renderam = linhasDosGanhos(ganhos);
     const ditas = [[472, 532, renderam.filter((_, i) => i % 2 === 0)], [540, 620, renderam.filter((_, i) => i % 2)]];
     const y = ditas.some(([, , linhas]) => linhas.length > 2) ? 107 : 110; // com três linhas, a última encostaria na moldura das peças
     for (const [x0, x1, linhas] of ditas) linhas.forEach(([nome, v], i) => { texto(this, x0, y + i * 11, nome, { cor: PEDRA.fraco }); texto(this, x1, y + i * 11, milhar(v), { origem: 1, cor: PEDRA.texto }); });

@@ -1,6 +1,7 @@
 import { HEROIS } from '../dados/herois.js';
 import { MODELOS, RARIDADES, EPICO, LENDARIO, MITICO, SECRETO } from '../dados/equipamentos.js';
 import { carregar, registrarFusao, mudarColecao } from '../sistemas/salvamento.js';
+import { sorteDoDia } from '../sistemas/dia.js';
 import { brilhoComEscolha, sortearCartas, sortearNaBigorna, sortearIniciais, sortearTracos, sortearEmblemas, banirCarta, podeBanir, aplicarCarta, levarRecusada, descreverCarta, dicaDeFusao, dadosDoPoder } from '../sistemas/cartas.js';
 import { sortearReliquias, guardarReliquia, cheia } from '../sistemas/reliquias.js';
 import { sorteProtegida } from '../sistemas/loja.js';
@@ -111,6 +112,9 @@ export class Cartas extends Phaser.Scene {
     b.fillStyle(0xffffff, 0.12).fillPoints([{ x: corta(p), y: q.y + 1 }, { x: corta(p + 30), y: q.y + 1 }, { x: corta(p), y: q.y + q.a - 1 }, { x: corta(p - 30), y: q.y + q.a - 1 }], true);
   }
 
+  /** No Andar do Dia, a mão de cada vez é a mesma em toda tentativa. */
+  sorte(assunto) { return sorteDoDia(this.jogo.estado, assunto); }
+
   /** A escolha é de nível: dá para trocar, banir e perseguir uma fusão. */
   get deNivel() { return !this.caminho && !this.tecnica && !this.traco && !this.emblema && !this.reliquia && !this.peca && !this.pacto && !this.bigorna; }
 
@@ -140,7 +144,7 @@ export class Cartas extends Phaser.Scene {
     if (this.tecnica) tocar('tecnica');
     if (this.traco) tocar('traco');
     if (this.emblema) tocar('emblema');
-    this.cartas = this.inicial ? sortearIniciais(Math.random, this.jogo.estado.poderes, this.jogo.estado.prometida) : this.tecnica ? sortearTecnicas(this.jogo.estado) : this.emblema ? sortearEmblemas(this.jogo.estado) : this.traco ? sortearTracos(this.jogo.estado) : this.novas ?? sortearCartas(this.jogo.estado);
+    this.cartas = this.inicial ? sortearIniciais(this.sorte('inicial'), this.jogo.estado.poderes, this.jogo.estado.prometida) : this.tecnica ? sortearTecnicas(this.jogo.estado, this.sorte('tecnica')) : this.emblema ? sortearEmblemas(this.jogo.estado, this.sorte('emblema')) : this.traco ? sortearTracos(this.jogo.estado, this.sorte('traco')) : this.novas ?? sortearCartas(this.jogo.estado, this.sorte('cartas'));
     this.titulo = this.inicial ? 'Qual magia responde?' : this.tecnica ? 'Aprenda uma técnica' : this.emblema ? 'Escolha seu emblema' : this.traco ? 'Um traço desperta' : 'Escolha uma melhoria';
     const faltam = n + (this.inicial ? 1 : 0); // a primeira magia não gasta nível
     if (this.deNivel && faltam > 1) this.ladoDoTitulo = `Faltam ${faltam} escolhas`;
@@ -160,7 +164,7 @@ export class Cartas extends Phaser.Scene {
   /** O Altar Proibido mostra dois pactos; recusar também é resposta. */
   distribuirPactos() {
     const { estado } = this.jogo;
-    this.cartas = sortearPactos(estado);
+    this.cartas = sortearPactos(estado, this.sorte('pacto'));
     tocar('traco');
     this.titulo = 'O altar oferece um pacto';
     this.ladoDoTitulo = `Pactos: ${pactosFeitos(estado)} de ${LIMITE_DE_PACTOS}`;
@@ -171,7 +175,7 @@ export class Cartas extends Phaser.Scene {
 
   /** A Bigorna: uma segunda Ruptura numa magia que já rompeu ou, sem nenhuma, a primeira. */
   forjar() {
-    this.cartas = sortearNaBigorna(this.jogo.estado);
+    this.cartas = sortearNaBigorna(this.jogo.estado, this.sorte('bigorna'));
     const [{ segunda, nivel, credito }] = this.cartas;
     this.titulo = 'O que a Bigorna forja?';
     this.ladoDoTitulo = segunda ? 'Segunda Ruptura' : '';
@@ -253,7 +257,7 @@ export class Cartas extends Phaser.Scene {
   /** Duas relíquias novas ou, com os espaços cheios, as quatro atuais para escolher qual sai. */
   distribuirReliquias() {
     const { estado } = this.jogo;
-    this.cartas = this.nova ? Object.keys(estado.reliquias).map((id) => ({ tipo: 'reliquia', id, nivel: 0 })) : sortearReliquias(estado);
+    this.cartas = this.nova ? Object.keys(estado.reliquias).map((id) => ({ tipo: 'reliquia', id, nivel: 0 })) : sortearReliquias(estado, this.sorte('reliquia'));
     if (!this.nova) tocar('reliquia');
     this.titulo = this.nova ? 'Qual relíquia sai?' : 'Uma relíquia se revela';
     this.nota = this.nova ? `Ela dá lugar a: ${descreverCarta(this.nova).nome}` : 'Ela muda uma regra até o fim da partida';
@@ -603,7 +607,7 @@ export class Cartas extends Phaser.Scene {
 
   novoSorteio() {
     if (performance.now() < this.pronto || !this.deNivel || this.soPremios || !gastarSorteio(this.jogo.estado)) return;
-    this.novas = this.inicial ? null : sortearDeNovo(this.jogo.estado);
+    this.novas = this.inicial ? null : sortearDeNovo(this.jogo.estado, this.sorte('troca'));
     this.distribuir();
     this.novas = null;
   }
@@ -611,7 +615,8 @@ export class Cartas extends Phaser.Scene {
   /** A carta em foco sai do sorteio até o fim da partida, e outra ocupa o lugar dela. */
   banirFoco() {
     if (performance.now() < this.pronto || this.inicial || !this.deNivel) return;
-    if (!banirCarta(this.jogo.estado, this.cartas, this.foco)) return;
+    if (!podeBanir(this.cartas[this.foco], this.jogo.estado)) return; // pedir em vão não gasta a sorte do dia
+    banirCarta(this.jogo.estado, this.cartas, this.foco, this.sorte('banir'));
     tocar('banir');
     this.clarao(120, 90, 20, 30);
     if (this.soPremios || this.cartas.every((c) => c.tipo === 'brilho' || c.id === 'brilho')) { this.seguir(); return; } // não sobrou o que escolher
@@ -626,7 +631,7 @@ export class Cartas extends Phaser.Scene {
     if (this.peca) { this.escolherPeca(i); return; }
     if (this.reliquia) { this.escolherReliquia(carta); return; }
     aplicarCarta(jogo.estado, carta);
-    const junto = this.deNivel && !this.inicial ? levarRecusada(jogo.estado, this.cartas, i) : null;
+    const junto = this.deNivel && !this.inicial ? levarRecusada(jogo.estado, this.cartas, i, this.sorte('recusada')) : null;
     if (junto) jogo.recadear(`${descreverCarta(junto).nome} veio junto`);
     if (this.deNivel) jogo.estado.primeiraLivre = false;
     if (this.inicial) this.comecar(carta);

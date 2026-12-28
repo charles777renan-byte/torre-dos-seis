@@ -20,12 +20,15 @@ import { andarDe } from '../sistemas/torre.js';
 import { LUME, BRILHO, RUPTURAS } from '../dados/rupturas.js';
 import { rupturasDe, valorDe } from '../sistemas/rupturas.js';
 import { nomesDasRupturas, resumoDaRuptura, textoDaRuptura } from '../sistemas/relatorio.js';
+import { COR_DO_DIA, REGRAS } from '../dados/dia.js';
+import { missoesDe } from '../sistemas/missoes.js';
+import { PREMIO } from '../dados/missoes.js';
 import { TESTE } from '../sistemas/teste.js';
 import { aoTeclar } from '../sistemas/teclado.js';
 import { tocar } from '../sistemas/som.js';
 import { descreverPeca, descreverConjunto, grausAdiante } from '../sistemas/equipamentos.js';
-import { texto, relogio } from './ui.js';
-import { PEDRA, ret, painelDePedra, vaga, botao, navegar, fundoDaCor, cristal, duasFileiras, trilha } from './pecas.js';
+import { texto, relogio, milhar } from './ui.js';
+import { PEDRA, ret, painelDePedra, vaga, botao, navegar, fundoDaCor, cristal, duasFileiras, trilha, visto } from './pecas.js';
 import { COR_DO_LUME, COR_DO_BRILHO } from './Interface.js';
 import { TELA } from '../sistemas/tela.js';
 
@@ -56,6 +59,7 @@ export class Pausa extends Phaser.Scene {
     this.g = this.add.graphics();
     texto(this, 14, 3, 'Pausa', { escala: 2, contorno: true, cor: PEDRA.texto });
     texto(this, width - 14, 10, `Nível ${estado.nivel}     ${estado.provacao ? `Provação ${estado.provacao}     ` : ''}${estado.andar}. ${andarDe(estado.andar).nome}     ${relogio(estado.noAndar)}`, { origem: 1, contorno: true, cor: PEDRA.texto });
+    this.missoes();
     this.poderes();
     this.colecao();
     this.fusoes();
@@ -77,6 +81,24 @@ export class Pausa extends Phaser.Scene {
     const q = { x, y, l, a, dentro: 3, ...dados, pintar: (foco) => { g.clear(); desenhar(g, foco); } };
     q.pintar(false);
     this.itens.push(q);
+  }
+
+  /** As três da Guilda, ao lado do título. A barrinha de cada casa é o quanto falta. */
+  missoes() {
+    const lista = missoesDe(this.jogo.estado);
+    if (!lista.length) return;
+    texto(this, 92, 10, 'Missões', { contorno: true, cor: PEDRA.ouro });
+    lista.forEach((m, i) => {
+      const x = 138 + i * 27;
+      const conta = m.cumprida ? 'cumprida' : m.total > 1 ? `${milhar(m.feito)} de ${milhar(m.total)}` : 'falta cumprir';
+      this.item(x, 3, 24, 24, { nome: `${m.nome}: ${conta}`, sobre: `${m.texto} ${m.cumprida ? `As ${PREMIO} moedas chegam no fim da subida.` : `Vale ${PREMIO} moedas.`}`, usar: () => this.abrir('Missoes') }, (g, foco) => {
+        vaga(g, x, 3, 24, m.cumprida ? PEDRA.sobe : PEDRA.junta, foco ? PEDRA.aceso : PEDRA.ardosia);
+        ret(g, x + 2, 23, 20, 2, PEDRA.funda);
+        ret(g, x + 2, 23, (20 * m.feito) / m.total, 2, m.cumprida ? PEDRA.sobe : PEDRA.ouro);
+      });
+      this.add.image(x + 12, 13, 'arte', m.icone);
+      if (m.cumprida) { const g = this.add.graphics(); ret(g, x + 14, 2, 11, 11, PEDRA.funda); visto(g, x + 15, 3, PEDRA.sobe); }
+    });
   }
 
   poderes() {
@@ -216,6 +238,7 @@ export class Pausa extends Phaser.Scene {
     const { lumes = 0, brilhos = 0 } = estado;
     const mais = (n) => `+${Math.round(n * 100)}%`;
     const linhas = [...fichaDeAtributos(estado), { nome: 'Trocas', texto: `${estado.sorteios}${estado.sorteioGratis ? ' + 1 grátis' : ''}` }, { nome: 'Banimentos', texto: String(estado.banimentos) },
+      ...(estado.dia ? [{ nome: 'Andar do Dia', texto: '2 regras', cor: COR_DO_DIA, sobre: estado.dia.regras.map((id) => `${REGRAS[id].texto}.`).join(' ') }] : []),
       ...(lumes ? [{ nome: 'Lume', texto: String(lumes), cor: COR_DO_LUME, sobre: `A luz dos guardiões que caíram: ${mais(LUME.dano * lumes)} de dano e ${mais(LUME.vida * lumes)} de vida. Cada guardião vencido, do quarto em diante, deixa mais uma.` }] : []),
       ...(brilhos ? [{ nome: 'Brilho', texto: String(brilhos), cor: COR_DO_BRILHO, sobre: `O que cada nível dá quando não há mais carta: até agora, ${mais(BRILHO.dano * brilhos)} de dano e +${BRILHO.vidaMax * brilhos} de vida máxima.` }] : [])];
     // Com o Lume e o Brilho, as linhas se apertam para continuar dentro do painel.

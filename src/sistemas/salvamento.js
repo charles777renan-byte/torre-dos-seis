@@ -19,6 +19,8 @@ import { andarDeInicio, blocoMaisAlto, descansa } from './mapa.js';
 import { acharPertence, lerVila, vilaNova } from './vila.js';
 import { voltarDaExpedicao } from './expedicoes.js';
 import { vencerProvacao } from './provacoes.js';
+import { diaDe, diasNovos, fecharDia, lerDias, premioDoDia, tentarDia } from './dia.js';
+import { lerMissoes, missoesNovas, trocarMissoes } from './missoes.js';
 import { anunciar, conferir, conquistasNovas, descontarSubida, lerConquistas, lerVida, receberPremios, somarSubida, vidaNova } from './conquistas.js';
 
 // "?mostruario" no endereço: peças altas liberadas para experimentar, numa gaveta à parte. O progresso de verdade não muda.
@@ -33,7 +35,7 @@ const CENA_DE = { setsu: 'Acolhida', rai: 'AcolhidaDeRai' };
 /** Quem é achado antes de dar para jogar com ele: a cena em que chega à loja de Kuri. Ela tem marca própria (bloco_), porque no dia em que ele puder subir a de resgate ainda não foi vista. */
 const CHEGADA_DE = { rai: 'AcolhidaDeRai' };
 const ANTES_DO_MAPA = ['masmorra', 'floresta']; // os andares que existiam quando os tempos ainda não eram guardados
-const vazio = () => ({ versao: VERSAO, fusoes: {}, tracos: {}, tecnicas: {}, caminhos: {}, especiais: {}, reliquias: {}, emblemas: {}, pactos: {}, dicas: {}, especial: ESPECIAL_PADRAO, colecao: { ...colecaoInicial(), skins: {}, veste: {} }, loja: lojaNova(), conquistas: conquistasNovas(), vida: vidaNova(), modelos: {}, recordes: { tempo: 0, abates: 0, nivel: 0, andar: 0 }, heroi: HEROI_PADRAO, herois: {}, andares: {}, blocos: {}, comeco: 1, pagas: [], vila: vilaNova() });
+const vazio = () => ({ versao: VERSAO, fusoes: {}, tracos: {}, tecnicas: {}, caminhos: {}, especiais: {}, reliquias: {}, emblemas: {}, pactos: {}, dicas: {}, especial: ESPECIAL_PADRAO, colecao: { ...colecaoInicial(), skins: {}, veste: {} }, loja: lojaNova(), conquistas: conquistasNovas(), vida: vidaNova(), modelos: {}, recordes: { tempo: 0, abates: 0, nivel: 0, andar: 0 }, heroi: HEROI_PADRAO, herois: {}, andares: {}, blocos: {}, comeco: 1, pagas: [], vila: vilaNova(), missoes: missoesNovas(), dias: diasNovos() });
 
 /** Lê o progresso. Dados ausentes ou estragados viram progresso vazio, sem travar. */
 export function carregar(guarda = globalThis.localStorage) {
@@ -66,6 +68,8 @@ export function carregar(guarda = globalThis.localStorage) {
     limpo.especial = especialDe(limpo.heroi, limpo.especial, limpo.vila.moradores); // a que alguém da Vila ensina só vale com essa pessoa lá
     limpo.vida = lerVida(lido.vida, limpo);
     limpo.pagas = lerPagas(lido.pagas);
+    limpo.missoes = lerMissoes(lido.missoes);
+    limpo.dias = lerDias(lido.dias, limpo);
   } catch { /* progresso ilegível: começa do zero */ }
   return limpo;
 }
@@ -112,6 +116,9 @@ export function escolherHeroi(id, guarda = globalThis.localStorage) {
   p.dicas[`propria_${id}`] = 1;
   guardar(p, guarda);
 }
+
+/** Uma tentativa do Andar do Dia começou. Devolve o que a data escolheu. */
+export function comecarDia(data, guarda = globalThis.localStorage) { return diaDe(mudarProgresso((p) => tentarDia(p, data), guarda).progresso, data); }
 
 /** Veste uma skin que você tem, ou a roupa de sempre se "id" for null. Devolve se deu certo. */
 export function vestir(heroi, id, guarda = globalThis.localStorage) {
@@ -259,6 +266,9 @@ export function registrarPartida(estado, especial, guarda = globalThis.localStor
   const caminhos = Object.values(estado.caminhos ?? {});
   ineditas += caminhos.filter((id) => !p.caminhos[id]).length;
   const ganhos = ganhosDaPartida(estado, (estado.novidades ?? 0) + ineditas, ganhoDe(p.loja.melhorias, 'bolso'));
+  ganhos.dia = premioDoDia(p, estado);
+  ganhos.total += ganhos.dia;
+  fecharDia(p, estado);
   const moedas = Math.max(0, ganhos.total - (ja?.moedas ?? 0));
   p.colecao.moedas = Math.min(MOEDAS_NO_MAXIMO, p.colecao.moedas + moedas);
   const usou = (grupo, id) => { if (!ja || !p[grupo][id]) p[grupo][id] = (p[grupo][id] ?? 0) + 1; };
@@ -270,6 +280,8 @@ export function registrarPartida(estado, especial, guarda = globalThis.localStor
     p.pagas = [...p.pagas.filter((q) => q !== ja), { id: estado.id, ...Object.fromEntries(NA_PAGA.map((k) => [k, Math.max(ja?.[k] ?? 0, rendeu[k])])) }].slice(-PAGAS);
   }
   if (!ja && estado.tempo >= LOJA.subidaMinima) novaVitrine(p.colecao, p.loja, quemCompra(p, estado.heroi));
+  // Uma subida curta que não cumpriu nada deixa o pergaminho como está: desistir logo não serve para trocar as missões.
+  if (!ja && (estado.tempo >= LOJA.subidaMinima || ganhos.missoes)) trocarMissoes(p);
   const irmas = !ja && voltarDaExpedicao(p.vila, estado.tempo) ? p.vila.expedicao.andar : 0; // de que andar Aia e Eni acabaram de voltar
   guardar(p, guarda);
   return { antes, batidos, moedas, ganhos, total: p.colecao.moedas, conquistas: novas, irmas };

@@ -23,6 +23,8 @@ export const contaNova = () => ({
   vestidas: 0, // peças com que a subida começou
   fusaoAos: 0, // segundos de subida na primeira fusão
   parado: 0, // segundos sem se mover, ao todo
+  elites: 0, cristais: 0, // derrubados e colhidos, para as missões da Guilda
+  semGolpeDele: 0, // guardiões vencidos sem que eles acertassem você
 });
 
 /**
@@ -53,11 +55,12 @@ export function contarQueda(estado, fonte, horas) {
 }
 
 /** O guardião do andar caiu depois de "segundos" de luta. */
-export function contarGuardiao({ conta, andar, tempo, comeco = 1 }, id, segundos) {
+export function contarGuardiao({ conta, andar, tempo, feitos, comeco = 1 }, id, segundos) {
   conta.guardioes[id] = 1;
   if (andar === BLOCOS.ruinas.ate && comeco === 1) conta.ruinasAos = Math.max(1, Math.floor(tempo)); // como o relógio da tela
   if (!conta.golpesNoAndar) conta.intactos++;
   if (!conta.esquivasNoAndar) conta.semEsquiva++;
+  if (feitos && !feitos.golpesDoChefe) conta.semGolpeDele++;
   conta.luta = Math.max(1, Math.min(conta.luta || Infinity, Math.ceil(segundos)));
 }
 

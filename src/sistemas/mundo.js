@@ -17,6 +17,7 @@ import { doPacto } from './pactos.js';
 import { elitesNaProvacao, eventoNaProvacao, pressaNaProvacao, vidaNaProvacao } from './provacoes.js';
 import { moedasDoChefe, receberFeitaAMao } from './equipamentos.js';
 import { mudarColecao } from './salvamento.js';
+import { filaDe, sorteDoAndar } from './dia.js';
 import { tocar } from './som.js';
 
 /** Coordena o andar: eventos, chefe, elites, formações e a hora de subir. */
@@ -24,7 +25,9 @@ export class Mundo {
   /** "ordem" é a dos eventos, quando uma subida guardada continua. */
   constructor(cena, ordem = null) {
     this.cena = cena;
-    this.calendario = new Calendario();
+    const { dia } = cena.estado;
+    this.calendario = new Calendario(dia ? filaDe(`${dia.data}:eventos`) : Math.random);
+    if (dia) this.calendario.idDe(BLOCOS[dia.bloco].ate); // os do dia saem todos de uma vez: continuar uma subida guardada não muda nenhum
     if (ordem) this.calendario.ordem = [...ordem];
     this.agora = null; // o que o calendário diz neste instante
     this.evento = null; // o objeto do evento em cena
@@ -40,6 +43,7 @@ export class Mundo {
   entrarNoAndar() {
     const { cena } = this;
     this.andar = andarDe(cena.estado.andar);
+    this.sorte = sorteDoAndar(cena.estado, 'horda');
     // O evento é o do andar em que você está, e não o do seguinte: uma subida pode começar no 5.
     this.calendario.andar = cena.estado.andar - 1;
     this.calendario.proximoAndar();
@@ -116,7 +120,7 @@ export class Mundo {
   }
 
   /** Com o guardião em cena, quem tem "luta: false" no andar não surge. */
-  sortear() { return sortearDoAndar(this.andar, this.cena.estado.noAndar, Math.random, this.chefes.length > 0); }
+  sortear() { return sortearDoAndar(this.andar, this.cena.estado.noAndar, this.sorte, this.chefes.length > 0); }
 
   avancar(dt) {
     const { noAndar } = this.cena.estado;

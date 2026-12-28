@@ -7,6 +7,7 @@ import { fonteNaProvacao } from '../sistemas/provacoes.js';
 import { carregar, guardarPertence } from '../sistemas/salvamento.js';
 import { CONTRASTE } from '../dados/contraste.js';
 import { texto } from '../cenas/ui.js';
+import { sorteDoDia } from '../sistemas/dia.js';
 import { tocar } from '../sistemas/som.js';
 
 const FOLGA_DA_LAVA = 46; // o raio do maior círculo, o do Baú Selado
@@ -40,7 +41,7 @@ export class Santuarios {
     const { noAndar } = cena.estado;
     if (noAndar >= this.proximo && !cena.mundo.vencido) {
       this.proximo = Math.max(this.proximo + SANTUARIOS.ritmo, noAndar + 1);
-      if (this.cabe) this.criar(sortearSantuario());
+      if (this.cabe) this.criar(sortearSantuario(sorteDoDia(cena.estado, 'santuario')));
     }
     if (this.semAltar && noAndar >= SANTUARIOS.altar && !cena.mundo.vencido && this.cabe) {
       this.semAltar = false;

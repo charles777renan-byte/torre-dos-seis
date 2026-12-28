@@ -143,7 +143,7 @@ test('a partida rende moedas por tempo, chefe, novidade e bloco vencido', () => 
   const g = caixa();
   const e = Object.assign(criarEstado(), { tempo: 615, chefes: 2, vencidos: 4, novidades: 1, tracos: { olhar: {} } });
   const r = registrarPartida(e, 'badalada', g);
-  assert.deepEqual(r.ganhos, { tempo: 61, guardioes: 50 + 60, bloco: 60, novidades: 10, bolso: 0, pactos: 0, provacao: 0, total: 241 });
+  assert.deepEqual(r.ganhos, { tempo: 61, guardioes: 50 + 60, bloco: 60, novidades: 10, bolso: 0, pactos: 0, provacao: 0, missoes: 0, dia: 0, total: 241 });
   assert.equal(r.moedas, 241);
   assert.equal(carregar(g).colecao.moedas, r.moedas);
   assert.equal(registrarPartida({ ...e, novidades: 0 }, 'badalada', g).moedas, 231, 'o traço já não é novidade');

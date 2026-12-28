@@ -1,4 +1,5 @@
 import { moedasDosPactos } from './pactos.js';
+import { moedasDasMissoes } from './missoes.js';
 import { moedasDaProvacao } from './provacoes.js';
 import { MODELOS, EFEITOS, RARIDADES, RARIDADE_MAXIMA, RARO, EPICO, LENDARIO, MITICO, UNICO, VIVA, SORTE_PROTEGIDA, NASCIDAS_MITICAS, NIVEL_MAX_PECA, POR_NIVEL, CUSTO_DO_NIVEL, PECAS_DA_FORJA, LIMITE_DE_PECAS, CHANCES, EXTRAS, ESPACOS, INICIAIS, MOEDAS, CONJUNTOS, COMBINA } from '../dados/equipamentos.js';
 import { ESPACOS_DE_PODER } from '../dados/jogador.js';
@@ -503,5 +504,6 @@ export function ganhosDaPartida(estado, novidades = 0, bolso = 0) {
   g.bolso = Math.floor(soma * bolso + 1e-9);
   g.pactos = Math.floor(soma * moedasDosPactos(estado) + 1e-9);
   g.provacao = Math.floor(soma * moedasDaProvacao(estado) + 1e-9);
-  return { ...g, total: soma + g.bolso + g.pactos + g.provacao };
+  g.missoes = moedasDasMissoes(estado);
+  return { ...g, total: soma + g.bolso + g.pactos + g.provacao + g.missoes };
 }

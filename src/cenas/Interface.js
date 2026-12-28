@@ -27,6 +27,7 @@ import { FUSOES } from '../dados/fusoes.js';
 import { fusoesProntas } from '../sistemas/treino.js';
 import { alvoAtual, caminho } from '../sistemas/plano.js';
 import { texto, relogio, milhar } from './ui.js';
+import { AvisoDaGuilda } from './avisoDaGuilda.js';
 import { PEDRA, TOM, VIDA, ret, vaga, bloco, barra, caveira } from './pecas.js';
 import { RADAR, pontosDoRadar, pontoDaSeta } from './radar.js';
 import { TELA, escalaDaInterface, lugaresDaInterface } from '../sistemas/tela.js';
@@ -127,6 +128,7 @@ export class Interface extends Phaser.Scene {
     for (let i = 0; i < 6; i++) {
       this.dano.lineStyle(3, COR.vermelho, 0.75 - i * 0.12).strokeRect(i * 3 + 1, i * 3 + 1, width - i * 6 - 2, height - i * 6 - 2);
     }
+    this.guilda = new AvisoDaGuilda(this, jogo);
     const ferido = () => this.dano.setAlpha(1);
     jogo.events.on('ferido', ferido);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => jogo.events.off('ferido', ferido));
@@ -511,6 +513,7 @@ export class Interface extends Phaser.Scene {
     ret(g, 0, 0, xp, 5, PEDRA.mana);
     ret(g, 0, 0, xp, 1, 0xc4f4ff);
 
+    this.guilda.atualizar();
     const faixa = mundo.faixa();
     this.tarjaEm = faixa ? this.lugar.faixa : this.dicaDaVez(null) ? this.lugar.faixa + 19 : Infinity;
 

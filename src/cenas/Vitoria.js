@@ -92,8 +92,8 @@ export class Vitoria extends Phaser.Scene {
       texto(this, x + 46, y + 20, CHEFES[a.chefe].nome, { cor: PEDRA.fraco });
     });
     texto(this, cx, 236, jogo.provacaoNova ? novaDeOrin(estado.provacao) : luzesQueChamam(quemNaoChama(carregar())), { origem: 0.5, contorno: true, cor: jogo.provacaoNova ? PEDRA.ouro : PEDRA.texto });
-    const acima = ACIMA[blocoAcima(estado.andar)];
-    texto(this, cx, 252, acima?.linha ?? FIM, { origem: 0.5, contorno: true, cor: FRIO });
+    const acima = estado.dia ? null : ACIMA[blocoAcima(estado.andar)];
+    texto(this, cx, 252, estado.dia ? 'O Andar do Dia termina aqui. Amanhã a torre escolhe outro.' : acima?.linha ?? FIM, { origem: 0.5, contorno: true, cor: FRIO });
     this.sobre = texto(this, cx, 326, '', { origem: 0.5, contorno: true, cor: PEDRA.ouro });
     // Um clique duplo na tela anterior não pode escolher por você.
     const pronto = performance.now() + 600;
@@ -106,8 +106,8 @@ export class Vitoria extends Phaser.Scene {
       jogo.trocarDeAndar();
     };
     const nav = navegar(this, [
-      botao(this, 92, 274, 220, { a: 34, escala: 2, tom: 'azul', nome: acima?.nome ?? 'Seguir sem fim', sobre: acima?.sobre ?? 'Os andares voltam misturados e cada vez mais fortes.', usar: subir }),
-      botao(this, 328, 274, 220, { a: 34, escala: 2, nome: 'Encerrar', sobre: jogo.treino ? 'Mostra o resumo do teste.' : acima?.parar ?? 'Guarda o recorde e mostra o resumo da subida.', usar: () => { if (performance.now() < pronto) return; tocar('confirmar'); this.scene.stop('Interface'); this.scene.start('Fim', { jogo, vitoria: true }); } }),
+      ...(estado.dia ? [] : [botao(this, 92, 274, 220, { a: 34, escala: 2, tom: 'azul', nome: acima?.nome ?? 'Seguir sem fim', sobre: acima?.sobre ?? 'Os andares voltam misturados e cada vez mais fortes.', usar: subir })]),
+      botao(this, estado.dia ? 210 : 328, 274, 220, { a: 34, escala: 2, nome: 'Encerrar', sobre: estado.dia ? 'Mostra o resumo e o que você ganhou.' : jogo.treino ? 'Mostra o resumo do teste.' : acima?.parar ?? 'Guarda o recorde e mostra o resumo da subida.', usar: () => { if (performance.now() < pronto) return; tocar('confirmar'); this.scene.stop('Interface'); this.scene.start('Fim', { jogo, vitoria: true }); } }),
     ], { aoFocar: (q) => this.sobre.setText(q.sobre) });
     tocar('vitoria');
     aoTeclar(this, nav.teclas);

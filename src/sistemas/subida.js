@@ -16,6 +16,8 @@ import { criarEstado } from './estado.js';
 import { PROVACAO_MAXIMA } from './provacoes.js';
 import { bonusDe } from './equipamentos.js';
 import { contaNova, contaPerdida } from './conta.js';
+import { voltarDia } from './dia.js';
+import { voltarMissoes } from './missoes.js';
 import { lerCrescimento } from './rupturas.js';
 import { MOSTRUARIO, registrarPartida, progressoTravado } from './salvamento.js';
 
@@ -91,6 +93,8 @@ export function lerSubida(guarda = globalThis.localStorage) {
     const ponto = pontoValido(lida.ponto) ? lida.ponto : null;
     // O andar recomeça, mas as conquistas que já saíram nele continuam sendo desta subida.
     if (ponto) ponto.estado.conquistas = [...new Set([ponto.estado.conquistas, lida.agora.estado.conquistas].filter(Array.isArray).flat())];
+    // E as missões cumpridas nele continuam cumpridas.
+    if (ponto?.estado.missoes) ponto.estado.missoes = voltarMissoes({ ids: ponto.estado.missoes.ids, feitas: [...voltarMissoes(ponto.estado.missoes).feitas, ...voltarMissoes(lida.agora.estado.missoes).feitas] });
     // O que você achou para a Vila já está guardado: a tela de fim também o mostra.
     if (ponto?.estado.vila && Array.isArray(lida.agora.estado.vila?.achados)) ponto.estado.vila.achados = lida.agora.estado.vila.achados.filter((id) => Object.hasOwn(MORADORES, id));
     if (ponto) acertarAltura(ponto);
@@ -122,6 +126,8 @@ export function voltarEstado(ponto) {
   const e = Object.assign(criarEstado(ponto.estado.heroi), copia(ponto.estado));
   e.conta = ponto.estado.conta ? { ...contaNova(), parado: contaPerdida().parado, ...ponto.estado.conta } : contaPerdida(ponto.estado, ponto.pecas);
   if (!Array.isArray(e.conquistas)) e.conquistas = [];
+  e.missoes = voltarMissoes(e.missoes);
+  e.dia = voltarDia(e.dia);
   Object.assign(e.despertar, { ativo: 0, exaustao: 0 });
   e.equipamento = bonusDe(ponto.pecas, e.chefes);
   if (!e.vila || typeof e.vila !== 'object') e.vila = criarEstado().vila;

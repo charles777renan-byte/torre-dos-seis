@@ -3,6 +3,7 @@ import { feitosNovos } from './feitos.js';
 import { bonusDe } from './equipamentos.js';
 import { frenesiNovo } from './frenesi.js';
 import { contaNova } from './conta.js';
+import { levarMissoes } from './missoes.js';
 import { SORTEIOS_INICIAIS, BANIMENTOS } from '../dados/jogador.js';
 import { HEROIS, HEROI_PADRAO } from '../dados/herois.js';
 
@@ -46,10 +47,12 @@ export function criarEstado(heroi = HEROI_PADRAO) {
     feitos: feitosNovos(), // o que as peças Únicas e Secretas querem saber
     conta: contaNova(), // o que as conquistas querem saber; ver sistemas/conta.js
     conquistas: [], // as que saíram nesta subida
+    missoes: levarMissoes(), // as três da Guilda e as que já saíram; ver sistemas/missoes.js
     sorteioGratis: false, // Luvas de Ferreiro: o primeiro de cada andar
     primeiraLivre: false, // Página Aberta, da loja: a primeira escolha troca sem gastar
     manaGuardada: 0, // partes de nível a receber no próximo instante
     vila: { moradores: {}, prato: null, gasto: false, primeira: null }, // o que veio da Vila; ver sistemas/vila.js
+    dia: null, // o Andar do Dia: { data, bloco, regras, vezes }; ver sistemas/dia.js
     provacao: 0, // a de Orin, escolhida antes de subir; ver sistemas/provacoes.js
     prometida: null, // a magia que o Arquimago garante na primeira escolha de quem já começa com outra
     sorteios: SORTEIOS_INICIAIS,
