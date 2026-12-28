@@ -267,7 +267,7 @@ export class Treino extends Phaser.Scene {
       });
     };
     this.rotulo(24, 47, 'Magias');
-    texto(this, 616, 47, 'Cada clique sobe um nível. Vinte fusões despertam depois do máximo.', { origem: 1, cor: PEDRA.fraco });
+    texto(this, 616, 47, 'Cada clique sobe um nível. Trinta fusões despertam depois do máximo.', { origem: 1, cor: PEDRA.fraco });
     ELEMENTOS.forEach((id, i) => casa(PODERES, id, 24 + i * 60, 62, 52, 46, 2));
     // Embaixo de cada magia, os dois caminhos dela.
     ELEMENTOS.forEach((magia, i) => Object.entries(CAMINHOS[magia]).forEach(([id, c], k) => {

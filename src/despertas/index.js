@@ -18,10 +18,21 @@ import { EclipseTotal } from './EclipseTotal.js';
 import { AveDaAlvorada } from './AveDaAlvorada.js';
 import { LuasCeifadoras } from './LuasCeifadoras.js';
 import { InfernoRubro } from './InfernoRubro.js';
+import { CostaEmChamas } from './CostaEmChamas.js';
+import { FendaFervente } from './FendaFervente.js';
+import { GargantaBranca } from './GargantaBranca.js';
+import { NauDosAfogados } from './NauDosAfogados.js';
+import { EstrelaDeFerro } from './EstrelaDeFerro.js';
+import { LinhaDaVida } from './LinhaDaVida.js';
+import { CeuFechado } from './CeuFechado.js';
+import { EternoRetorno } from './EternoRetorno.js';
+import { NoiteSemFim } from './NoiteSemFim.js';
+import { RelogioDoSol } from './RelogioDoSol.js';
 
 /** A classe de cada forma desperta, pela fusão. */
 export const FORMAS = {
   tornado: CoracaoDoIncendio, choque: Solsticio, enguias: Leviata, sentenca: JuizoFinal, vazio: HorizonteFinal,
   tumular: ReiDosTumulos, instante: HoraPartida, martirio: CemVelas, trono: JardimDoRei, rio: DoisRios,
   magma: CaldeiraViva, bosque: MaeDaMata, marCongelado: InvernoInteiro, cerca: TeiaPolar, adiado: UltimoTrovao, exercito: CargaDosSeculos, eclipse: EclipseTotal, revoada: AveDaAlvorada, foices: LuasCeifadoras, furia: InfernoRubro,
+  farol: CostaEmChamas, geiser: FendaFervente, glaciar: GargantaBranca, guarda: NauDosAfogados, ferro: EstrelaDeFerro, batimento: LinhaDaVida, moncao: CeuFechado, retrocesso: EternoRetorno, bando: NoiteSemFim, meioDia: RelogioDoSol,
 };

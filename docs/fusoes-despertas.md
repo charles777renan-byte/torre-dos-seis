@@ -1,6 +1,6 @@
 # Fusões Despertas
 
-Partes 1 e 2 de 4 (10, 10, 10 e 15), construídas em 28/12/2026. Falta o teste no computador de quem joga.
+Partes 1, 2 e 3 de 4 (10, 10, 10 e 15), construídas em 28/12/2026. Falta o teste no computador de quem joga.
 
 ## Como funciona
 
@@ -45,6 +45,23 @@ De novo, cada elemento aparece duas vezes.
 | Revoada Clara | 40 de vida recuperada pelas aves | **Ave da Alvorada** | Uma ave só, enorme, cruza a horda e deixa cair penas acesas |
 | Dança das Foices | 200 foices pegas na volta | **Luas Ceifadoras** | Três luas de lâmina rondam você e a cada 15 mortes ceifam a tela |
 | Fúria Rubra | 10 inimigos em chamas ao mesmo tempo | **Inferno Rubro** | Duas a cinco ondas por labareda, mais com pouca vida. Quem cai em chamas explode |
+
+## As dez da parte 3
+
+De novo, cada elemento aparece duas vezes. As 15 que faltam usam cada um três vezes.
+
+| Fusão | Prova | Forma | O que muda |
+|---|---|---|---|
+| Farol Solar | Feixes no giro máximo por 15 s, somando | **Costa em Chamas** | Três faróis de pedra varrem o chão e, a cada 5 s, miram juntos no mais forte, que explode |
+| Gêiser | 12 inimigos no ar ao mesmo tempo | **Fenda Fervente** | O chão racha para dois lados, e cada jato joga a horda para o seguinte até todos desabarem |
+| Glaciar | 10 esmagados num só cerco | **Garganta Branca** | Dois paredões se fecham com a horda no meio, viram uma serra e estouram |
+| Guarda Abissal | 120 congelados pela queda dos guardas | **Nau dos Afogados** | Um navio de gelo navega sobre a horda, atira dos dois lados e atrai todo mundo |
+| Ferro Magnético | 8 acertados numa só batida | **Estrela de Ferro** | Uma esfera de ímã gruda quem encosta, inverte os polos e atira todos |
+| Batimento | 30 batidas com menos de 80% da vida | **Linha da Vida** | Cada batida é um traço que cruza a tela e salta em cada inimigo. Com pouca vida, dois |
+| Monção | 14 inimigos debaixo da nuvem | **Céu Fechado** | Três nuvens, uma para cada grupo. A cada 5 s se juntam numa tromba de água |
+| Retrocesso | 20 desandando de uma vez | **Eterno Retorno** | Quem entra no círculo à sua volta é mandado de volta, e o vulto que fica estoura |
+| Bando Noturno | 6 filhotes voando por 45 s, somando | **Noite sem Fim** | Quem morre mordido vira morcego. Com 26, todos mergulham juntos e trazem vida |
+| Meio-Dia | 36 acertados num só meio-dia | **Relógio do Sol** | Cada batida queima uma hora do relógio e prende a do outro lado. Às doze, queima tudo |
 
 ## Decisões pequenas
 
@@ -127,6 +144,34 @@ Dano por segundo da forma contra a fusão no nível 3, e as provas na última ro
 
 Conta de cada quadro com 300 inimigos e três formas juntas: igual ou menor que a das fusões comuns. O desenho na tela só dá para conferir num computador com placa de vídeo.
 
+### Parte 3
+
+Dano por segundo da forma contra a fusão no nível 3, e as provas nas subidas dos robôs:
+
+| Forma | Horda | Chefe | Cuidadoso cumpriu | Tempo do meio | Distraído cumpriu |
+|---|---|---|---|---|---|
+| Costa em Chamas | 1,4× | 1,9× | 7 de 8 | 3 min 54 s | 1 de 25 |
+| Fenda Fervente | 1,5× | 2,0× | 7 de 8 | 11 min 10 s | 13 de 25 |
+| Garganta Branca | 1,5× | 1,7× | 7 de 7 | 10 min | 14 de 25 |
+| Nau dos Afogados | 1,7× | 1,8× | 7 de 7 | 11 min 41 s | 21 de 25 |
+| Estrela de Ferro | 1,3× | 2,1× | 7 de 7 | 3 min 55 s | 23 de 25 |
+| Linha da Vida | 4,0× | 2,3× | 7 de 7 | 2 min 55 s | 25 de 25 |
+| Céu Fechado | 1,4× | 2,0× | 5 de 7 | 14 min 10 s | 9 de 24 |
+| Eterno Retorno | 2,0× | 2,0× | 8 de 8 | 7 min 19 s | 25 de 26 |
+| Noite sem Fim | 3,7× | 1,9× | 6 de 7 | 5 min 45 s | 25 de 26 |
+| Relógio do Sol | 1,7× | 1,6× | 7 de 7 | 9 min 50 s | 18 de 25 |
+
+- O Batimento e o Bando rendem pouco na medida da horda, porque ali a vida não cai e quase ninguém morre. As formas deles dão o mesmo dano que as outras (de 3.500 a 5.300 por segundo).
+- O distraído quase nunca para de andar, e a prova do Farol pede ficar parado.
+- A prova da Monção baixou de 16 para 14 no meio das subidas. As duas metas estão somadas na tabela.
+
+| Robô | Vitórias com despertar | Vitórias sem |
+|---|---|---|
+| Cuidadoso | 72 de 73 (99%) | 62 de 66 (94%) |
+| Distraído | 58 de 251 (23%) | 40 de 251 (16%) |
+
+Conta de cada quadro com 300 inimigos e três formas juntas: de 0,5 a 0,83 milésimo de segundo, contra 0,34 a 0,82 das fusões comuns. O teste `testes/despertas-em-luta.test.js` confere que nenhuma destas formas deixa inimigo preso no ar ou aliado sobrando quando sai de cena.
+
 ## Para as próximas partes
 
-Uma forma nova pede: a linha em `src/dados/despertas.js`, a classe em `src/despertas/`, o desenho em `src/arte/efeitosDespertos.js` (ou num arquivo ao lado, como `efeitosDespertos2.js`) e a chamada `this.provar(...)` na fusão. O teste `testes/despertas.test.js` confere o resto.
+Uma forma nova pede: a linha em `src/dados/despertas.js`, a classe em `src/despertas/`, o desenho em `src/arte/efeitosDespertos.js` (ou num arquivo ao lado, como `efeitosDespertos3.js`) e a chamada `this.provar(...)` na fusão. O teste `testes/despertas.test.js` confere o resto.

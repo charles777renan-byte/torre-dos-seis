@@ -38,6 +38,7 @@ export class Moncao extends Poder {
       const embaixo = [];
       horda.noCirculo(this.x, this.y, this.raio, (e) => embaixo.push(e));
       this.juntos = embaixo.length;
+      this.provar(this.juntos);
       while (this.divida >= 1) {
         this.divida--;
         const e = embaixo[Math.floor(Math.random() * embaixo.length)];

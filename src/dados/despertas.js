@@ -127,4 +127,66 @@ export const DESPERTAS = {
     resumo: 'Cada labareda solta duas ondas, e até cinco com pouca vida. Quem cai em chamas explode e passa o fogo adiante.',
     forca: 1.4, noChefe: 1, ondas: 2, aMais: 3, entre: 0.16, parte: 0.75, raioEstouro: 36, parteEstouro: 0.8, estouros: 3,
   },
+
+  // Parte 3
+  farol: {
+    nome: 'Costa em Chamas', cor: 0xffc850,
+    prova: { texto: 'Gire os feixes na velocidade máxima por 15 s, somando tudo.', curto: 'no giro máximo', meta: 15, sufixo: ' s' },
+    resumo: 'Três faróis de pedra se erguem em volta de você e varrem o chão. A cada 5 s os três miram no mais forte, e ele explode.',
+    forca: 2, noChefe: 0.72, giro: 2.3, giroParada: 5, alcance: 165, largura: 26, intervalo: 0.24, longe: 112, solta: 230, cada: 5, mira: 1.1, raio: 78, fim: 4,
+  },
+  geiser: {
+    nome: 'Fenda Fervente', cor: 0x9af4e8,
+    prova: { texto: 'Tenha 12 inimigos no ar ao mesmo tempo.', curto: 'no ar', meta: 12, melhor: true },
+    resumo: 'O chão racha para dois lados. Cada jato joga a horda para o jato seguinte, e no último todos desabam juntos.',
+    forca: 2.7, noChefe: 0.3, recarga: 2.3, aviso: 0.35, jatos: 6, comeco: 46, passo: 44, pulo: 0.34, raio: 40, carrega: 26, parteDoAr: 0.7, raioFim: 78, fim: 1.6, porCaido: 0.05,
+  },
+  glaciar: {
+    nome: 'Garganta Branca', cor: 0xe4f8ff,
+    prova: { texto: 'Esmague 10 inimigos com um só cerco.', curto: 'num só cerco', meta: 10, melhor: true },
+    resumo: 'Dois paredões de gelo correm um contra o outro com a horda no meio. Fechados, viram uma serra que depois estoura.',
+    forca: 2.3, noChefe: 0.3, alcance: 200, blocos: 6, vao: 36, abre: 140, fim: 12, fecha: 0.85, fica: 0.6, recarga: 0.45, raioFim: 46, estouro: 0.6,
+  },
+  guarda: {
+    nome: 'Nau dos Afogados', cor: 0xa8c4ff,
+    prova: { texto: 'Congele 120 inimigos com a queda dos guardas.', curto: 'congelados', meta: 120 },
+    resumo: 'Os guardas embarcam num navio de gelo que navega por cima da horda. Todos correm atrás dele, e os canhões respondem.',
+    forca: 1.6, noChefe: 0.44, provoca: 170, velocidade: 125, curva: 3, casco: 40, intervalo: 0.5, prende: 0.4, proa: 0.8, cada: 1.1, canhoes: 3, alcance: 170, raio: 42, perde: 330,
+  },
+  ferro: {
+    nome: 'Estrela de Ferro', cor: 0xe0e4f4,
+    prova: { texto: 'Acerte 8 inimigos com uma só batida.', curto: 'numa só batida', meta: 8, melhor: true },
+    resumo: 'Uma esfera de ímã rola pela horda e gruda quem encosta. Cheia, ela inverte os polos e atira todos para os lados.',
+    forca: 1.8, noChefe: 0.8, raio: 27, porPreso: 0.8, lota: 24, segura: 3.2, velocidade: 120, puxaAte: 1.9, puxao: 90, ritmo: 0.4, aperta: 0.4, raioFim: 90, fim: 2.2, arremesso: 135, bala: 1.1, descanso: 0.7,
+  },
+  batimento: {
+    nome: 'Linha da Vida', cor: 0xff6a5a,
+    prova: { texto: 'Dê 30 batidas com menos de 80% da vida.', curto: 'batidas', meta: 30 },
+    resumo: 'Cada batida vira um traço de raio que cruza a tela e salta em quem está no caminho. Com pouca vida, são dois traços.',
+    forca: 1.5, noChefe: 0.75, alcance: 235, longe: 330, corre: 0.34, alvos: 14, vao: 13, faisca: 30, parte: 0.5, segunda: 0.35,
+  },
+  moncao: {
+    nome: 'Céu Fechado', cor: 0x9ab8f0,
+    prova: { texto: 'Tenha 14 inimigos debaixo da nuvem de uma vez.', curto: 'debaixo dela', meta: 14, melhor: true },
+    resumo: 'A nuvem vira três, cada uma atrás de um grupo. A cada 5 s elas se juntam, e desaba uma tromba de água.',
+    forca: 1.6, noChefe: 0.58, tamanho: 0.9, gotas: 0.7, velocidade: 115, corre: 330, cada: 5, raioTromba: 84, tromba: 6, porMolhado: 0.04,
+  },
+  retrocesso: {
+    nome: 'Eterno Retorno', cor: 0xb8f0e4,
+    prova: { texto: 'Faça 20 inimigos desandarem de uma vez.', curto: 'de uma vez', meta: 20, melhor: true },
+    resumo: 'Um círculo do tempo gira à sua volta. Quem entra nele volta por onde veio, e o vulto que fica no lugar estoura.',
+    forca: 0.9, noChefe: 0.68, raio: 84, porSegundo: 14, outraVez: 1.8, parte: 1, doChefe: 1.2, pavio: 0.45, raioEco: 38, eco: 0.4,
+  },
+  bando: {
+    nome: 'Noite sem Fim', cor: 0xd84a4a,
+    prova: { texto: 'Mantenha 6 filhotes voando por 45 s, somando tudo.', curto: 'com 6 filhotes', meta: 45, sufixo: ' s' },
+    resumo: 'Quem morre mordido vira morcego do seu bando. Com 26, todos mergulham juntos no maior grupo e voltam com vida.',
+    forca: 1.1, noChefe: 1.6, lota: 26, velocidade: 205, sozinho: 0.9, dura: 1.5, raio: 74, ritmo: 0.25, mergulho: 1.4, traz: 6,
+  },
+  meioDia: {
+    nome: 'Relógio do Sol', cor: 0xffe07a,
+    prova: { texto: 'Acerte 36 inimigos com um só meio-dia.', curto: 'num só meio-dia', meta: 36, melhor: true },
+    resumo: 'Um relógio de sol se abre no chão. Cada batida queima uma hora inteira e prende a do outro lado. Às doze, queima tudo.',
+    forca: 1.6, noChefe: 2.1, raio: 160, ritmo: 0.34, abre: 0.3, salta: 5, batida: 1.6, prende: 0.5, doze: 1.1, alem: 1.15, solta: 95,
+  },
 };

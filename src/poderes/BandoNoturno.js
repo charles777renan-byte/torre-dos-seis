@@ -40,6 +40,7 @@ export class BandoNoturno extends Poder {
       this.sobra -= dados.porFilhote;
       if (this.filhotes < n.extras) { this.nascer(dados.vidaDoFilhote * cena.atributos.aliados); tocar('bando'); }
     }
+    if (this.filhotes >= 6) this.provar(dt);
     let vaga = 0;
     for (const m of this.morcegos) if (m.vivo) this.cacar(m, dt, n, atributos, vaga++);
   }

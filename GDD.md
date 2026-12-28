@@ -817,9 +817,9 @@ O golpe é uma onda que sai de você e fere cada inimigo da tela uma vez. Contra
 
 **Como você sabe que está pronta:** a carta de fusão avisa antes, uma faixa anuncia quando os seis se juntam, o botão do Despertar troca de ícone, e a Pausa explica.
 
-### 6.5 Fusões Despertas *(20 de 45 existem, falta o seu teste)*
+### 6.5 Fusões Despertas *(30 de 45 existem, falta o seu teste)*
 
-Cada fusão no nível 3 ganha uma **prova** própria, ligada ao jeito de jogar dela. Quem cumpre **desperta** a forma final até o fim da subida, com golpe e visual novos. O progresso aparece no quadro da fusão durante a luta, na Pausa e no Grimório. As vinte primeiras usam cada elemento quatro vezes. As outras 25 vêm em partes de 10 e 15. Ao despertar, a forma cura 30% da vida e joga a horda para longe. A lista, as medidas e as escolhas estão em `docs/fusoes-despertas.md`.
+Cada fusão no nível 3 ganha uma **prova** própria, ligada ao jeito de jogar dela. Quem cumpre **desperta** a forma final até o fim da subida, com golpe e visual novos. O progresso aparece no quadro da fusão durante a luta, na Pausa e no Grimório. As trinta primeiras usam cada elemento seis vezes. As outras 15 vêm numa parte só. Ao despertar, a forma cura 30% da vida e joga a horda para longe. A lista, as medidas e as escolhas estão em `docs/fusoes-despertas.md`.
 
 ---
 

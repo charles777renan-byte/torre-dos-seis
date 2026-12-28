@@ -59,6 +59,7 @@ export class Geiser extends Poder {
       const v = (14 + Math.random() * 26) / dados.voo;
       this.voando.push({ e, serie: e.serie, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, alto: dados.altura * (0.75 + Math.random() * 0.5) * (1 - e.firmeza * 0.5) });
     }
+    this.provar(this.voando.length);
   }
 
   cair(dt, n, atributos) {
