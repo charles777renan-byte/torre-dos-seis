@@ -1,4 +1,4 @@
-# Marcas das fusões (proposta, nada mudou no jogo)
+# Marcas das fusões (construídas na branch parte/marcas-das-fusoes, falta o teste)
 
 Pedido de 27/12/2026: cada fusão deixa nos inimigos um efeito só dela, e esse efeito muda conforme o tipo do inimigo.
 
@@ -35,12 +35,28 @@ Assim você aprende cinco regras simples, e cada fusão dá um sabor diferente a
 
 ## Em que ordem fazer
 
-1. **Parte 1:** os cinco tipos e 6 fusões bem diferentes entre si. É o teste da ideia: se não ficar divertido aqui, mudamos antes de fazer as outras.
+1. **Parte 1:** os cinco tipos e 6 fusões bem diferentes entre si. É o teste da ideia: o pedido seguinte foi seguir direto até a parte 4.
 2. **Parte 2:** as 12 que faltam de Fogo, Gelo, Raio, Vento, Sombra e Luz.
 3. **Parte 3:** as 12 que faltam com Terra e Água.
 4. **Parte 4:** as 15 que faltam com Sangue e Tempo.
 
-Os tempos e as porcentagens abaixo são o ponto de partida. Os números finais saem das medidas.
+As quatro partes foram construídas em 27/12/2026, nesta ordem. Os textos abaixo já são os do jogo: alguns mudaram da proposta para dizer exatamente o que a marca faz.
+
+## O que as medidas mostraram
+
+Robôs jogaram as mesmas subidas com e sem as marcas, fusão por fusão.
+
+| Medida | Resultado |
+|---|---|
+| Quanto as marcas somam ao dano da fusão | de 0% a 15%, e o jogo não deixa passar de 15% |
+| Inimigos vencidos | quase igual: no máximo 4% para mais ou para menos em cada fusão |
+| Golpes que você leva | 4% a 14% menos em cada parte, na média das fusões |
+| Tempo de cada quadro com 300 inimigos e cinco fusões | cerca de 0,2 ms a mais (de 2,0 para 2,2 ms; o limite para 60 quadros por segundo é 16,7 ms) |
+
+- **As que somam menos** (Areia, Instante Zero, Era de Pedra, Retrocesso) atrapalham em vez de ferir.
+- **Fusões lentas no guardião:** cada golpe delas enche até metade da barra. Sem isso, o golpe especial quase não saía.
+- **No Grimório,** a tecla E ou o botão no alto da página troca entre a fusão e a marca dela.
+- **Na sala de testes,** cada inimigo diz de que tipo é.
 
 ## Parte 1: o teste da ideia
 
@@ -78,7 +94,7 @@ Marca nova: **Peso do Vazio**
 - **Bichos:** Cai no chão e perde 1 s. Se voa, perde 2 s.
 - **Gente:** Se agarra a um colega, e os dois são puxados.
 - **Duros:** É amassado: perde a proteção e leva mais dano por 3 s.
-- **Guardiões:** O buraco abre dentro dele e guarda parte do dano por 3 s, depois solta.
+- **Guardiões:** O buraco abre dentro dele, guarda parte do dano e solta 3 s depois.
 
 ### Coração de Magma (Fogo + Terra)
 
@@ -274,7 +290,7 @@ Marca nova: **Aperto**
 - **Bichos:** Procura uma saída e bate na parede de gelo.
 - **Gente:** Empurra os colegas para tentar sair.
 - **Duros:** Trinca com a pressão: cada empurrão tira vida.
-- **Guardiões:** Duas paredes se fecham nele e empurram para longe de você.
+- **Guardiões:** Duas paredes de gelo se fecham nele e o esmagam.
 
 ### Ferro Magnético (Raio + Terra)
 
@@ -283,10 +299,10 @@ Hoje: Marca pares de inimigos e lança um contra o outro. Quanto mais longe esta
 Marca nova: **Ímã**
 
 - **Moles:** Vira uma bola grudenta que carrega os vizinhos.
-- **Bichos:** É arrastado para trás quando tenta avançar.
+- **Bichos:** Leva puxões para trás quando tenta avançar.
 - **Gente:** A arma voa da mão e bate em outro inimigo.
 - **Duros:** É o melhor ímã: puxa todos os duros por perto e bate neles.
-- **Guardiões:** Tudo que é de metal na tela voa nele.
+- **Guardiões:** Pedaços de metal vêm de todo lado e batem nele.
 
 ### Tempestade de Areia (Vento + Terra)
 
@@ -296,7 +312,7 @@ Marca nova: **Areia nos Olhos**
 
 - **Moles:** A areia a seca: fica parada e quebradiça.
 - **Bichos:** Espirra e perde a investida.
-- **Gente:** Tosse e não consegue atirar nem conjurar por 3 s.
+- **Gente:** Tosse por 3 s: não atira nem conjura, e erra o próximo ataque.
 - **Duros:** A areia entra nas juntas, e ele anda cada vez mais devagar.
 - **Guardiões:** Fica mais áspero a cada segundo na nuvem: até 20% mais dano.
 
@@ -309,8 +325,8 @@ Marca nova: **Nome na Lápide**
 - **Moles:** O golem a engole e recupera vida.
 - **Bichos:** Fareja o golem e corre para ele.
 - **Gente:** Tem medo do golem e foge dele.
-- **Duros:** Seus pedaços viram a armadura do golem.
-- **Guardiões:** O golem dá um soco extra nele, com o peso de quem já caiu.
+- **Duros:** Ao cair, seus pedaços giram em volta do golem e ferem quem chega perto.
+- **Guardiões:** Um soco de pedra cai nele, maior a cada inimigo que caiu por perto.
 
 ### Obelisco (Luz + Terra)
 
@@ -320,9 +336,9 @@ Marca nova: **Hora Marcada**
 
 - **Moles:** Evapora aos poucos dentro do círculo.
 - **Bichos:** Não entra no círculo: dá a volta por fora.
-- **Gente:** Abaixa a cabeça e entra desarmado.
-- **Duros:** Dentro do círculo, devolve a luz como um espelho e fere quem está perto.
-- **Guardiões:** O círculo devolve nele o próximo golpe que você levar.
+- **Gente:** Abaixa a cabeça e fica desarmado por 2,5 s.
+- **Duros:** Devolve a luz como um espelho e fere quem está perto.
+- **Guardiões:** A luz fica guardada e cai nele quando ele acerta você, ou 5 s depois.
 
 ### Gêiser (Fogo + Água)
 
@@ -330,7 +346,7 @@ Hoje: Jatos arremessam inimigos para o alto. Quem cai fere os que estão embaixo
 
 Marca nova: **Fervura**
 
-- **Moles:** Incha e estoura no ar, como chuva quente.
+- **Moles:** Ao cair, incha e estoura em chuva quente.
 - **Bichos:** Cai de costas e leva 2 s para virar.
 - **Gente:** Cai em cima de um colega e derruba os dois.
 - **Duros:** Cai com o peso todo: a queda fere em dobro.
@@ -342,11 +358,11 @@ Hoje: A onda vira uma faixa de gelo e prende a horda. Encoste numa ponta: ela se
 
 Marca nova: **Pele de Gelo**
 
-- **Moles:** Vira parte da faixa de gelo e a deixa mais comprida.
+- **Moles:** Ao cair, vira uma placa de gelo que prende quem pisa nela.
 - **Bichos:** Escorrega pela faixa até a outra ponta.
-- **Gente:** Fica preso pela cintura e leva mais dano dos lados.
+- **Gente:** Fica preso pela cintura e leva mais dano.
 - **Duros:** Quando a faixa quebra, ele quebra junto e solta estilhaços.
-- **Guardiões:** O gelo sobe por ele e se parte: metade do dano da faixa de novo.
+- **Guardiões:** O gelo sobe por ele e se parte de uma vez.
 
 ### Enguias de Raio (Raio + Água)
 
@@ -378,11 +394,11 @@ Hoje: Tentáculos saem de poças escuras, agarram e afundam de vez quem está qu
 
 Marca nova: **Mão na Canela**
 
-- **Moles:** É puxada para baixo e volta em outra poça, mais fraca.
+- **Moles:** É puxada para baixo e volta mais longe, ferida.
 - **Bichos:** Fica com medo de poças e de sombras, e recua.
 - **Gente:** É arrastado aos poucos para a poça mais próxima.
 - **Duros:** É pesado: afunda e fica preso até o joelho.
-- **Guardiões:** Um tentáculo segura o chefe e bate a cada ataque que ele fizer.
+- **Guardiões:** Um tentáculo se prende nele e bate a cada ataque que ele fizer.
 
 ### Arco-Íris (Luz + Água)
 
@@ -390,11 +406,11 @@ Hoje: Sete faixas cruzam a tela: queimam, empurram, paralisam, curam, encharcam 
 
 Marca nova: **Sete Cores**
 
-- **Moles:** Muda de cor a cada faixa e passa o efeito para as vizinhas.
+- **Moles:** Ao cair, passa uma cor diferente para cada vizinho.
 - **Bichos:** Recebe duas cores: fica lento e queima.
-- **Gente:** Troca de lado por 2 s e luta por você.
+- **Gente:** Troca de lado e luta por você por 2,5 s.
 - **Duros:** Cada cor abre uma trinca. Com três, ele quebra.
-- **Guardiões:** Guarda uma cor por faixa. Com as sete, estouram todas.
+- **Guardiões:** Sete cores estouram nele, uma depois da outra.
 
 ### Bosque Faminto (Terra + Água)
 
@@ -402,7 +418,7 @@ Hoje: Inimigos mortos viram sementes. Delas brotam vinhas que prendem, mordem e 
 
 Marca nova: **Semente**
 
-- **Moles:** Vira adubo: brota uma vinha a mais.
+- **Moles:** Ao cair, vira adubo: brota uma vinha que morde e prende.
 - **Bichos:** As vinhas o prendem pela pata e o usam de isca.
 - **Gente:** Vinhas crescem na roupa e puxam os colegas.
 - **Duros:** As raízes entram nas frestas e o abrem por dentro.
@@ -419,8 +435,8 @@ Marca nova: **Sangue Quente**
 - **Moles:** Ferve e solta uma gota que cura você.
 - **Bichos:** Fica furioso e ataca qualquer um por perto.
 - **Gente:** Sangra fogo e deixa um rastro que queima os outros.
-- **Duros:** Queima o que não tem sangue: não cura, mas dura o dobro.
-- **Guardiões:** Enquanto ele queima, seus golpes curam um pouco.
+- **Duros:** Não tem sangue para dar: queima por dentro durante 5 s.
+- **Guardiões:** Queima por 5 s, e ferir ele nesse tempo cura você um pouco.
 
 ### Rosa de Rubi (Gelo + Sangue)
 
@@ -431,7 +447,7 @@ Marca nova: **Espinho de Rubi**
 - **Moles:** Uma rosa brota onde ela cai.
 - **Bichos:** Fica com um espinho na pata e manca.
 - **Gente:** Colhe a rosa, e ela explode na mão.
-- **Duros:** As pétalas cortam as emendas e viram três em vez de duas.
+- **Duros:** Cada pétala que o corta solta outra, que voa até um vizinho.
 - **Guardiões:** Uma rosa cresce nele e explode em pétalas a cada 3 s.
 
 ### Batimento (Raio + Sangue)
@@ -443,8 +459,8 @@ Marca nova: **Mesmo Pulso**
 - **Moles:** Pulsa junto com você e fere os vizinhos a cada batida.
 - **Bichos:** O coração dispara: ele corre e se cansa, depois para.
 - **Gente:** Fica sem ar e perde o próximo ataque.
-- **Duros:** Sem coração, vibra: cada batida abre uma rachadura.
-- **Guardiões:** Uma batida em cada quatro acerta nele com força total.
+- **Duros:** Sem coração, vibra: cada batida racha mais que a anterior.
+- **Guardiões:** Quatro batidas seguidas, cada uma mais forte.
 
 ### Dança das Foices (Vento + Sangue)
 
@@ -452,7 +468,7 @@ Hoje: Foices vão e voltam, maiores a cada corte. Pegue uma na volta e a próxim
 
 Marca nova: **Fome do Vento**
 
-- **Moles:** A foice sai maior depois de cortar uma mole.
+- **Moles:** Ao cair, faz crescer a foice que a cortou.
 - **Bichos:** Sangra mais se correr.
 - **Gente:** Perde o equilíbrio e gira para o lado.
 - **Duros:** A foice bate, volta e corta outra vez.
@@ -466,7 +482,7 @@ Marca nova: **Vela da Dor**
 
 - **Moles:** Ao cair, acende uma vela que vira lança depois.
 - **Bichos:** Sente a sua dor e recua quando você é ferido.
-- **Gente:** Se ferir você, leva uma lança na hora.
+- **Gente:** Se fere você, leva uma lança na hora.
 - **Duros:** A lança fica cravada e fere outra vez quando você se cura.
 - **Guardiões:** As lanças cravadas nele estouram juntas.
 
@@ -478,7 +494,7 @@ Marca nova: **Raiz de Espinho**
 
 - **Moles:** Fica espetada e vira parte do círculo de espinhos.
 - **Bichos:** Não pisa nos espinhos: para na borda.
-- **Gente:** Se ataca você, se corta e larga a arma.
+- **Gente:** Se fere você, se corta e larga a arma por 2 s.
 - **Duros:** O espinho entra na fresta e cresce a cada golpe seu.
 - **Guardiões:** Um círculo de espinhos nasce em volta dele.
 
@@ -488,7 +504,7 @@ Hoje: Os abates enchem a maré aos seus pés. Cheia, ela varre a tela inteira e 
 
 Marca nova: **Sal na Ferida**
 
-- **Moles:** Conta em dobro para encher a maré.
+- **Moles:** Ao cair, enche a maré um pouco mais que os outros.
 - **Bichos:** Nada contra a maré e perde a força.
 - **Gente:** É levado e bate nos colegas.
 - **Duros:** Enferruja e fica para trás, preso no chão.
@@ -504,7 +520,7 @@ Marca nova: **Segundo Parado**
 - **Bichos:** Dispara com atraso, no rumo errado.
 - **Gente:** Repete o mesmo passo por 2 s.
 - **Duros:** Fica frágil como vidro quando o tempo volta.
-- **Guardiões:** O dano guardado no círculo cai nele 30% maior.
+- **Guardiões:** O tempo fecha em volta dele, e o dano guardado cai de uma vez.
 
 ### Trovão Adiado (Raio + Tempo)
 
@@ -515,7 +531,7 @@ Marca nova: **Conta Aberta**
 - **Moles:** Passa a conta para as vizinhas quando cai antes da hora.
 - **Bichos:** Sente o raio chegando e corre para o meio da horda.
 - **Gente:** Olha para o céu e esquece de atacar.
-- **Duros:** Junta mais: o raio cobra uma parte maior do dano.
+- **Duros:** Junta tudo o que leva por 1,5 s, e um raio só dele cobra uma parte.
 - **Guardiões:** O raio cai duas vezes, a segunda com metade da força.
 
 ### Retrocesso (Vento + Tempo)
@@ -524,9 +540,9 @@ Hoje: A horda volta pelo caminho por onde veio e se fere pela distância que and
 
 Marca nova: **Passo Desfeito**
 
-- **Moles:** Volta ao tamanho que tinha e perde o que cresceu.
+- **Moles:** Volta para onde estava 1 s antes e se fere pelo caminho.
 - **Bichos:** Refaz a corrida inteira de costas.
-- **Gente:** Volta e desfaz o último ataque que fez.
+- **Gente:** O tiro dele some no ar, e ele fica desarmado por 2 s.
 - **Duros:** Volta inteiro, mas as peças não: chega rachado.
 - **Guardiões:** O último ataque dele volta contra ele, com parte da força.
 
@@ -536,11 +552,11 @@ Hoje: De tempos em tempos, tudo que morreu nos últimos 5 s volta e luta por voc
 
 Marca nova: **Memória**
 
-- **Moles:** Volta duas vezes, menor na segunda.
-- **Bichos:** Volta em matilha e corre na frente.
-- **Gente:** Volta e chama um colega vivo para o seu lado.
-- **Duros:** Volta mais resistente e segura a horda.
-- **Guardiões:** Os que voltaram atacam primeiro o guardião, 25% mais fortes.
+- **Moles:** Ao cair, volta duas vezes, menor na segunda.
+- **Bichos:** Ao cair, volta em dupla e corre na frente.
+- **Gente:** Ao cair, volta e convence um colega vivo a lutar por você.
+- **Duros:** Ao cair, volta por mais tempo e empurra a horda.
+- **Guardiões:** Seis dos que voltaram caem em cima dele ao mesmo tempo.
 
 ### Meio-Dia (Luz + Tempo)
 
@@ -548,9 +564,9 @@ Hoje: Um sol nasce, sobe e se põe em 12 s. Os feixes crescem até o meio-dia, q
 
 Marca nova: **Sombra Nenhuma**
 
-- **Moles:** Seca conforme o sol sobe e some ao meio-dia.
+- **Moles:** Seca aos poucos, e mais depressa perto do meio-dia.
 - **Bichos:** Procura sombra e se junta em grupos.
-- **Gente:** Tem sede e anda devagar até o sol se pôr.
+- **Gente:** Tem sede e anda na metade da velocidade por 4 s.
 - **Duros:** Esquenta: queima os inimigos que encostam nele.
 - **Guardiões:** Ao meio-dia, todos os feixes param nele por 1 s.
 
@@ -560,10 +576,10 @@ Hoje: Envelhece os mais próximos até virarem estátuas. Elas travam a passagem
 
 Marca nova: **Mil Anos**
 
-- **Moles:** Vira fóssil e quebra ao menor toque.
+- **Moles:** Vira fóssil e quebra no próximo toque.
 - **Bichos:** Fica velho: perde a velocidade e os botes.
 - **Gente:** Fica velho e larga a arma e o escudo.
-- **Duros:** Já é velho: vira pó mais depressa.
+- **Duros:** Já é velho: vira pó aos poucos.
 - **Guardiões:** Uma camada de pedra cresce nele e desaba.
 
 ### Rio Circular (Água + Tempo)
@@ -572,8 +588,8 @@ Hoje: Um rio em círculo leva a horda em volta de você. Cada volta completa fer
 
 Marca nova: **Volta Completa**
 
-- **Moles:** Derrete no rio, e ele leva mais inimigos.
-- **Bichos:** Nada na contramão e se cansa em dobro.
+- **Moles:** Derrete no rio, e ele leva junto os vizinhos dela.
+- **Bichos:** Nada na contramão, se cansa e fica lento.
 - **Gente:** Se agarra ao vizinho, e os dois rodam juntos.
 - **Duros:** Rola no fundo e bate em quem está na frente.
 - **Guardiões:** O rio passa por ele, e cada volta fere mais.
@@ -584,8 +600,8 @@ Hoje: Por 4 s nenhum golpe custa vida. Depois você paga metade, e a horda intei
 
 Marca nova: **Fiador**
 
-- **Moles:** Divide a conta com as vizinhas.
-- **Bichos:** Paga na hora se fugir.
-- **Gente:** Paga por você: o próximo golpe que ele der também o fere.
+- **Moles:** Divide a conta com os vizinhos.
+- **Bichos:** Tenta fugir da conta e paga no fim da corrida.
+- **Gente:** Paga por você: o próximo golpe dele fere a ele, e não a você.
 - **Duros:** Não paga com sangue: perde um pedaço da proteção.
-- **Guardiões:** Fica com parte da sua conta, até um limite.
+- **Guardiões:** Paga de uma vez uma parte de tudo o que a dívida já tirou dele.

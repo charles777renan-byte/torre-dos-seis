@@ -4,6 +4,9 @@ import { tocar } from '../sistemas/som.js';
 import { FICHAS } from '../marcas/index.js';
 import { JEITOS, desfazer } from '../marcas/jeitos.js';
 
+/** Quanto um golpe da fusão pode encher a barra. As que batem de tempos em tempos enchem mais por golpe, mas nunca com menos de dois. */
+const passoDe = (id) => Math.min(R.barra / 2, Math.max(R.passoDaBarra, 1.5 * (FUSOES[id]?.recarga ?? FUSOES[id]?.niveis?.[0].recarga ?? 0)));
+
 const { min, max, hypot, round, floor, sin, cos } = Math;
 const LINHAS = ['moles', 'bichos', 'gente', 'duros', 'guardioes'];
 
@@ -120,7 +123,7 @@ export class Marcas {
     const b = (e.barras ??= new Map()).get(fonte) ?? { cheia: 0, guardado: 0, ultimo: agora - 0.3, livre: 0, mortes: 0 };
     e.barras.set(fonte, b);
     b.guardado += efetivo * R.parte;
-    if (agora >= b.livre) b.cheia += min(R.passoDaBarra, agora - b.ultimo) / R.barra;
+    if (agora >= b.livre) b.cheia += min(passoDe(fonte), agora - b.ultimo) / R.barra;
     b.ultimo = agora;
     if (b.cheia < 1) return;
     b.cheia = 0;

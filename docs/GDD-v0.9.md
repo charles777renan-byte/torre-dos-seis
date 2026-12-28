@@ -607,6 +607,10 @@ Ao chegar ao **nível 3**, a magia oferece dois caminhos, e a escolha vale até 
 
 **Ritmo esperado em um bloco:** primeira fusão no andar 1 ou 2; terceira no andar 4.
 
+### 6.1.1 A marca de cada fusão (construída em uma branch, falta o seu teste)
+
+Cada fusão deixa no inimigo uma **marca** só dela, e o efeito muda com o tipo de quem a recebe. Moles espalham, Bichos perdem o rumo, Gente erra o golpe, Duros racham e Guardiões enchem uma barra que solta um golpe especial. As marcas somam no máximo 15% ao dano da fusão. As 45, as regras e as medidas estão em `docs/marcas-das-fusoes.md`.
+
 ### 6.2 As 45 fusões
 
 Cada fusão tem uma pergunta própria para o jogador: onde ficar, quando parar, quanto arriscar. Se duas se jogarem igual, uma delas é refeita antes da entrega.

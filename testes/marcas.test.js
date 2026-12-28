@@ -15,6 +15,8 @@ const { Horda } = await import('../src/entidades/Horda.js');
 const { Jogo } = await import('../src/cenas/Jogo.js');
 const { SONS } = await import('../src/dados/sons.js');
 const { criarEstado } = await import('../src/sistemas/estado.js');
+const { quebrar } = await import('../src/sistemas/mudancas.js');
+const { larguraDe } = await import('../src/arte/fonte.js');
 
 const TIPOS = Object.keys(TIPOS_DE_INIMIGO);
 const DOS_TIPOS = { moles: 'slime', bichos: 'lobo', gente: 'goblin', duros: 'esqueleto' };
@@ -234,4 +236,26 @@ test('com a sala cheia, as marcas custam pouco por quadro', () => {
     melhor = Math.min(melhor, soma / 60);
   }
   assert.ok(melhor < 1.5, `${melhor.toFixed(2)} ms`);
+});
+
+test('dois golpes espaçados bastam para uma fusão lenta encher a barra, e um só nunca basta', () => {
+  for (const id of ['instante', 'obelisco', 'divida', 'exercito', 'magma']) {
+    const c = luta();
+    const e = guardiao(c);
+    c.danificar(e, 100, id, 0, 0, 0);
+    c.passar(8);
+    assert.equal(c.marcas.contas.guardiao, 0, id);
+    c.danificar(e, 100, id, 0, 0, 0);
+    c.passar(8);
+    c.danificar(e, 100, id, 0, 0, 0);
+    c.passar(1);
+    assert.equal(c.marcas.contas.guardiao, 1, id);
+  }
+});
+
+test('todo texto de marca cabe em duas linhas da página do Grimório', () => {
+  for (const [id, m] of Object.entries(MARCAS)) {
+    assert.ok(larguraDe(m.nome) * 2 <= 226, `${id}: ${m.nome}`);
+    for (const tipo of TIPOS) assert.ok(quebrar(`${m[tipo]}.`, 268).length <= 2, `${id} ${tipo}: ${m[tipo]}`);
+  }
 });

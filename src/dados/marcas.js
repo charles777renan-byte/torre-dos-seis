@@ -3,11 +3,11 @@ import { INIMIGOS } from './inimigos.js';
 
 /** Os cinco tipos. Guardião é todo chefe; quem não estiver em nenhuma lista conta como Duro. */
 export const TIPOS_DE_INIMIGO = {
-  moles: { nome: 'Moles', ids: ['slime', 'slimeGlacial', 'magma', 'magminha', 'centelha'] },
-  bichos: { nome: 'Bichos', ids: ['morcego', 'javali', 'aranhinha', 'casulo', 'lobo', 'peixe', 'filhote', 'salamandra'] },
-  gente: { nome: 'Gente', ids: ['goblin', 'xama', 'orc', 'kobold', 'ondina', 'escudeiro', 'arremessador', 'cultista'] },
-  duros: { nome: 'Duros', ids: ['esqueleto', 'ossuario', 'cavaleiro', 'estilhaco', 'cinza', 'barril', 'automato', 'torreta', 'prensa'] },
-  guardioes: { nome: 'Guardiões', ids: [] },
+  moles: { nome: 'Moles', regra: 'espalha', ids: ['slime', 'slimeGlacial', 'magma', 'magminha', 'centelha'] },
+  bichos: { nome: 'Bichos', regra: 'perde o rumo', ids: ['morcego', 'javali', 'aranhinha', 'casulo', 'lobo', 'peixe', 'filhote', 'salamandra'] },
+  gente: { nome: 'Gente', regra: 'erra o golpe', ids: ['goblin', 'xama', 'orc', 'kobold', 'ondina', 'escudeiro', 'arremessador', 'cultista'] },
+  duros: { nome: 'Duros', regra: 'racha', ids: ['esqueleto', 'ossuario', 'cavaleiro', 'estilhaco', 'cinza', 'barril', 'automato', 'torreta', 'prensa'] },
+  guardioes: { nome: 'Guardiões', regra: 'enche uma barra', ids: [] },
 };
 
 const POR_FICHA = new Map(Object.entries(TIPOS_DE_INIMIGO).flatMap(([tipo, { ids }]) => ids.map((id) => [INIMIGOS[id], tipo])));
@@ -144,7 +144,7 @@ export const MARCAS = {
     bichos: 'Cai no chão e perde 1 s. Se voa, perde 2 s',
     gente: 'Se agarra a um colega, e os dois são puxados',
     duros: 'É amassado: perde a proteção e leva mais dano por 3 s',
-    guardioes: 'O buraco abre dentro dele e guarda parte do dano por 3 s, depois solta',
+    guardioes: 'O buraco abre dentro dele, guarda parte do dano e solta 3 s depois',
   },
   revoada: {
     nome: 'Pena de Luz',
