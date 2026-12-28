@@ -1,4 +1,4 @@
-# Marcas das fusões (construídas na branch parte/marcas-das-fusoes, falta o teste)
+# Marcas das fusões (construídas e aprovadas em 27/12/2026)
 
 Pedido de 27/12/2026: cada fusão deixa nos inimigos um efeito só dela, e esse efeito muda conforme o tipo do inimigo.
 
