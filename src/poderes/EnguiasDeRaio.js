@@ -1,18 +1,22 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
+import { fita, lembrar } from './tracos.js';
 import { tocar } from '../sistemas/som.js';
 
 const MAXIMO = 12;
-const RASTRO = 3; // quadros entre um gomo e o seguinte
+const CORPO = 30; // pontos do rastro que viram corpo
+
+const { nitida } = CONTRASTE;
 
 /** Raio + Água: enguias que encharcam e, ao morder quem já está encharcado, se dividem. */
 export class EnguiasDeRaio extends Poder {
   constructor(cena, dados) {
     super(cena, dados);
     this.enguias = Array.from({ length: MAXIMO }, () => ({
-      cabeca: this.imagem('enguia', 0, 13.2),
-      gomos: Array.from({ length: dados.partes - 1 }, (_, i) => this.imagem('enguia', 2, 13).setScale(1 - i * 0.12)),
+      cabeca: this.imagem('enguia_grande', 0, nitida),
       viva: false, rastro: [], x: 0, y: 0,
     }));
+    this.corpos = this.risco(nitida - 0.01);
     this.nascer = []; // filhotes esperam o fim da busca
     this.nivel = dados.niveis[0];
   }
@@ -25,7 +29,6 @@ export class EnguiasDeRaio extends Poder {
     Object.assign(g, { viva: true, x, y, a, vida, busca: 0, alvo: null, ferida: new Map(), escala: vida < 1e6 ? 0.75 : 1 });
     g.rastro.length = 0;
     g.cabeca.setVisible(true).setScale(g.escala);
-    g.gomos.forEach((s, i) => s.setVisible(true).setScale(g.escala * (1 - i * 0.11)));
   }
 
   avancar(dt, n, atributos) {
@@ -60,8 +63,7 @@ export class EnguiasDeRaio extends Poder {
     const v = dados.velocidade * (longe ? 1.8 : 1);
     g.x += Math.cos(g.a) * v * dt;
     g.y += Math.sin(g.a) * v * dt;
-    g.rastro.unshift(g.x, g.y);
-    g.rastro.length = Math.min(g.rastro.length, dados.partes * RASTRO * 2);
+    lembrar(g.rastro, g.x, g.y, CORPO);
     horda.noCirculo(g.x, g.y, dados.alcance * atributos.area, (e) => {
       if ((g.ferida.get(e) ?? 0) > this.relogio) return;
       g.ferida.set(e, this.relogio + dados.intervalo * atributos.recarga);
@@ -69,7 +71,7 @@ export class EnguiasDeRaio extends Poder {
       horda.molhar(e, dados.tempoMolhado, dados.molha / 100);
       horda.prender(e, dados.trava);
       cena.danificar(e, n.dano * (g.escala < 1 ? 0.6 : 1) * atributos.dano, 'enguias', g.x, g.y, 0);
-      if (Math.random() < 0.4) efeitos.raio(g.x, g.y, e.x, e.y - 4, 0x9ac0ff, 0.1);
+      if (Math.random() < 0.4) efeitos.anim('mordida_agua', 5, e.x, e.y - 4, { duracao: 0.26, camada: nitida, eco: false, escala: efeitos.apertado ? 0.6 : 1 });
       tocar('enguias', { x: g.x, y: g.y });
     });
     if (g.ferida.size > 60) g.ferida.clear();
@@ -78,19 +80,18 @@ export class EnguiasDeRaio extends Poder {
   recolher(g) {
     g.viva = false;
     g.cabeca.setVisible(false);
-    for (const s of g.gomos) s.setVisible(false);
     this.cena.efeitos.anim('respingo', 5, g.x, g.y, { duracao: 0.2, camada: 12 });
   }
 
   desenhar(tempo) {
     const q = Math.floor(tempo * 10) % 2;
+    const tela = this.corpos.clear().setVisible(true);
     for (const g of this.enguias) {
       if (!g.viva) continue;
       g.cabeca.setFrame(q).setRotation(g.a).setFlipY(Math.cos(g.a) < 0).setPosition(Math.round(g.x), Math.round(g.y));
-      g.gomos.forEach((s, i) => {
-        const k = Math.min(g.rastro.length - 2, (i + 1) * RASTRO * 2 * g.escala & ~1);
-        if (k >= 0) s.setFrame(2 + ((q + i) % 2)).setPosition(Math.round(g.rastro[k]), Math.round(g.rastro[k + 1]));
-      });
+      fita(tela, g.rastro, 8.4 * g.escala, [[1, 0x1f3274], [0.74, 0x3aa6e8], [0.4, 0x8fd8ff]]);
+      // A carga corre do rabo para a cabeça.
+      for (let i = 2; i * 2 < g.rastro.length; i++) if ((i + Math.floor(tempo * 30)) % 7 < 3) tela.fillStyle(0xffe14a, 1).fillRect(Math.round(g.rastro[i * 2]) - 1, Math.round(g.rastro[i * 2 + 1]) - 1, 3, 3);
     }
   }
 }

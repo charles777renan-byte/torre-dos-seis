@@ -1,7 +1,10 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
 import { tocar } from '../sistemas/som.js';
 
 const COR_DO_FIO = 0xb8f0e4;
+
+const { fundo } = CONTRASTE;
 
 /** Vento + Tempo: guarda por onde cada inimigo passou e faz a horda desandar o caminho. */
 export class Retrocesso extends Poder {
@@ -11,8 +14,8 @@ export class Retrocesso extends Poder {
     this.amostra = 0;
     this.trilhas = new Map(); // inimigo → { serie, pontos: [x, y, ...] do mais novo ao mais velho }
     this.voltando = [];
-    this.fios = cena.add.graphics().setDepth(9.2);
-    this.imagens.push(this.fios);
+    this.fios = this.risco(fundo);
+    this.vultos = Array.from({ length: 40 }, () => this.imagem('arte', 'ponto', fundo + 0.02).setTintMode(Phaser.TintModes.FILL).setTint(COR_DO_FIO));
   }
 
   medidor() { return this.voltando.length ? 1 : Math.max(0, 1 - Math.max(0, this.espera) / this.dados.recarga); }
@@ -44,8 +47,7 @@ export class Retrocesso extends Poder {
     const chefe = perto.some((e) => e.tipo.chefe);
     if (perto.length < dados.minimo && !chefe) return;
     this.espera = dados.recarga * atributos.recarga;
-    cena.efeitos.anim('estouro_vento', 6, jogador.x, jogador.y, { escala: raio / 40, duracao: 0.35, camada: 9, seguir: jogador, alfa: 0.7 });
-    cena.efeitos.anim('anel_luz', 6, jogador.x, jogador.y, { escala: raio / 47, duracao: 0.4, camada: 13 });
+    cena.efeitos.anim('rebobina', 6, jogador.x, jogador.y, { escala: raio / 85, duracao: 0.6, camada: fundo - 0.05, seguir: jogador, eco: false });
     tocar('retrocesso');
     for (const e of perto) {
       if (e.tipo.chefe) { cena.danificar(e, n.dano * atributos.dano, 'retrocesso', jogador.x, jogador.y, 0); continue; }
@@ -92,10 +94,19 @@ export class Retrocesso extends Poder {
   desenhar() {
     const g = this.fios.clear().setVisible(this.voltando.length > 0);
     for (const v of this.voltando.slice(0, 60)) {
-      g.lineStyle(1, COR_DO_FIO, 0.8 * (1 - v.t * 0.6)).beginPath().moveTo(v.pontos[0], v.pontos[1]);
+      g.lineStyle(2, COR_DO_FIO, 1 - v.t * 0.6).beginPath().moveTo(v.pontos[0], v.pontos[1]);
       for (let i = 2; i < v.pontos.length; i += 2) g.lineTo(v.pontos[i], v.pontos[i + 1]);
       g.strokePath();
     }
+    // O vulto de cada um fica um passo atrás, no ponto em que ele estava.
+    this.vultos.forEach((s, i) => {
+      const v = this.voltando[i];
+      s.setVisible(Boolean(v?.e.vivo));
+      if (!v?.e.vivo) return;
+      const { sprite } = v.e;
+      const [x, y] = this.noCaminho(v.pontos, v.total * Math.max(0, Math.min(1, v.t) - 0.22));
+      s.setTexture(sprite.texture.key, sprite.frame.name).setPosition(Math.round(x + sprite.x - v.e.x), Math.round(y + sprite.y - v.e.y)).setFlipX(sprite.flipX).setScale(sprite.scaleX, sprite.scaleY).setAlpha(0.6 * (1 - v.t * 0.5));
+    });
   }
 
   destruir() {

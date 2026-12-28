@@ -1,5 +1,8 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
 import { tocar } from '../sistemas/som.js';
+
+const { fundo } = CONTRASTE;
 
 /** Fogo + Água: jatos arremessam inimigos, que caem em cima dos outros. */
 export class Geiser extends Poder {
@@ -8,7 +11,7 @@ export class Geiser extends Poder {
     this.espera = 0.2;
     this.jatos = []; // { x, y, t }
     this.voando = []; // { e, serie, x, y, vx, vy, t }
-    this.bolhas = Array.from({ length: 6 }, () => this.imagem('bolhas', 0, 4));
+    this.bolhas = Array.from({ length: 6 }, () => this.imagem('geiser_boca', 0, 4));
   }
 
   medidor() { return Math.max(0, Math.min(1, 1 - this.espera / this.dados.recarga)); }
@@ -42,7 +45,9 @@ export class Geiser extends Poder {
     const { cena, dados } = this;
     const { horda, efeitos } = cena;
     const subir = [];
-    efeitos.anim('jato', 7, x, y - 40, { duracao: 0.5, camada: 13, escala: Math.min(1.3, atributos.area) });
+    const escala = Math.min(1.3, atributos.area);
+    efeitos.anim('geiser_boca', 4, x, y, { duracao: 0.7, camada: 4, escala, eco: false });
+    efeitos.anim('geiser_coluna', 8, x, y - 66 * escala, { duracao: 0.66, camada: fundo, escala, eco: false }); // por trás da horda: quem voa passa na frente
     tocar('geiser', { x, y });
     horda.noCirculo(x, y, dados.raioJato * atributos.area, (e) => {
       horda.molhar(e, dados.tempoMolhado, dados.molha / 100);
@@ -71,7 +76,7 @@ export class Geiser extends Poder {
       if (f < 1) continue;
       this.voando.splice(i, 1);
       horda.soltar(e);
-      efeitos.anim('respingo', 5, e.x, e.y + 2, { duracao: 0.22, camada: 9 });
+      efeitos.anim('queda_quente', 6, e.x, e.y, { duracao: 0.34, camada: fundo, escala: (dados.raioQueda * atributos.area) / 28 });
       horda.noCirculo(e.x, e.y, dados.raioQueda * atributos.area, (q) => {
         horda.tontear(q, 0.5);
         cena.danificar(q, n.queda * atributos.dano, 'geiser', e.x, e.y, 40);
@@ -83,7 +88,7 @@ export class Geiser extends Poder {
     this.bolhas.forEach((b, i) => {
       const j = this.jatos[i];
       b.setVisible(Boolean(j));
-      if (j) b.setFrame(Math.floor(tempo * 14) % 3).setPosition(Math.round(j.x), Math.round(j.y));
+      if (j) b.setFrame(Math.floor(tempo * 14) % 4).setPosition(Math.round(j.x), Math.round(j.y));
     });
   }
 

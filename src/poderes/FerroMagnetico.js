@@ -1,12 +1,16 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
 import { tocar } from '../sistemas/som.js';
+
+const { nitida } = CONTRASTE;
 
 /** Raio + Terra: marca pares com ferro e lança um contra o outro. */
 export class FerroMagnetico extends Poder {
   constructor(cena, dados) {
     super(cena, dados);
     this.espera = 0.2;
-    this.pares = Array.from({ length: 12 }, () => ({ vivo: false, marcas: [0, 1].map(() => this.imagem('ferro', 0, 21)) }));
+    this.pares = Array.from({ length: 12 }, () => ({ vivo: false, marcas: [0, 1].map(() => this.imagem('ima', 0, 21)) }));
+    this.campo = this.risco(nitida);
   }
 
   medidor() { return Math.max(0, Math.min(1, 1 - this.espera / this.dados.recarga)); }
@@ -59,7 +63,6 @@ export class FerroMagnetico extends Poder {
       p.mx = p.xa + (p.xb - p.xa) * fixo;
       p.my = p.ya + (p.yb - p.ya) * fixo;
       p.dist = Math.hypot(p.xb - p.xa, p.yb - p.ya);
-      efeitos.raio(p.xa, p.ya - 6, p.xb, p.yb - 6, 0xd8d0ff, dados.voo);
       return;
     }
     const f = Math.min(1, p.t / dados.voo) ** 2;
@@ -69,7 +72,7 @@ export class FerroMagnetico extends Poder {
     if (f < 1) return;
     this.largar(p);
     const dano = n.dano * (1 + p.dist * dados.porPixel) * atributos.dano;
-    efeitos.anim('batida', 5, p.mx, p.my, { duracao: 0.22, camada: 13, escala: atributos.area });
+    efeitos.anim('batida_ferro', 6, p.mx, p.my, { duracao: 0.36, camada: nitida, escala: atributos.area });
     tocar('ferro', { x: p.x, y: p.y });
     horda.noCirculo(p.mx, p.my, dados.raioBatida * atributos.area, (e) => {
       horda.prender(e, n.trava);
@@ -85,13 +88,32 @@ export class FerroMagnetico extends Poder {
   }
 
   desenhar(tempo) {
+    const g = this.campo.clear().setVisible(true);
     for (const p of this.pares) {
       if (!p.vivo) continue;
       [[p.a, p.sa], [p.b, p.sb]].forEach(([e, s], i) => {
         const vale = this.valido(e, s);
         p.marcas[i].setVisible(vale);
-        if (vale) p.marcas[i].setFrame(Math.floor(tempo * 10) % 2).setPosition(Math.round(e.x), Math.round(e.y - e.sobe - e.raio - 10));
+        if (vale) p.marcas[i].setFrame(Math.floor(tempo * 10) % 2).setPosition(Math.round(e.x), Math.round(e.y - e.sobe - e.raio - 14));
       });
+      this.tracarCampo(g, p, tempo);
+    }
+  }
+
+  /** As linhas do ímã: saem de um polo vermelho e chegam num azul, e correm enquanto os dois se atraem. */
+  tracarCampo(g, p, tempo) {
+    const [a, b] = [this.valido(p.a, p.sa) ? p.a : null, this.valido(p.b, p.sb) ? p.b : null];
+    if (!a) return;
+    const [bx, by] = b ? [b.x, b.y] : [p.xb, p.yb];
+    const d = Math.hypot(bx - a.x, by - a.y);
+    if (d < 8) return;
+    const [nx, ny] = [-(by - a.y) / d, (bx - a.x) / d];
+    const passos = Math.max(6, Math.round(d / 6));
+    for (const lado of [-1, 0, 1]) for (let i = 0; i < passos; i++) {
+      if ((i + Math.floor(tempo * 22)) % 3 === 0) continue;
+      const f = i / passos;
+      const abre = Math.sin(f * Math.PI) * Math.min(26, d * 0.3) * lado;
+      g.fillStyle(lado ? (f < 0.5 ? 0xff5a4a : 0x6a9aff) : 0xffffff, 1).fillRect(Math.round(a.x + (bx - a.x) * f + nx * abre) - 1, Math.round(a.y - 4 + (by - a.y) * f + ny * abre) - 1, 3, lado ? 3 : 2);
     }
   }
 

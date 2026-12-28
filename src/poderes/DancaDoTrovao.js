@@ -1,5 +1,8 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
 import { tocar } from '../sistemas/som.js';
+
+const { nitida } = CONTRASTE;
 
 /** Fogo + Raio: cortes instantâneos em alvos distantes. Fôlego cheio dobra a sequência. */
 export class DancaDoTrovao extends Poder {
@@ -45,8 +48,9 @@ export class DancaDoTrovao extends Poder {
       const { x, y } = e;
       const raio = n.raio * atributos.area;
       const angulo = Math.random() * Math.PI * 2;
-      efeitos.raio(x + (Math.random() - 0.5) * 50, y - 80, x, y, 0xffb03c, 0.12);
-      efeitos.anim('corte_trovao', 5, x, y, { escala: raio / 30, angulo, duracao: 0.2, camada: 14 });
+      const torto = (Math.random() - 0.5) * 0.5;
+      efeitos.anim('brasa_raio', 5, x + Math.sin(torto) * 52, y - Math.cos(torto) * 52, { angulo: torto, duracao: 0.24, camada: nitida, eco: false });
+      efeitos.anim('brasa_corte', 6, x, y, { escala: raio / 30, angulo, duracao: 0.34, camada: nitida });
       efeitos.imagem(x - Math.cos(angulo) * 12, y - Math.sin(angulo) * 12, 0xffc23c, { quadro: 'corte_1', espelhar: Math.cos(angulo) < 0, duracao: 0.16 });
       horda.noCirculo(x, y, raio, (q) => {
         horda.prender(q, dados.trava);

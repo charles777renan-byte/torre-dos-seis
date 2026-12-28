@@ -112,12 +112,12 @@ export class Efeitos {
     if (desenho) this.impacto.marcar(desenho[0], x, y, desenho[1] * escala);
   }
 
-  soltarAnim(textura, quadros, x, y, { escala = 1, angulo = 0, duracao = 0.26, camada = 12, espelhar = false, seguir = null, alfa = 1, luz = false, de = 0 }) {
+  soltarAnim(textura, quadros, x, y, { escala = 1, angulo = 0, duracao = 0.26, camada = 12, espelhar = false, inverter = false, seguir = null, alfa = 1, luz = false, de = 0 }) {
     const a = this.anims[this.proximaAnim];
     this.proximaAnim = (this.proximaAnim + 1) % this.anims.length;
     Object.assign(a, { t: (de / quadros) * duracao, quadros, duracao, seguir }); // "de": o quadro em que começa
     a.sprite.setTexture(textura, de).setPosition(Math.round(x), Math.round(y)).setScale(escala).setRotation(angulo)
-      .setFlipY(espelhar).setDepth(camada).setAlpha(alfa).setBlendMode(luz ? Phaser.BlendModes.ADD : Phaser.BlendModes.NORMAL).setVisible(true);
+      .setFlip(inverter, espelhar).setDepth(camada).setAlpha(alfa).setBlendMode(luz ? Phaser.BlendModes.ADD : Phaser.BlendModes.NORMAL).setVisible(true);
   }
 
   /** Um golpe entrou: clarão, corpo que cede e a cor do elemento. */
@@ -157,9 +157,9 @@ export class Efeitos {
     q.sprite.setFrame(morte[0]).setPosition(s.x, s.y).setFlipX(s.flipX).setScale(e.escala).setTint(e.gelo ? 0x9fdcff : 0xffffff).setVisible(true);
   }
 
-  /** Raio em zigue-zague entre dois pontos. "grossura" conta os pixels de cor de cada lado do miolo. */
-  raio(x1, y1, x2, y2, cor = 0xffe14a, duracao = 0.16, grossura = 1) {
-    if (this.raios.length < 60) this.raios.push({ x1, y1, x2, y2, cor, vida: duracao, grossura });
+  /** Raio em zigue-zague entre dois pontos. "grossura" conta os pixels de cor de cada lado do miolo. "nitido": o contraste não o apaga. */
+  raio(x1, y1, x2, y2, cor = 0xffe14a, duracao = 0.16, grossura = 1, nitido = false) {
+    if (this.raios.length < 60) this.raios.push({ x1, y1, x2, y2, cor, vida: duracao, grossura, nitido });
   }
 
   /** Corte reto e claro de um ponto ao outro, fino nas pontas. Fica inteiro e some afinando, no fim da vida. */
@@ -192,6 +192,7 @@ export class Efeitos {
   desenharRaio(r) {
     const { x1, y1, x2, y2, grossura: g } = r;
     const miolo = g * 2 - 1;
+    const tela = r.nitido ? this.fio : this.traco;
     const dist = Math.hypot(x2 - x1, y2 - y1);
     const nx = -(y2 - y1) / (dist || 1);
     const ny = (x2 - x1) / (dist || 1);
@@ -207,8 +208,8 @@ export class Efeitos {
       for (let k = 0; k < passos; k++) {
         const px = Math.round(ax + (bx - ax) * k / passos);
         const py = Math.round(ay + (by - ay) * k / passos);
-        this.traco.fillStyle(r.cor).fillRect(px - g, py - g, g * 2 + 1, g * 2 + 1);
-        this.traco.fillStyle(0xffffff).fillRect(px - g + 1, py - g + 1, miolo, miolo);
+        tela.fillStyle(r.cor).fillRect(px - g, py - g, g * 2 + 1, g * 2 + 1);
+        tela.fillStyle(0xffffff).fillRect(px - g + 1, py - g + 1, miolo, miolo);
       }
       ax = bx;
       ay = by;

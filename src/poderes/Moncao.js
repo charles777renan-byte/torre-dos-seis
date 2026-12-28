@@ -1,13 +1,17 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
 import { tocar } from '../sistemas/som.js';
+
+const { nitida } = CONTRASTE;
 
 /** Vento + Água: cada gota fere quem está colado no alvo, então a chuva castiga aglomerações. */
 export class Moncao extends Poder {
   constructor(cena, dados) {
     super(cena, dados);
-    this.nuvem = this.imagem('nuvem', 0, 16.9).setAlpha(0.78);
-    this.chao = this.imagem('chuva_chao', 0, 3.6);
-    this.gotas = Array.from({ length: 16 }, () => ({ sprite: this.imagem('gota', 0, 16.8), t: 0 }));
+    this.nuvem = this.imagem('nuvem_moncao', 0, 16.9).setAlpha(0.94);
+    this.chao = this.imagem('moncao_chao', 0, 3.6);
+    this.gotas = Array.from({ length: 16 }, () => ({ sprite: this.imagem('gota', 0, nitida).setScale(1.7), t: 0 }));
+    this.chuva = this.risco(nitida);
     this.x = null;
     this.busca = 0;
     this.divida = 0;
@@ -46,7 +50,7 @@ export class Moncao extends Poder {
     for (const g of this.gotas) {
       if (g.t <= 0 || (g.t -= dt) > 0) continue;
       g.sprite.setVisible(false);
-      efeitos.anim('respingo', 5, g.x, g.y, { duracao: 0.2, camada: 11.5, escala: 0.8 });
+      efeitos.anim('coroa_agua', 5, g.x, g.y, { duracao: 0.28, camada: nitida, eco: false });
       horda.noCirculo(g.x, g.y, dados.respingo * atributos.area, (e) => {
         horda.molhar(e, dados.tempoMolhado, dados.molha / 100);
         cena.danificar(e, n.dano * atributos.dano, 'moncao', g.x, g.y, 0);
@@ -55,12 +59,26 @@ export class Moncao extends Poder {
     }
   }
 
+  /** Um fio da cortina de chuva: cai inclinado, e o lugar muda a cada queda. */
+  riscar(i, tempo, x, y) {
+    const conta = tempo * 2.6 + i * 0.137;
+    const f = conta % 1;
+    const a = i * 2.39996 + Math.floor(conta) * 1.7;
+    const r = Math.sqrt(((i * 7 + Math.floor(conta) * 5) % 44) / 44) * this.raio;
+    const [cx, cy] = [x + Math.cos(a) * r, y + Math.sin(a) * r];
+    const falta = (1 - f) * 92;
+    for (let k = 0; k < 3; k++) if (falta + k * 5 < 92) this.chuva.fillRect(Math.round(cx + (falta + k * 5) * 0.22), Math.round(cy - falta - k * 5), 1, 5);
+    if (f > 0.9) this.chuva.fillRect(Math.round(cx) - 3, Math.round(cy), 7, 1);
+  }
+
   desenhar(tempo) {
     if (this.x === null) return;
     const x = Math.round(this.x);
     const y = Math.round(this.y);
-    this.nuvem.setFrame(Math.floor(tempo * 5) % 4).setPosition(x, y - 74 + Math.round(Math.sin(tempo * 1.7) * 2)).setScale(this.raio / 58);
-    this.chao.setFrame(Math.floor(tempo * 8) % 3).setPosition(x, y).setScale(this.raio / 58);
+    this.nuvem.setFrame(Math.floor(tempo * 5) % 4).setPosition(x, y - 74 + Math.round(Math.sin(tempo * 1.7) * 2)).setScale(this.raio / 72);
+    this.chuva.clear().setVisible(true).fillStyle(0xcfe6ff, 1);
+    for (let i = 0; i < 44; i++) this.riscar(i, tempo, x, y);
+    this.chao.setFrame(Math.floor(tempo * 10) % 4).setPosition(x, y).setScale(this.raio / 58);
     for (const g of this.gotas) if (g.t > 0) g.sprite.setPosition(Math.round(g.x + g.t * 30), Math.round(g.y - g.t * 480));
   }
 }

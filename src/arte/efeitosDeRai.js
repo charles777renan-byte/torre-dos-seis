@@ -11,13 +11,13 @@ const acaso = (n) => mod(sin(n * 12.9898) * 43758.5453, 1);
 const TINTA = { ...P, K: '#2a1c14' };
 
 /** Pinta uma folha quadro a quadro numa Tela de letras, com contorno. */
-function pintar(cena, nome, quadros, l, a, montar) {
+export function pintar(cena, nome, quadros, l, a, montar) {
   const telas = Array.from({ length: quadros }, (_, q) => { const t = new Tela(l, a); montar(t, q); return contornado(t.m); });
   folha(cena, nome, quadros, l, a, (q, dx, dy) => TINTA[telas[q][floor(dy + a / 2)][floor(dx + l / 2)]]);
 }
 
 /** Zigue-zague de a até b, grosso no começo e fino na ponta. */
-function relampago(t, a, b, n, abre, r, semente, cores = 'wQx') {
+export function relampago(t, a, b, n, abre, r, semente, cores = 'wQx') {
   const [dx, dy] = [b[0] - a[0], b[1] - a[1]]; const c = hypot(dx, dy) || 1;
   const p = Array.from({ length: n + 1 }, (_, i) => { const k = i / n; const s = i && i < n ? (acaso(semente + i * 3.7) * 1.2 + 0.4) * (i % 2 ? abre : -abre) : 0; return [a[0] + dx * k - (dy / c) * s, a[1] + dy * k + (dx / c) * s]; });
   for (const [cor, extra] of [[cores[2], 1], [cores[1], 0.3], [cores[0], -0.4]]) for (let i = 0; i < n; i++) { const g = max(0.5, r * (1 - (i / n) * 0.6) + extra); if (r + extra > 0.3) t.parte(capsula(p[i], p[i + 1], g), cor.repeat(3)); }

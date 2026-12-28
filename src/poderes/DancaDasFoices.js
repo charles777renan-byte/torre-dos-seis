@@ -1,12 +1,17 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
+import { fita, lembrar } from './tracos.js';
 import { tocar } from '../sistemas/som.js';
+
+const { nitida, fundo } = CONTRASTE;
 
 /** Vento + Sangue: foices que vão, crescem a cada corte e voltam. Pegá-las adianta o próximo arremesso. */
 export class DancaDasFoices extends Poder {
   constructor(cena, dados) {
     super(cena, dados);
     this.espera = 0.3;
-    this.foices = Array.from({ length: 6 }, () => ({ sprite: this.imagem('foice', 0, 14.2), pouso: this.imagem('mira', 0, 3.8).setScale(0.45).setAlpha(0.8), ativa: false, ferida: new Map() }));
+    this.foices = Array.from({ length: 6 }, () => ({ sprite: this.imagem('foice_vento', 0, nitida), giro: this.imagem('giro_foice', 0, fundo), rastro: [], pouso: this.imagem('mira', 0, 3.8).setScale(0.45).setAlpha(0.8), ativa: false, ferida: new Map() }));
+    this.trilho = this.risco(fundo - 0.01);
   }
 
   medidor() { return Math.max(0, 1 - Math.max(0, this.espera) / this.dados.recarga); }
@@ -33,8 +38,10 @@ export class DancaDasFoices extends Poder {
       if (!f) break;
       const a = base + (i - (n.foices - 1) / 2) * 0.75;
       f.ferida.clear();
-      Object.assign(f, { ativa: true, volta: false, t: 0, ox: jogador.x, oy: jogador.y, x: jogador.x, y: jogador.y, fx: jogador.x + Math.cos(a) * this.dados.alcance, fy: jogador.y + Math.sin(a) * this.dados.alcance, curva: i % 2 ? -1 : 1, cortes: 0 });
+      Object.assign(f, { ativa: true, volta: false, t: 0, ox: jogador.x, oy: jogador.y, x: jogador.x, y: jogador.y, fx: jogador.x + Math.cos(a) * this.dados.alcance, fy: jogador.y + Math.sin(a) * this.dados.alcance, curva: i % 2 ? -1 : 1, cortes: 0, tamanho: 1 });
+      f.rastro.length = 0;
       f.sprite.setVisible(true);
+      f.giro.setVisible(true);
     }
     jogador.posar('corte_1', 0.16);
     tocar('foices');
@@ -79,13 +86,19 @@ export class DancaDasFoices extends Poder {
   soltar(f) {
     f.ativa = false;
     f.sprite.setVisible(false);
+    f.giro.setVisible(false);
     f.pouso.setVisible(false);
   }
 
   desenhar(tempo) {
+    const g = this.trilho.clear().setVisible(true);
     for (const f of this.foices) {
       if (!f.ativa) continue;
-      f.sprite.setPosition(Math.round(f.x), Math.round(f.y)).setRotation(tempo * 17 * f.curva).setScale(f.tamanho * (this.areaMinha ?? this.cena.atuais.area)).setFlipY(f.curva < 0);
+      const escala = f.tamanho * (this.areaMinha ?? this.cena.atuais.area);
+      f.sprite.setPosition(Math.round(f.x), Math.round(f.y)).setRotation(tempo * 17 * f.curva).setScale(escala * 0.72).setFlipY(f.curva < 0);
+      f.giro.setPosition(Math.round(f.x), Math.round(f.y)).setFrame(Math.floor(tempo * 24) % 3).setScale(escala * 0.62).setFlipX(f.curva < 0);
+      lembrar(f.rastro, f.x, f.y, 14);
+      fita(g, f.rastro, 5 * f.tamanho, [[1, 0x5c1030], [0.6, 0xc82c40], [0.24, 0xd8f4f0]]);
       f.pouso.setVisible(f.volta).setFrame(Math.floor(tempo * 8) % 4);
       if (f.volta) f.pouso.setPosition(Math.round(f.px), Math.round(f.py));
     }

@@ -1,5 +1,9 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
 import { tocar } from '../sistemas/som.js';
+
+const { nitida } = CONTRASTE;
+const ROXO = 0xb070ff;
 
 /** Raio + Sombra: soldados trocam de lugar num piscar e os raios entre eles ferem quem está no meio. */
 export class LegiaoVoltaica extends Poder {
@@ -32,7 +36,7 @@ export class LegiaoVoltaica extends Poder {
       this.faisca = 0.3;
       const i = Math.floor(Math.random() * this.usados);
       const [a, b] = [this.soldados[i], this.soldados[(i + 1) % this.usados]];
-      if (Math.hypot(a.x - b.x, a.y - b.y) < 260) efeitos.raio(a.x, a.y - 4, b.x, b.y - 4, 0x8a5ae0, 0.08);
+      if (Math.hypot(a.x - b.x, a.y - b.y) < 260) efeitos.raio(a.x, a.y - 4, b.x, b.y - 4, 0x8a5ae0, 0.1, 1, true);
     }
     // Os abates adiantam a troca, mas há um descanso mínimo entre duas.
     if (this.espera <= 0 && this.descanso <= 0) this.trocar(n, atributos);
@@ -65,13 +69,14 @@ export class LegiaoVoltaica extends Poder {
     this.descanso = dados.minimo;
     const atingidos = new Set();
     const ligar = (a, b, cor) => {
-      efeitos.raio(a.x, a.y - 4, b.x, b.y - 4, cor, 0.18);
+      efeitos.raio(a.x, a.y - 4, b.x, b.y - 4, cor, 0.22, cor === ROXO ? 2 : 1, true);
       horda.naFaixa(a.x, a.y, b.x, b.y, dados.largura * atributos.area, (e) => atingidos.add(e));
     };
     novos.forEach((p, i) => {
       const s = this.soldados[i];
       efeitos.sombras.explode(3, s.x, s.y);
-      ligar(s, p, 0xd8b0ff);
+      ligar(s, p, ROXO);
+      efeitos.anim('pouso_legiao', 6, p.x, p.y - 8, { duracao: 0.36, camada: nitida });
       Object.assign(s, p);
       s.bote = 0.15;
     });

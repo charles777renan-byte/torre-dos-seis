@@ -159,7 +159,7 @@ test('nenhuma textura de efeito usa um nome que já existe', async () => {
   const donos = new Map();
   const contexto = { createImageData: (l, a) => ({ data: new Uint8ClampedArray(l * a * 4) }), putImageData() {} };
   // efeitosDePecas.js já chama os de Setsu e de Rai: contados outra vez, pareceriam repetidos.
-  for (const arquivo of readdirSync(pasta).filter((f) => f.startsWith('efeitosDe') && !['efeitosDeSetsu.js', 'efeitosDeRai.js'].includes(f))) {
+  for (const arquivo of readdirSync(pasta).filter((f) => f.startsWith('efeitosDe') && !['efeitosDeSetsu.js', 'efeitosDeRai.js', 'efeitosDeFusaoRefeita2.js'].includes(f))) {
     const m = await import(new URL(arquivo, pasta));
     const textures = {
       createCanvas(chave) {

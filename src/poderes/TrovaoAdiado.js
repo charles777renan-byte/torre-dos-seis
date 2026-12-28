@@ -1,5 +1,8 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
 import { tocar } from '../sistemas/som.js';
+
+const { nitida, fundo } = CONTRASTE;
 
 /** Raio + Tempo: marca os mais fortes e, depois, cobra em um raio parte de tudo o que eles levaram. */
 export class TrovaoAdiado extends Poder {
@@ -7,7 +10,7 @@ export class TrovaoAdiado extends Poder {
     super(cena, dados);
     this.espera = 0.3;
     this.marcas = new Map(); // inimigo → { serie, t, soma, i }
-    this.livres = Array.from({ length: 20 }, () => this.imagem('marca_tempo', 0, 15.2));
+    this.livres = Array.from({ length: 20 }, () => this.imagem('relogio_marca', 0, nitida));
   }
 
   medidor() { return Math.min(1, this.marcas.size / 9); }
@@ -46,8 +49,9 @@ export class TrovaoAdiado extends Poder {
     if (!quedas.length) return;
     efeitos.tremer(2, 140);
     for (const [e, m] of quedas) {
-      efeitos.raio(m.x + (Math.random() - 0.5) * 30, m.y - 190, m.x, m.y, 0xffe88a, 0.18);
-      efeitos.anim('estouro_trovao', 6, m.x, m.y, { escala: (dados.raio * atributos.area) / 38, duracao: 0.24, camada: 13 });
+      const torto = (Math.random() - 0.5) * 0.16;
+      efeitos.anim('relogio_raio', 6, m.x, m.y, { escala: (dados.raio * atributos.area) / 27, duracao: 0.5, camada: fundo, eco: false });
+      efeitos.anim('raio_adiado', 6, m.x + Math.sin(torto) * 94, m.y - Math.cos(torto) * 94, { angulo: torto, duracao: 0.36, camada: nitida, eco: false });
       tocar('adiado', m);
       const base = n.dano * atributos.dano;
       const vivo = e.vivo && e.serie === m.serie;
@@ -62,6 +66,6 @@ export class TrovaoAdiado extends Poder {
   }
 
   desenhar() {
-    for (const m of this.marcas.values()) m.sprite.setFrame(Math.min(3, Math.floor((1 - m.t / this.dados.demora) * 4))).setPosition(Math.round(m.x), Math.round(m.y - 15 - (m.alto ?? 6)));
+    for (const m of this.marcas.values()) m.sprite.setFrame(Math.min(7, Math.floor((1 - m.t / this.dados.demora) * 8))).setPosition(Math.round(m.x), Math.round(m.y - 17 - (m.alto ?? 6)));
   }
 }

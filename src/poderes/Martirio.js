@@ -1,5 +1,8 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
 import { tocar } from '../sistemas/som.js';
+
+const { nitida } = CONTRASTE;
 
 /** Luz + Sangue: cada ponto de vida que entra ou sai vira uma lança de luz. */
 export class Martirio extends Poder {
@@ -8,7 +11,10 @@ export class Martirio extends Poder {
     this.espera = 0.4;
     this.pontos = 0;
     this.ritmo = 0;
-    this.lancas = Array.from({ length: 28 }, () => ({ sprite: this.imagem('lanca_luz', 0, 14.5), t: 0, feridos: new Set() }));
+    this.lancas = Array.from({ length: 28 }, () => ({ sprite: this.imagem('lanca_martirio', 0, nitida), t: 0, feridos: new Set() }));
+    this.aureola = this.imagem('aureola', 0, 19.4); // atrás de quem luta
+    this.pequenas = Array.from({ length: 12 }, () => this.imagem('lanca_pequena', 0, 19.5));
+    this.brilho = 0;
   }
 
   medidor() { return Math.min(1, this.pontos / this.dados.guarda); }
@@ -23,6 +29,7 @@ export class Martirio extends Poder {
     const { cena, dados } = this;
     const { jogador, horda } = cena;
     this.ritmo -= dt;
+    this.brilho = this.pontos >= 1 ? 0.35 : Math.max(0, this.brilho - dt);
     if ((this.espera -= dt) <= 0 && horda.maisProximos(jogador.x, jogador.y, dados.alcance, 1).length) {
       this.espera = dados.recarga * atributos.recarga;
       this.guardar(n.sozinhas);
@@ -37,6 +44,7 @@ export class Martirio extends Poder {
         if (l.fura <= 0 || l.feridos.has(e.serie)) return;
         l.feridos.add(e.serie);
         l.fura--;
+        cena.efeitos.anim('cruz_luz', 5, e.x, e.y - e.sobe, { escala: 0.9, duracao: 0.26, camada: nitida, eco: false });
         cena.danificar(e, n.dano * atributos.dano, 'martirio', l.x - l.vx, l.y - l.vy, 50);
       });
       if (l.fura <= 0) l.t = 0;
@@ -64,5 +72,15 @@ export class Martirio extends Poder {
     tocar('martirio');
   }
 
-  desenhar() { for (const l of this.lancas) if (l.t > 0) l.sprite.setPosition(Math.round(l.x), Math.round(l.y)); }
+  desenhar(tempo) {
+    for (const l of this.lancas) if (l.t > 0) l.sprite.setPosition(Math.round(l.x), Math.round(l.y));
+    // Cada lança guardada espera em volta da auréola.
+    const x = Math.round(this.cena.jogador.x);
+    const y = Math.round(this.cena.jogador.y) - 14;
+    this.aureola.setVisible(this.brilho > 0).setFrame(Math.floor(tempo * 6) % 2).setPosition(x, y).setAlpha(Math.min(1, this.brilho * 4));
+    this.pequenas.forEach((p, i) => {
+      const a = (i / 12) * Math.PI * 2 + tempo * 1.2;
+      p.setVisible(i < Math.floor(this.pontos)).setPosition(Math.round(x + Math.cos(a) * 46), Math.round(y + Math.sin(a) * 46)).setRotation(a);
+    });
+  }
 }

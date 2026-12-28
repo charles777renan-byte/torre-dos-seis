@@ -1,5 +1,8 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
 import { tocar } from '../sistemas/som.js';
+
+const { nitida, fundo } = CONTRASTE;
 
 /** Gelo + Sombra: guardas que atraem a horda, apanham por Asahi e congelam tudo ao cair. */
 export class GuardaAbissal extends Poder {
@@ -70,7 +73,7 @@ export class GuardaAbissal extends Poder {
       const raio = dados.alcance * atributos.area;
       g.golpe = dados.ritmo * atributos.recarga;
       g.bote = 0.14;
-      efeitos.anim('nova_gelo', 7, g.x, g.y + 4, { escala: raio / 80, duracao: 0.26, camada: 9 });
+      efeitos.anim('nova_abissal', 6, g.x, g.y + 4, { escala: raio / 84, duracao: 0.28, camada: fundo });
       horda.noCirculo(g.x, g.y, raio, (e) => cena.danificar(e, n.dano * atributos.dano, 'guarda', g.x, g.y, 40));
       tocar('guarda', { x: g.x, y: g.y });
     }
@@ -84,7 +87,7 @@ export class GuardaAbissal extends Poder {
     const raio = n.raio * atributos.area;
     this.dispensar(g);
     g.t = dados.volta * atributos.recarga;
-    efeitos.anim('nova_gelo', 7, g.x, g.y, { escala: raio / 80, duracao: 0.48, camada: 12 });
+    efeitos.anim('nova_abissal', 6, g.x, g.y, { escala: raio / 84, duracao: 0.52, camada: nitida });
     efeitos.sombras.explode(10, g.x, g.y);
     efeitos.tremer(2, 130);
     tocar('selo', { x: g.x, y: g.y });

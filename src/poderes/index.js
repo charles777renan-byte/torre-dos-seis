@@ -1,4 +1,5 @@
 import { dadosDoPoder } from '../sistemas/cartas.js';
+import { prepararFusao } from '../arte/efeitosDeFusaoRefeita.js';
 import { DancaDasBrasas } from './DancaDasBrasas.js';
 import { LaminaContida } from './LaminaContida.js';
 import { PassoRelampago } from './PassoRelampago.js';
@@ -83,5 +84,6 @@ export const CLASSES = {
 
 export function criarPoder(cena, id) {
   const dados = dadosDoPoder(id);
+  prepararFusao(cena, id);
   return new CLASSES[dados.classe](cena, dados, id);
 }

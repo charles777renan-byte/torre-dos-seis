@@ -1,5 +1,9 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
+import { lembrar } from './tracos.js';
 import { tocar } from '../sistemas/som.js';
+
+const { nitida } = CONTRASTE;
 
 /** Sombra + Sangue: morcegos caçam, voltam cheios e curam. O que não cabe na vida vira filhote. */
 export class BandoNoturno extends Poder {
@@ -8,7 +12,8 @@ export class BandoNoturno extends Poder {
     this.nivel = dados.niveis[0];
     this.folga = dados.curaPorSegundo;
     this.sobra = 0;
-    this.morcegos = Array.from({ length: 18 }, (_, i) => ({ sprite: this.imagem('morcego_rubro', 0, 14.4), vivo: false, x: 0, y: 0, fase: i * 1.7 }));
+    this.morcegos = Array.from({ length: 18 }, (_, i) => ({ sprite: this.imagem('morcego_noturno', 0, nitida), vivo: false, x: 0, y: 0, fase: i * 1.7, rastro: [] }));
+    this.gotas = this.risco(nitida - 0.01);
   }
 
   get filhotes() { return this.morcegos.filter((m) => m.vivo && m.vida < 1e6).length; }
@@ -23,7 +28,7 @@ export class BandoNoturno extends Poder {
     if (!m) return;
     const { x, y } = this.cena.jogador;
     Object.assign(m, { vivo: true, x: x + (Math.random() - 0.5) * 20, y: y - 10, vx: 0, vy: 0, vida, golpe: Math.random() * 0.3, busca: 0, alvo: null, cheio: 0 });
-    m.sprite.setVisible(true).setScale(vida < 1e6 ? 0.8 : 1);
+    m.sprite.setVisible(true).setScale(vida < 1e6 ? 0.7 : 0.9);
   }
 
   avancar(dt, n, atributos) {
@@ -75,14 +80,19 @@ export class BandoNoturno extends Poder {
     m.golpe = dados.ritmo * atributos.recarga;
     m.cheio++;
     m.busca = 0; // troca de presa a cada mordida
+    efeitos.anim('presas', 6, presa.x, presa.y - presa.sobe - 4, { escala: presa.raio > 14 ? 1.1 : 0.7, duracao: 0.3, camada: nitida, eco: false });
     cena.danificar(presa, n.dano * atributos.dano, 'bando', m.x, m.y, 20);
   }
 
   desenhar(tempo) {
+    const g = this.gotas.clear().setVisible(true);
     for (const m of this.morcegos) {
       if (!m.vivo) continue;
       m.sprite.setPosition(Math.round(m.x), Math.round(m.y - 8)).setFrame((Math.floor(tempo * 14 + m.fase) % 4) + (m.cheio >= this.dados.mordidas ? 4 : 0))
         .setFlipX(m.vx < 0).setAlpha(m.vida < 1.5 && Math.floor(tempo * 10) % 2 ? 0.4 : 1);
+      // De barriga cheia, ele volta pingando.
+      lembrar(m.rastro, m.x, m.y - 6, 16);
+      if (m.cheio >= this.dados.mordidas) for (let i = 1; i * 6 < m.rastro.length; i++) g.fillStyle(i % 2 ? 0xe8283c : 0x941a3c, 1).fillRect(Math.round(m.rastro[i * 6]) - 1, Math.round(m.rastro[i * 6 + 1] + i * 2), 3, 4);
     }
   }
 }

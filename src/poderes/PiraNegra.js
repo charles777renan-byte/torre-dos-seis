@@ -1,5 +1,8 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
 import { tocar } from '../sistemas/som.js';
+
+const { nitida } = CONTRASTE;
 
 /** Fogo + Sombra: chama que não apaga e salta da vítima para os vizinhos. */
 export class PiraNegra extends Poder {
@@ -9,8 +12,8 @@ export class PiraNegra extends Poder {
     this.limite = dados.niveis[0].limite;
     this.acesos = [];
     this.saltos = [];
-    this.tochas = Array.from({ length: 4 }, () => ({ sprite: this.imagem('chama_negra', 0, 14).setScale(1.2), ativa: false }));
-    this.chamas = Array.from({ length: 60 }, () => this.imagem('chama_negra', 0, 11.8).setOrigin(0.5, 0.8));
+    this.tochas = Array.from({ length: 4 }, () => ({ sprite: this.imagem('cranio_fatuo', 0, nitida), ativa: false }));
+    this.chamas = Array.from({ length: 60 }, () => this.imagem('fatuo', 0, nitida).setOrigin(0.5, 0.88));
   }
 
   medidor() { return this.acesos.length / this.limite; }
@@ -41,6 +44,7 @@ export class PiraNegra extends Poder {
       const dy = o.alvo.y - o.y;
       const d = Math.hypot(dx, dy) || 1;
       const passo = dados.velocidade * dt;
+      o.a = Math.atan2(dy, dx);
       efeitos.sombras.emitParticleAt(o.x, o.y, 1);
       if (d > passo + 6) { o.x += (dx / d) * passo; o.y += (dy / d) * passo; continue; }
       horda.noCirculo(o.alvo.x, o.alvo.y, dados.toque * atributos.area, (e) => this.acender(e));
@@ -75,6 +79,7 @@ export class PiraNegra extends Poder {
 
   saltar(n, atributos) {
     const { horda, efeitos } = this.cena;
+    this.saltos.forEach((s, i) => { if (i < 6) efeitos.anim('fatuo_salta', 6, s.x, s.y, { duracao: 0.34, camada: nitida, eco: false }); });
     for (const s of this.saltos) {
       let falta = n.saltos;
       for (const e of horda.maisProximos(s.x, s.y, this.dados.raioSalto * atributos.area, 10)) {
@@ -91,11 +96,12 @@ export class PiraNegra extends Poder {
 
   desenhar(tempo) {
     const q = Math.floor(tempo * 12);
-    for (const o of this.tochas) if (o.ativa) o.sprite.setPosition(Math.round(o.x), Math.round(o.y)).setFrame(q % 4);
+    for (const o of this.tochas) if (o.ativa) o.sprite.setPosition(Math.round(o.x), Math.round(o.y)).setFrame(q % 4).setRotation(o.a ?? 0).setFlipY(Math.cos(o.a ?? 0) < 0);
+    const { apertado } = this.cena.efeitos; // são até 60: com a tela cheia, elas deixam ver quem está embaixo
     this.chamas.forEach((c, i) => {
       const e = this.acesos[i]?.e;
       c.setVisible(Boolean(e?.vivo));
-      if (e?.vivo) c.setPosition(Math.round(e.x), Math.round(e.y - e.raio * 0.4)).setFrame((q + i) % 4).setScale(e.raio > 20 ? 2.4 : e.raio > 10 ? 1.4 : 1);
+      if (e?.vivo) c.setPosition(Math.round(e.x), Math.round(e.y - e.sobe - e.raio * 0.9)).setFrame((q + i) % 6).setScale(e.raio > 20 ? 1.8 : e.raio > 10 ? 1 : 0.75).setAlpha(apertado ? 0.6 : 1);
     });
   }
 

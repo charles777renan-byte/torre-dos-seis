@@ -138,6 +138,9 @@ export const MARCA_DA_ANIMACAO = {
   estouro_trovao: ['raio', 26], estouro_raio: ['raio', 15], farol_salto: ['raio', 28], raio_chamado: ['raio', 30], anel_choque: ['raio', 40],
   estouro_vento: ['vento', 32], jato: ['agua', 24], respingo: ['agua', 13],
   boca_sombra: ['sombra', 26], poco_sombra: ['sombra', 14], implosao: ['sombra', 44], nome_cai: ['sombra', 18], clarao: ['sombra', 20],
+  // As fusões refeitas
+  brasa_corte: ['fogo', 20], flor_brasa: ['fogo', 40], estouro_passo: ['raio', 30], pouso_legiao: ['raio', 14], relogio_raio: ['raio', 26],
+  geiser_boca: ['agua', 24], queda_quente: ['agua', 13], nova_abissal: ['gelo', 62], quebra_tempo: ['gelo', 62], desabe: ['terra', 30],
   arma_estoura: ['luz', 24], flor_sangue: ['sangue', 17],
 };
 

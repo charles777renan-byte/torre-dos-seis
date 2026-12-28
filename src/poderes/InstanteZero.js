@@ -1,5 +1,8 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
 import { tocar } from '../sistemas/som.js';
+
+const { nitida } = CONTRASTE;
 
 /** Gelo + Tempo: um círculo fora do tempo. O dano feito nele espera e cai de uma vez. */
 export class InstanteZero extends Poder {
@@ -51,7 +54,7 @@ export class InstanteZero extends Poder {
     const { cena, dados } = this;
     const { efeitos } = cena;
     this.falta = 0;
-    efeitos.anim('nova_gelo', 7, this.x, this.y, { escala: this.raio / 80, duracao: 0.34, camada: 13 });
+    efeitos.anim('quebra_tempo', 7, this.x, this.y, { escala: this.raio / 80, duracao: 0.6, camada: nitida, eco: false });
     efeitos.tremer(3, 180);
     cena.projeteis.apagarNoCirculo(this.x, this.y, this.raio);
     tocar('instanteFim', this);
