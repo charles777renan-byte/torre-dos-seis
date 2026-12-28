@@ -63,7 +63,7 @@ test('só dá para escolher quem já foi resgatado', () => {
   const adulterado = g.ler();
   delete adulterado.herois;
   assert.equal(carregar(gaveta(adulterado)).heroi, 'asahi', 'sem o resgate, volta para Asahi');
-  assert.deepEqual(JOGAVEIS, ['asahi', 'nagi', 'setsu']);
+  assert.deepEqual(JOGAVEIS, ['asahi', 'nagi', 'setsu', 'rai']);
 });
 
 function cripta({ vagas = 10 } = {}) {

@@ -15,6 +15,7 @@ export const CONTRASTE = {
   // No Vivo elas mudam de lugar, e não de cor: por baixo da horda, com o claro inteiro e o miolo um pouco mais leve. "entra" e "sai" longe um do outro, para não ficar trocando.
   vivo: { camada: 9.3, entra: 0.35, sai: 0.12, miolo: 0.62, claro: 0.13 },
   nitida: 11.6, // logo acima da horda e fora da camada: para formas finas e poucas, que não tampam ninguém e sumiriam se clareassem
+  fundo: 9.6, // logo abaixo da horda e também fora da camada: para formas grandes, que ficam com a cor inteira sem tampar ninguém
   veu: { cor: 0x0b0e1c, camada: 0.95, sempre: 0.2, cheia: 0.42, forte: 0.55 }, // acalma o chão, os enfeites e as marcas
   linha: { heroi: 0xfff6dc, chefe: 0xffe2a8, sempre: 0.45 },
   aperto: 0.5, numeros: 14, // daí em diante, só críticos, chefes, elites e você têm números, e poucos por vez

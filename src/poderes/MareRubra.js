@@ -1,7 +1,10 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
 import { tocar } from '../sistemas/som.js';
 
 const MEIA_TELA = 340;
+
+const { nitida } = CONTRASTE;
 
 /** Água + Sangue: a maré enche com os abates e, cheia, varre a tela. */
 export class MareRubra extends Poder {
@@ -10,9 +13,10 @@ export class MareRubra extends Poder {
     this.cheia = 0;
     this.golpe = 0.3;
     this.nivel = dados.niveis[0];
-    this.poca = this.imagem('poca_rubra', 0, 3.7);
+    this.poca = this.imagem('poca_mare', 0, 3.7);
     this.onda = null;
     this.muro = Array.from({ length: 5 }, () => this.imagem('mare_rubra', 0, 15.5).setAlpha(0.92));
+    this.crista = Array.from({ length: 5 }, () => this.imagem('crista_rubra', 0, nitida));
   }
 
   medidor() { return Math.min(1, this.cheia); }
@@ -70,11 +74,13 @@ export class MareRubra extends Poder {
 
   desenhar(tempo) {
     const { x, y } = this.cena.jogador;
-    this.poca.setVisible(this.raio > 0).setFrame(Math.floor(tempo * 6) % 4).setPosition(Math.round(x), Math.round(y + 3)).setScale((this.raio ?? 0) / 42).setAlpha(0.75);
+    this.poca.setVisible(this.raio > 0).setFrame(Math.floor(tempo * 6) % 4).setPosition(Math.round(x), Math.round(y + 3)).setScale((this.raio ?? 0) / 42).setAlpha(0.72);
     const o = this.onda;
     this.muro.forEach((m, i) => {
       m.setVisible(Boolean(o));
       if (o) m.setFrame((Math.floor(tempo * 10) + i) % 4).setFlipX(o.s < 0).setPosition(Math.round(o.x + o.s * (o.d - 24)), Math.round(o.y - 180 + i * 90));
+      const c = this.crista[i].setVisible(Boolean(o));
+      if (o) c.setFrame(m.frame.name).setFlipX(o.s < 0).setPosition(m.x + o.s * 14, m.y); // a mesma linha da frente do muro
     });
   }
 }

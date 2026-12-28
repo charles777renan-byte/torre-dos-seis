@@ -57,6 +57,20 @@ export const GOLPES = {
     // noLento: quanto dói a mais em quem está lento ou preso. ponta: raio, passo entre elas e parte do dano da martelada.
     intervalo: 0.42, demora: 0.13, adiante: 28, noLento: 0.4, empurrao: 120, ponta: { raio: 20, passo: 26, parte: 0.5 },
   },
+  rai: {
+    id: 'golpe_rai', nome: 'Par de Faíscas', icone: 'icone_golpeRai', cor: 0xffe14a, classe: 'ParDeFaiscas',
+    resumo: 'Três estocadas rápidas. Se a primeira for crítica, uma faísca salta.',
+    ganhos: ['Alcança mais longe', 'A faísca salta para mais um', 'Vem mais depressa', 'Cinco estocadas, e a última atravessa'],
+    niveis: [
+      { dano: 9, recarga: 1.3, alcance: 54, estocadas: 3, saltos: 2 },
+      { dano: 11, recarga: 1.3, alcance: 68, estocadas: 3, saltos: 2 },
+      { dano: 13, recarga: 1.3, alcance: 70, estocadas: 3, saltos: 3 },
+      { dano: 16, recarga: 1.05, alcance: 74, estocadas: 3, saltos: 3 },
+      { dano: 18, recarga: 1.05, alcance: 80, estocadas: 5, saltos: 3, atravessa: true },
+    ],
+    // salto: até onde a faísca pula e que parte do dano crítico ela leva. fim: quanto a última do quinto grau vai mais longe e fere mais.
+    intervalo: 0.1, largura: 30, empurrao: 50, salto: { alcance: 95, parte: 0.8 }, fim: { alcance: 1.7, dano: 1.5 },
+  },
 };
 
 /** Pelo nome com que o dano é contado: 'golpe_asahi' → os dados do golpe. */

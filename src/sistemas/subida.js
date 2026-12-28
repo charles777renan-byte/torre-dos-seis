@@ -120,7 +120,7 @@ function acertarAltura(ponto) {
 /** Estado pronto para jogar. O que foi criado em versões mais novas do jogo entra com o valor de início. */
 export function voltarEstado(ponto) {
   const e = Object.assign(criarEstado(ponto.estado.heroi), copia(ponto.estado));
-  e.conta = ponto.estado.conta ? { ...contaNova(), ...ponto.estado.conta } : contaPerdida(ponto.estado, ponto.pecas);
+  e.conta = ponto.estado.conta ? { ...contaNova(), parado: contaPerdida().parado, ...ponto.estado.conta } : contaPerdida(ponto.estado, ponto.pecas);
   if (!Array.isArray(e.conquistas)) e.conquistas = [];
   Object.assign(e.despertar, { ativo: 0, exaustao: 0 });
   e.equipamento = bonusDe(ponto.pecas, e.chefes);

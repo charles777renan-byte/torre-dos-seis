@@ -7,6 +7,7 @@ export const DICAS = {
   idaEVolta: 'Logo depois da Carga em Chamas, Espaço de novo volta pelo rastro',
   rotaMarcada: 'Quem você cruzou leva os primeiros chutes de Oito Ventos. Aperte Espaço',
   blocoEterno: 'As setas empurram o bloco. Espaço de novo estoura na hora',
+  circuitoFechado: 'Corra em volta da horda e cruze o seu próprio fio',
   santuario: 'Siga a seta na borda: há um baú ou uma fonte por perto',
   altar: 'Um Altar Proibido surgiu: ele oferece poder, mas cobra um preço',
   pertence: 'Alguém da Vila perdeu algo por aqui. Siga a seta branca e encoste',

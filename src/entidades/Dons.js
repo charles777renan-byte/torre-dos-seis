@@ -3,13 +3,14 @@ import { tocar } from '../sistemas/som.js';
 import { PecasDeAsahi } from './PecasDeAsahi.js';
 import { PecasDeNagi } from './PecasDeNagi.js';
 import { PecasDeSetsu } from './PecasDeSetsu.js';
+import { PecasDeRai } from './PecasDeRai.js';
 import { PecasDaForja } from './PecasDaForja.js';
 import { CajadoEstelar, LuvasDaSorte, MantoDesmedido, MantoDoProdigio } from './PecasMiticas.js';
 import { CajadoDaGoela, LuvasDoOutroLado, MantoDoNinho } from './PecasUnicas.js';
 import { CajadoDeMilNomes, MantoDaHoraParada } from './PecasSecretas.js';
 
 /** Quem cuida das peças que são só de um herói. */
-const DO_HEROI = { asahi: PecasDeAsahi, nagi: PecasDeNagi, setsu: PecasDeSetsu };
+const DO_HEROI = { asahi: PecasDeAsahi, nagi: PecasDeNagi, setsu: PecasDeSetsu, rai: PecasDeRai };
 
 /** Peças de efeito grande: cada uma tem a sua classe, criada só para quem a veste. */
 const RARAS = { estelar: CajadoEstelar, desmedido: MantoDesmedido, dado: LuvasDaSorte, prodigio: MantoDoProdigio, ninho: MantoDoNinho, outroLado: LuvasDoOutroLado, goela: CajadoDaGoela, milNomes: CajadoDeMilNomes, horaParada: MantoDaHoraParada };
@@ -217,8 +218,8 @@ export class Dons {
 
   /** O maior tempo sem se mover neste andar, depois do primeiro passo. */
   contarQuieto(dt) {
-    const { cena: { jogador, estado: { feitos } } } = this;
-    if (!jogador.parada) { this.quieto = 0; feitos.andou = true; } else if (feitos.andou) feitos.imovel = Math.max(feitos.imovel ?? 0, this.quieto += dt);
+    const { cena: { jogador, estado: { feitos, conta } } } = this;
+    if (!jogador.parada) { this.quieto = 0; feitos.andou = true; } else if (feitos.andou) { feitos.imovel = Math.max(feitos.imovel ?? 0, this.quieto += dt); if (conta) conta.parado += dt; }
   }
 
   /** O que ficou no chão é do andar que passou. */

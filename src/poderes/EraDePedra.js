@@ -1,7 +1,10 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
 import { tocar } from '../sistemas/som.js';
 
 const PEDRA = 0xa8a294;
+
+const { nitida } = CONTRASTE;
 
 /** Terra + Tempo: séculos passam para os mais próximos. Viram estátuas, travam a passagem e desabam. */
 export class EraDePedra extends Poder {
@@ -24,7 +27,7 @@ export class EraDePedra extends Poder {
       const novos = perto.filter((e) => !e.tipo.chefe && !e.suspenso).slice(0, Math.min(n.estatuas, dados.limite - this.estatuas.length));
       if (novos.length || chefe) {
         this.espera = dados.recarga * atributos.recarga;
-        efeitos.anim('batida', 5, jogador.x, jogador.y, { escala: (dados.alcance * atributos.area) / 34, duracao: 0.3, camada: 9, alfa: 0.55 });
+        efeitos.anim('estratos', 7, jogador.x, jogador.y, { escala: (dados.alcance * atributos.area) / 86, duracao: 0.6, camada: 4.4, eco: false });
         tocar('eraDePedra');
         novos.forEach((e, i) => {
           if (!horda.suspender(e)) return;
@@ -79,7 +82,8 @@ export class EraDePedra extends Poder {
   desabar({ x, y, e: dona }, n, atributos) {
     const { cena, dados } = this;
     const raio = n.raio * atributos.area;
-    cena.efeitos.anim('batida', 5, x, y, { escala: raio / 34, duracao: 0.24, camada: 12.6, angulo: Math.random() * 6 });
+    const vira = Math.random() < 0.5 ? -1 : 1; // metade cai para cada lado
+    cena.efeitos.anim('desabe', 6, x, y - 14 * (raio / 40), { escala: raio / 40, duracao: 0.44, camada: nitida, eco: false, inverter: vira < 0 });
     cena.efeitos.pedacos.explode(7, x, y);
     tocar('desaba', { x, y });
     cena.horda.noCirculo(x, y, raio, (e) => cena.danificar(e, n.dano * (e === dona ? dados.propria : 1) * atributos.dano, 'eraDePedra', x, y, 70));

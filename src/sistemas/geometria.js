@@ -55,3 +55,48 @@ export function laco(partes, { perto, minimo, area }) {
   const y = volta.reduce((s, p) => s + p.y, 0) / volta.length;
   return { ...melhor, x, y, raio: volta.reduce((s, p) => s + Math.hypot(p.x - x, p.y - y), 0) / volta.length };
 }
+
+/** O ponto está dentro do polígono? pontos: [{ x, y }], em qualquer sentido. */
+export function dentroDoPoligono(pontos, x, y) {
+  let dentro = false;
+  for (let i = 0, j = pontos.length - 1; i < pontos.length; j = i++) {
+    const a = pontos[i];
+    const b = pontos[j];
+    if ((a.y > y) !== (b.y > y) && x < ((b.x - a.x) * (y - a.y)) / (b.y - a.y) + a.x) dentro = !dentro;
+  }
+  return dentro;
+}
+
+const lado = (ax, ay, bx, by, px, py) => (bx - ax) * (py - ay) - (by - ay) * (px - ax);
+
+/** A menor distância entre dois segmentos { x1, y1, x2, y2 }; zero se eles se cruzam. */
+export function entreSegmentos(a, b) {
+  const cruza = lado(a.x1, a.y1, a.x2, a.y2, b.x1, b.y1) * lado(a.x1, a.y1, a.x2, a.y2, b.x2, b.y2) < 0
+    && lado(b.x1, b.y1, b.x2, b.y2, a.x1, a.y1) * lado(b.x1, b.y1, b.x2, b.y2, a.x2, a.y2) < 0;
+  if (cruza) return 0;
+  return Math.min(
+    distanciaAoSegmento(a.x1, a.y1, b.x1, b.y1, b.x2, b.y2), distanciaAoSegmento(a.x2, a.y2, b.x1, b.y1, b.x2, b.y2),
+    distanciaAoSegmento(b.x1, b.y1, a.x1, a.y1, a.x2, a.y2), distanciaAoSegmento(b.x2, b.y2, a.x1, a.y1, a.x2, a.y2),
+  );
+}
+
+/**
+ * A ponta de um fio (pontos { x, y } do mais novo ao mais velho, a "passo" pixels um do outro) voltou ao próprio fio?
+ * Entre os fechamentos possíveis vale o de maior área, com pelo menos "minimo" pixels de fio e "area" pixels quadrados. Devolve os pontos da volta, ou null.
+ */
+export function voltaDoFio(fio, { passo, perto, minimo, area }) {
+  if (fio.length < 2) return null;
+  const [p] = fio;
+  let melhor = 0;
+  let maior = area;
+  let dobro = 0; // soma do contorno até aqui, sem o lado que fecha
+  for (let i = 1; i < fio.length; i++) {
+    dobro += fio[i - 1].x * fio[i].y - fio[i].x * fio[i - 1].y;
+    if (i * passo < minimo || i + 1 >= fio.length) continue;
+    const q = fio[i + 1];
+    if (distanciaAoSegmento(p.x, p.y, fio[i].x, fio[i].y, q.x, q.y) > perto) continue;
+    const a = Math.abs(dobro + fio[i].x * p.y - p.x * fio[i].y) / 2;
+    if (a >= maior) { maior = a; melhor = i; }
+  }
+  return melhor ? fio.slice(0, melhor + 1) : null;
+}

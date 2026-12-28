@@ -218,6 +218,31 @@ iIJJhwtTtThJJh
     });
   },
   // Conjunto de Setsu: três flocos que saem do mesmo ponto.
+  // Haste de cobre com três espirais e o raio que desce nela.
+  peca_paraRaios: (t) => {
+    haste(t, 'Ю', 'Я');
+    for (const [x, y] of [[4, 11], [6, 9], [8, 7]]) { t.l(x - 1, y - 1, x + 2, y + 2, '8'); t.p(x - 1, y - 1, 'П'); t.p(x + 2, y + 2, '9'); }
+    t.d(11, 4, 2.4, 'C'); t.d(11, 4, 1.6, 'x'); t.p(10, 3, 'w');
+    t.l(15, 0, 13, 2, 'Q'); t.l(13, 2, 14, 3, 'x'); t.l(14, 3, 12, 4, 'Q');
+    for (const [x, y] of [[7, 1], [8, 2], [14, 7], [13, 8]]) t.p(x, y, 'x');
+  },
+  // Manto escuro com duas bobinas acesas nos ombros e um arco entre elas.
+  peca_bobinas: (t) => {
+    capa(t, 'υ', 'ω', 'X', 'ձ', 'հ');
+    for (const x of [1, 11]) { t.r(x, 2, 4, 6, 'Я'); for (const y of [2, 4, 6]) { t.r(x, y, 4, 1, 'П'); t.p(x + 3, y, 'Ю'); } t.d(x + 1.5, 1, 1.5, 'x'); t.p(x + 1, 0, 'w'); }
+    t.l(4, 1, 6, 3, 'Q'); t.l(6, 3, 8, 0, 'x'); t.l(8, 0, 11, 2, 'Q');
+  },
+  // Luvas de cobre com um fio esticado de uma à outra.
+  peca_cobre: (t) => {
+    luvas(t, 'П', 'Ю', 'Я', 'x', 'C');
+    t.l(1, 13, 5, 10, 'Q'); t.l(5, 10, 9, 11, 'x'); t.l(9, 11, 14, 2, 'Q'); t.p(9, 5, 'w'); t.p(3, 11, 'w'); t.p(14, 1, 'w'); t.p(13, 4, 'x');
+  },
+  // Um fio de luz que se fecha numa volta, com o raio no meio.
+  conjunto_rai: (t) => {
+    t.pintar((x, y) => { const d = hypot(x - 7.5, y - 7.5); return d > 7.4 || d < 4.6 ? null : d > 6.6 ? 'C' : d > 5.4 ? ((x + y) % 5 ? 'x' : 'w') : 'Я'; });
+    t.g(5, 3, '...QQ.\n..QQ..\n.QQ...\nwwwww.\n..QQ..\n.QQ...\n.Q....\nQ.....');
+    t.r(11, 11, 3, 3, 'Ю'); t.p(11, 11, 'П'); t.p(13, 13, '9'); t.p(12, 12, 'w');
+  },
   conjunto_setsu: (t) => {
     t.l(7, 9, 7, 7, 'I'); t.l(6, 10, 5, 10, 'I'); t.l(8, 10, 10, 10, 'I'); t.g(6, 8, '.w.\nwww\n.w.');
     const floco = (x, y) => t.g(x - 2, y - 3, '..w..\nw.w.w\nwwIww\n.IJI.\nwwIww\nw.w.w\n..w..');

@@ -23,6 +23,7 @@ function cena(heroi, inimigos = []) {
     horda: {
       vivos, maisProximos: (x, y, r, n) => perto(x, y, r).sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y)).slice(0, n),
       noCirculo: (x, y, r, fn) => perto(x, y, r + 6).forEach(fn),
+      naFaixa: (x1, y1, x2, y2, l, fn) => perto(x1, y1, Math.hypot(x2 - x1, y2 - y1) + 6).filter((e) => (e.x - x1) * (x2 - x1) + (e.y - y1) * (y2 - y1) >= 0).forEach(fn),
       noLeque: (x, y, r, a, abre, fn) => perto(x, y, r + 6).filter((e) => Math.abs(Math.atan2(e.y - y, e.x - x) - a) <= abre).forEach(fn),
     },
     projeteis: { apagarNoCirculo: nada }, mundo: { avisar: (t) => c.avisos.push(t), mensagem: null },

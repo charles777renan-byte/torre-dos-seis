@@ -1,5 +1,9 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
+import { ziguezague } from './tracos.js';
 import { tocar } from '../sistemas/som.js';
+
+const { nitida, fundo } = CONTRASTE;
 
 /** Raio + Vento: correr deixa clones elétricos no caminho, que atacam e depois estouram. */
 export class PassoDoTrovao extends Poder {
@@ -10,7 +14,9 @@ export class PassoDoTrovao extends Poder {
     this.ox = cena.jogador.x;
     this.oy = cena.jogador.y;
     this.limite = dados.niveis[0].clones;
-    this.clones = Array.from({ length: 9 }, () => ({ sprite: this.imagem(cena.folha, cena.quadro('corre_1'), 13).setTint(0xd8ff7a).setAlpha(0.85), vivo: false, x: 0, y: 0 }));
+    this.clones = Array.from({ length: 9 }, () => ({ sprite: this.imagem(cena.folha, cena.quadro('corre_1'), nitida).setTintMode(Phaser.TintModes.ADD), poca: this.imagem('poca_passo', 0, fundo), vivo: false, x: 0, y: 0 }));
+    this.corrente = this.risco(fundo);
+    this.vez = 0;
   }
 
   get ativos() { return this.clones.filter((c) => c.vivo).length; }
@@ -38,7 +44,7 @@ export class PassoDoTrovao extends Poder {
     const c = this.clones.find((q) => !q.vivo);
     this.andado = 0;
     this.parado = 0;
-    Object.assign(c, { vivo: true, x: jogador.x, y: jogador.y, t: this.dados.dura * this.cena.atributos.aliados, golpe: 0.15 + Math.random() * 0.2, pose: 0 });
+    Object.assign(c, { vivo: true, vez: this.vez++, x: jogador.x, y: jogador.y, t: this.dados.dura * this.cena.atributos.aliados, golpe: 0.15 + Math.random() * 0.2, pose: 0 });
     c.sprite.setVisible(true).setFlipX(jogador.olhar < 0);
   }
 
@@ -54,7 +60,7 @@ export class PassoDoTrovao extends Poder {
         c.golpe = dados.ritmo * atributos.recarga;
         c.pose = 0.15;
         c.sprite.setFlipX(e.x < c.x);
-        efeitos.raio(c.x, c.y - 6, e.x, e.y, 0xc8ff6a, 0.13);
+        efeitos.raio(c.x, c.y - 6, e.x, e.y, 0xc8ff6a, 0.16, 2, true);
         horda.noCirculo(e.x, e.y, dados.arco * atributos.area, (q) => {
           horda.prender(q, dados.trava);
           cena.danificar(q, n.dano * atributos.dano, 'passoTrovao', c.x, c.y, 20);
@@ -66,16 +72,25 @@ export class PassoDoTrovao extends Poder {
     const raio = dados.raioEstouro * atributos.area;
     c.vivo = false;
     c.sprite.setVisible(false);
-    efeitos.anim('estouro_trovao', 6, c.x, c.y, { escala: raio / 36, duracao: 0.28 });
+    c.poca.setVisible(false);
+    efeitos.anim('estouro_passo', 6, c.x, c.y, { escala: raio / 44, duracao: 0.36, camada: nitida });
     horda.noCirculo(c.x, c.y, raio, (e) => cena.danificar(e, n.estouro * atributos.dano, 'passoTrovao', c.x, c.y, 130));
   }
 
   desenhar(tempo) {
+    // A corrente no chão liga cada clone ao seguinte: é o caminho que você correu.
+    const g = this.corrente.clear().setVisible(true);
+    const fila = this.clones.filter((c) => c.vivo).sort((a, b) => a.vez - b.vez);
+    fila.forEach((c, i) => {
+      const d = fila[i + 1] ?? this.cena.jogador;
+      if (Math.hypot(d.x - c.x, d.y - c.y) < 120) ziguezague(g, c.x, c.y + 6, d.x, d.y + 6, 0xa8f03c, tempo, i);
+      c.poca.setVisible(true).setFrame(Math.floor(tempo * 14 + i) % 3).setPosition(Math.round(c.x), Math.round(c.y + 8));
+    });
     for (const c of this.clones) {
       if (!c.vivo) continue;
       const treme = Math.floor(tempo * 24) % 3 === 0 ? 1 : 0;
       c.sprite.setFrame(this.cena.quadro(c.pose > 0 ? 'corte_1' : 'parada_0')).setPosition(Math.round(c.x) + treme, Math.round(c.y) - 6)
-        .setAlpha(c.t < 0.5 && Math.floor(tempo * 16) % 2 ? 0.35 : 0.85);
+        .setTint(c.pose > 0 || (c.t < 0.5 && Math.floor(tempo * 16) % 2) ? 0xffffff : treme ? 0xa09030 : 0x648c10);
     }
   }
 }

@@ -70,7 +70,7 @@ test('toda pose de herói citada no código existe para todos os heróis', () =>
   assert.ok(achados.size > 6);
   for (const h of JOGAVEIS) for (const n of achados) assert.ok(desenhos[`${h}_${n}`] && desenhos[`${h}_${n}_d`], `${h} ${n}`);
   // Todos têm as mesmas poses, na mesma tela.
-  const poses = (h) => Object.keys(desenhos).filter((n) => n.startsWith(`${h}_`)).map((n) => n.slice(h.length + 1)).sort();
+  const poses = (h) => Object.keys(desenhos).filter((n) => n.startsWith(`${h}_`) && !/_(preso|acorda)_|_retrato$/.test(n)).map((n) => n.slice(h.length + 1)).sort();
   for (const h of JOGAVEIS) {
     assert.deepEqual(poses(h), poses('asahi'), h);
     for (const n of poses(h)) assert.deepEqual([desenhos[`${h}_${n}`].length, desenhos[`${h}_${n}`][0].length], [76, 76], `${h} ${n}`);
@@ -82,7 +82,7 @@ test('todo ícone e quadro citado nos dados existe', () => {
     ...Object.values(INIMIGOS).flatMap((i) => [...i.quadros, ...i.ataque, ...i.morte, ...i.sombra]),
     ...Object.values(INIMIGOS).filter((i) => !i.raro).flatMap((i) => [...i.quadros, ...i.ataque, ...i.morte].map((q) => `${q}_e`)),
     ...Object.values(CHEFES).flatMap((c) => [...c.quadros, ...c.morte]),
-    ...Object.keys(desenhos).filter((n) => /^(asahi|nagi|setsu)_.*\d$/.test(n)).map((n) => `${n}_d`),
+    ...Object.keys(desenhos).filter((n) => /^(asahi|nagi|setsu|rai)_.*\d$/.test(n) && !/_(preso|acorda)_/.test(n)).map((n) => `${n}_d`),
     ...[PODERES, TECNICAS, AMULETOS, RESERVAS, FUSOES, TRACOS, ESPECIAIS, GOLPES, RELIQUIAS, EMBLEMAS].flatMap((g) => Object.values(g).map((x) => x.icone).filter(Boolean)),
   ];
   nomes.push('escadaria', 'premio_fonte', 'premio_bau', 'feitico', ...Object.keys(SANTUARIOS.tipos).map((id) => `santuario_${id}`));

@@ -1,4 +1,4 @@
-// O resgate de Rai: quando a cena abre, como se pula, o que ela diz e o que muda no Mapa e na Vila enquanto ele descansa com Kuri.
+// O resgate de Rai: quando a cena abre, como se pula, o que ela diz e como ele acorda e se apresenta, e o que muda no Mapa e na Vila.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BLOCOS } from '../src/dados/andares/index.js';
@@ -8,8 +8,8 @@ import { MORADORES, NOVAS_DE_RAI } from '../src/dados/vila.js';
 import { SONS } from '../src/dados/sons.js';
 import { opcoes } from '../src/sistemas/opcoes.js';
 import { criarEstado } from '../src/sistemas/estado.js';
-import { carregar, cenaPorVer, registrarAndar, registrarDica } from '../src/sistemas/salvamento.js';
-import { descansa, ondeEsta } from '../src/sistemas/mapa.js';
+import { carregar, cenaPorVer, escolherHeroi, registrarAndar, registrarDica } from '../src/sistemas/salvamento.js';
+import { descansa } from '../src/sistemas/mapa.js';
 import { quebrar } from '../src/sistemas/mudancas.js';
 import { larguraDe } from '../src/arte/fonte.js';
 import { PALETA } from '../src/arte/paleta.js';
@@ -38,6 +38,8 @@ test('a cena de Rai abre com a Forja vencida, uma vez só, e depois das de Nagi 
     const g = gaveta(venceu({ blocos: { forja } }));
     assert.equal(cenaPorVer(g), 'AcolhidaDeRai', 'vencida sem tempo também conta');
     registrarDica('bloco_rai', g);
+    assert.equal(cenaPorVer(g), 'AcolhidaDeRai', 'quem o viu dormir ainda não o viu acordar');
+    registrarDica('resgate_rai', g);
     assert.equal(cenaPorVer(g), null);
     assert.equal(carregar(g).dicas.bloco_rai, 1, 'a marca sobrevive ao carregar');
   }
@@ -45,14 +47,16 @@ test('a cena de Rai abre com a Forja vencida, uma vez só, e depois das de Nagi 
   assert.equal(cenaPorVer(gaveta(venceu({ dicas: { resgate_nagi: 1 } }))), 'Acolhida');
 });
 
-test('vencer o último andar da Forja, e só ele, acha Rai; ele descansa com Kuri e ainda não se escolhe', () => {
+test('vencer o último andar da Forja, e só ele, solta Rai, e ele já se escolhe', () => {
   const g = gaveta({ versao: 1, dicas: { ...VISTOS } });
   registrarAndar('oficina', 300, null, 0, g);
-  assert.deepEqual([cenaPorVer(g), descansa(carregar(g), 'rai')], [null, false]);
+  assert.deepEqual([cenaPorVer(g), carregar(g).herois.rai], [null, undefined]);
   registrarAndar('vulcao', 300, 'forja', 1400, g);
   const p = carregar(g);
-  assert.deepEqual([cenaPorVer(g), descansa(p, 'rai'), ondeEsta(p, 'rai')], ['AcolhidaDeRai', true, 'Rai descansa com Kuri.']);
-  if (!HEROIS.rai.vida) assert.ok(!p.herois.rai && !JOGAVEIS.includes('rai'));
+  assert.deepEqual([cenaPorVer(g), p.herois.rai, descansa(p, 'rai')], ['AcolhidaDeRai', 1, false]);
+  assert.ok(JOGAVEIS.includes('rai'));
+  escolherHeroi('rai', g);
+  assert.deepEqual([carregar(g).heroi, carregar(g).especial], ['rai', 'circuitoFechado']);
   assert.equal(BLOCOS.forja.heroi, 'rai');
 });
 
@@ -65,17 +69,25 @@ test('no alto da escadaria do 12 ela vem antes da Vitória; a sala de testes e a
     return abertas[0];
   });
   assert.equal(noTopo(venceu()), 'AcolhidaDeRai');
-  assert.equal(noTopo(venceu({ dicas: { ...VISTOS, bloco_rai: 1 } })), 'Vitoria');
+  assert.equal(noTopo(venceu({ dicas: { ...VISTOS, bloco_rai: 1, resgate_rai: 1 } })), 'Vitoria');
   assert.equal(noTopo(venceu(), {}, {}), 'Vitoria');
   assert.equal(noTopo(venceu(), { semFim: true }), 'segue');
 });
 
-test('no dia em que Rai puder subir, a cena volta como a de quem está livre, sem perder a marca de agora', () => {
-  // A parte 3 só precisa dar vida a ele: quem já o achou não fica sem a apresentação.
-  const p = carregar(gaveta(venceu({ dicas: { ...VISTOS, bloco_rai: 1 } })));
-  const { vida } = HEROIS.rai;
-  try { HEROIS.rai.vida = 90; assert.equal(descansa(p, 'rai'), false); } finally { if (vida === undefined) delete HEROIS.rai.vida; else HEROIS.rai.vida = vida; }
-  assert.equal(p.dicas.resgate_rai, undefined, 'a apresentação dele ainda não foi vista');
+test('quem já o viu dormir volta direto para a hora em que ele acorda', () => {
+  const g = gaveta(venceu({ dicas: { ...VISTOS, bloco_rai: 1 } }));
+  const { cena, idas, passar, clicar, vistos } = abrir(g);
+  assert.equal(cenaPorVer(g), null);
+  passar(2);
+  assert.ok(cena.naLoja && vistos().includes(ACOLHIDA_DE_RAI.fim) && cena.t < FIM + 1);
+  clicar(); passar(2);
+  assert.ok(cena.dePe);
+  assert.match(cena.quem.quadro, /^rai_parada_/);
+  const h = HEROIS.rai;
+  for (const t of [h.titulo, h.fala, `Dom: ${h.dom.nome}`, h.dom.texto, String(h.vida), String(h.velocidade), ACOLHIDA_DE_RAI.livre]) assert.ok(vistos().includes(t), t);
+  assert.ok(!vistos().includes(ACOLHIDA_DE_RAI.fim) && !vistos().includes(ACOLHIDA_DE_RAI.linha));
+  clicar();
+  assert.equal(idas.length, 1);
 });
 
 // ---------- A cena ----------
@@ -148,6 +160,10 @@ test('pular vai por etapas, um clique duplo vale por um, e o último não atrave
   passar(0.5); clicar(); passar(0.05); clicar(); clicar();
   assert.deepEqual(idas, [], 'o toque que mostra o fim não sai da tela');
   assert.ok(vistos().includes(ACOLHIDA_DE_RAI.fim));
+  passar(0.5); clicar(); clicar(); passar(0.1);
+  assert.deepEqual([idas, cena.dePe], [[], false], 'o primeiro toque acorda Rai');
+  passar(0.5); clicar(); passar(0.05); clicar();
+  assert.deepEqual([idas, cena.dePe], [[], true], 'quem tem pressa já o vê de pé, sem sair da tela');
   passar(0.5); clicar();
   assert.deepEqual(idas, [['Preparo', { jogo: null }]]);
 });
@@ -160,6 +176,8 @@ test('Esc leva direto ao fim, com Rai já coberto, e não sai da tela', () => {
   assert.equal(vistos().filter((t) => ACOLHIDA_DE_RAI.falas.some((f) => f.texto === t)).length, 1);
   assert.match(cena.quem.quadro, /^raiCena_coberto_/);
   assert.deepEqual(idas, []);
+  tecla('Enter'); passar(2);
+  assert.ok(cena.dePe && idas.length === 0);
   tecla('Enter');
   assert.equal(idas.length, 1);
 });
@@ -196,13 +214,13 @@ test('os textos cabem nos lugares e seguem o jeito de falar do jogo', () => {
   for (const f of ACOLHIDA_DE_RAI.falas) assert.ok(quebrar(f.texto, 520).length <= 2, f.texto);
   assert.ok(quebrar(ACOLHIDA_DE_RAI.falas.at(-1).texto, 520).length === 1, 'a última divide o painel com o fim');
   assert.ok(66 + larguraDe(ACOLHIDA_DE_RAI.fim) < 600 - 160, 'não encosta no botão');
-  const todos = [...ACOLHIDA_DE_RAI.escuro, ...ACOLHIDA_DE_RAI.falas.map((f) => f.texto), ACOLHIDA_DE_RAI.linha, ACOLHIDA_DE_RAI.fim, ...FALAS.comRai, ...Object.values(NOVAS_DE_RAI)];
+  const todos = [...ACOLHIDA_DE_RAI.escuro, ...ACOLHIDA_DE_RAI.falas.map((f) => f.texto), ACOLHIDA_DE_RAI.linha, ACOLHIDA_DE_RAI.fim, ACOLHIDA_DE_RAI.livre, HEROIS.rai.fala, ...FALAS.comRai, ...Object.values(NOVAS_DE_RAI)];
   for (const t of todos) assert.ok(!/—|–|…|\.\.\.|[A-ZÀ-Ú]{3,}/.test(t), t);
 });
 
 // ---------- Mapa e Vila ----------
 
-test('na Vila, cada casa conta a novidade uma vez por visita, só enquanto ele descansa e só com alguém em casa', () => {
+test('na Vila, cada casa conta a novidade uma vez por visita, só depois que ele foi solto e só com alguém em casa', () => {
   const linhas = Math.max(...Object.values(MORADORES).map((m) => quebrar(m.traz, 274).length));
   for (const [id, t] of Object.entries(NOVAS_DE_RAI)) { assert.ok(id === 'kuri' || MORADORES[id], id); assert.ok(quebrar(t, 274).length <= linhas, t); }
   const visita = (p, id, ouvidas = []) => { const v = Object.create(Vila.prototype); Object.defineProperty(v, 'lote', { value: { id } }); return Object.assign(v, { p, ouvidas }); };

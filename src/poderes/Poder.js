@@ -16,6 +16,13 @@ export class Poder {
     return i;
   }
 
+  /** Uma tela para traços desenhados à mão. O poder a limpa e pinta a cada quadro. */
+  risco(camada) {
+    const g = this.cena.add.graphics().setDepth(camada);
+    this.imagens.push(g);
+    return g;
+  }
+
   /** Verdadeiro se este poder pode ferir o inimigo de novo; marca o intervalo de proteção. */
   pode(e, intervalo) {
     if ((this.marcas.get(e) ?? 0) > this.relogio) return false;

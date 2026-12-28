@@ -2,7 +2,7 @@
 
 Jogo de sobrevivência contra hordas, em pixel art com estilo anime, para jogar no navegador. Você sobe uma torre medieval andar por andar, junta magias, funde duas em uma e enfrenta um guardião no alto de cada andar.
 
-Hoje: 12 dos 20 andares, 12 chefes, 3 heróis jogáveis (Asahi, Nagi e Setsu) e uma vila que cresce com o que você traz da torre.
+Hoje: 12 dos 20 andares, 12 chefes, 4 heróis jogáveis (Asahi, Nagi, Setsu e Rai) e uma vila que cresce com o que você traz da torre.
 
 ## Jogar
 

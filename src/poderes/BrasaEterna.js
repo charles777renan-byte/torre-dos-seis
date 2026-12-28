@@ -1,5 +1,8 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
 import { tocar } from '../sistemas/som.js';
+
+const { fundo } = CONTRASTE;
 
 /** Fogo + Tempo: o chão que queimou lembra, e queima de novo, cada vez mais forte. */
 export class BrasaEterna extends Poder {
@@ -37,7 +40,9 @@ export class BrasaEterna extends Poder {
     const { cena, dados } = this;
     const raio = n.raio * atributos.area * (1 + feitas * 0.15);
     const forca = (1 + feitas * dados.cresce) * atributos.dano;
-    cena.efeitos.explosao(x, y, raio, feitas > 0);
+    cena.efeitos.anim('flor_brasa', 7, x, y, { escala: raio / 50, duracao: 0.46, camada: fundo });
+    cena.efeitos.fogo.explode(6, x, y);
+    if (feitas) cena.efeitos.tremer(1.5, 90);
     tocar(feitas ? 'brasaVolta' : 'brasaEterna', { x, y });
     cena.horda.noCirculo(x, y, raio, (e) => {
       cena.horda.queimar(e, dados.tempoQueima, dados.queima * forca, 'brasaEterna');

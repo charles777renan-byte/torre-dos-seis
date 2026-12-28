@@ -109,7 +109,7 @@ export const CELEBRACAO = {
 };
 
 /** O que não vem de um poder nem de um herói. */
-const OUTRAS = { golpeUnico: ['luz'], erupcao: ['terra'], clarao: ['sombra'], sombraFiel: ['sombra'], exagero: ['fogo'], barril: ['fogo'], peca_pavio: ['fogo'], peca_fuligem: ['fogo'], peca_ninho: ['fogo'], peca_goela: ['terra'], peca_desmedido: ['terra'], peca_estelar: ['luz'], peca_outroLado: ['luz'], peca_dado: ['vento'], peca_prodigio: ['luz'], centelha: ['fogo'], torreta: ['fogo'] };
+const OUTRAS = { golpeUnico: ['luz'], erupcao: ['terra'], clarao: ['sombra'], sombraFiel: ['sombra'], exagero: ['fogo'], barril: ['fogo'], peca_pavio: ['fogo'], peca_fuligem: ['fogo'], peca_ninho: ['fogo'], peca_goela: ['terra'], peca_paraRaios: ['raio'], peca_bobinas: ['raio'], peca_cobre: ['raio'], peca_desmedido: ['terra'], peca_estelar: ['luz'], peca_outroLado: ['luz'], peca_dado: ['vento'], peca_prodigio: ['luz'], centelha: ['fogo'], torreta: ['fogo'] };
 
 const vistos = new Map();
 /** Os elementos de uma fonte de dano. Uma fusão tem dois, e os clarões dela se alternam. */
@@ -135,9 +135,12 @@ export const MARCA_DA_ANIMACAO = {
   martelada_gelo: ['gelo', 36], bloco_estoura: ['gelo', 54], bola_estoura: ['gelo', 34],
   estopim: ['fogo', 40], devolucao: ['fogo', 40], exagero: ['fogo', 74], coluna_fogo: ['fogo', 26], lufada_fogo: ['fogo', 24],
   espinhos: ['terra', 44], racha_chao: ['terra', 38], arma_cai: ['terra', 12], punho: ['terra', 34],
-  estouro_trovao: ['raio', 26], estouro_raio: ['raio', 15], farol_salto: ['raio', 28],
+  estouro_trovao: ['raio', 26], estouro_raio: ['raio', 15], farol_salto: ['raio', 28], raio_chamado: ['raio', 30], anel_choque: ['raio', 40],
   estouro_vento: ['vento', 32], jato: ['agua', 24], respingo: ['agua', 13],
   boca_sombra: ['sombra', 26], poco_sombra: ['sombra', 14], implosao: ['sombra', 44], nome_cai: ['sombra', 18], clarao: ['sombra', 20],
+  // As fusões refeitas
+  brasa_corte: ['fogo', 20], flor_brasa: ['fogo', 40], estouro_passo: ['raio', 30], pouso_legiao: ['raio', 14], relogio_raio: ['raio', 26],
+  geiser_boca: ['agua', 24], queda_quente: ['agua', 13], nova_abissal: ['gelo', 62], quebra_tempo: ['gelo', 62], desabe: ['terra', 30],
   arma_estoura: ['luz', 24], flor_sangue: ['sangue', 17],
 };
 

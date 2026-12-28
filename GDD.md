@@ -1,9 +1,11 @@
 # TORRE DOS SEIS (nome provisório)
 
 **Documento de design do jogo (GDD), versão 0.10, 23/12/2026**
-**Mais recente (27/12/2026): a Forja está completa, com os andares 11 (Oficina dos Autômatos) e 12 (Coração do Vulcão), o Colosso Sete, a Fênix Negra, a Erupção e o resgate de Rai. O jogo tem 12 andares, 12 chefes e 3 heróis. Falta o seu teste destes dois andares; depois dele vem a parte 3, com Rai jogável.**
+**Mais recente (28/12/2026): Rai já é jogável, com golpe, habilidade, três peças, conjunto, cinco conquistas e sete skins. O jogo tem 12 andares, 12 chefes e 4 heróis. Falta o seu teste com ele e com os andares 11 e 12. O desenho e as medidas estão em `docs/forja.md`.**
 
-**Antes (26/12/2026): Setsu já é jogável, com golpe, habilidade, três peças, conjunto, cinco conquistas e sete skins. O jogo tem 8 andares, 8 chefes e 3 heróis. Falta o seu teste com Setsu.** O resto desta situação é de 23/12.
+**Antes (27/12/2026): a Forja está completa, com os andares 11 (Oficina dos Autômatos) e 12 (Coração do Vulcão), o Colosso Sete, a Fênix Negra, a Erupção e o resgate de Rai. O jogo tem 12 andares, 12 chefes e 3 heróis. Falta o seu teste destes dois andares; depois dele vem a parte 3, com Rai jogável.**
+
+**E antes (26/12/2026): Setsu já é jogável, com golpe, habilidade, três peças, conjunto, cinco conquistas e sete skins. O jogo tem 8 andares, 8 chefes e 3 heróis. Falta o seu teste com Setsu.** O resto desta situação é de 23/12.
 
 Situação: **a etapa 9 está pronta, e a etapa 9.5 tem as cinco partes construídas: golpes de cada herói, visual mais forte, moedas e loja, conquistas e skins. Falta o seu teste.** Depois dela vieram a nova tela de vestir os heróis e o tamanho da interface da luta, também à espera do seu teste. **Da etapa 10, a parte 1 (os 20 caminhos) foi aprovada, e a parte 2 (a herança nas fusões) está construída, à espera do seu teste.** A interface Pedra e cristal foi aprovada. O jogo tem hoje **4 andares, 2 heróis, 10 magias com dois caminhos cada, 45 fusões, 12 técnicas com forma final, 12 traços, 12 Emblemas, 12 relíquias e 13 equipamentos em seis raridades, mais 2 Únicos e 3 Secretos**, além da **loja de Kuri**, com peças que mudam a cada subida e 6 melhorias permanentes, de **60 conquistas** com prêmio e de **14 skins**. A etapa 7.6 foi aprovada nas duas partes. A versão anterior está em `docs/GDD-v0.9.md`, e o desenho desta etapa, em `docs/etapa-9.md`. Os desenhos do tema antigo estão em `docs/guardado/`.
 
@@ -101,7 +103,7 @@ Cada bloco da torre guarda um herói. Resgatado, ele vira personagem jogável e 
 | **Asahi** *(existe)* | Fogo | 100 | 90 | **Faísca Teimosa:** a primeira fusão da partida já nasce no nível 2 | Desde o início |
 | **Nagi** *(existe)* | Vento | 80 | 99 | **Dois Passos:** guarda 2 esquivas em vez de 1. Soma com o Manto de Penas Lendário | Andar 4 |
 | **Setsu** *(existe)* | Gelo | 130 | 81 | **Abraço Frio:** quem encosta nela fica 55% mais lento por 1,5 s. Não vale para chefes | Andar 8 |
-| **Rai** | Raio | 90 | 104 | A cada 300 px corridos, o próximo ataque é crítico | Andar 12 |
+| **Rai** *(existe)* | Raio | 90 | 104 | **Embalo Elétrico:** a cada 300 px corridos, o golpe seguinte é crítico. Uma faísca nos pés avisa | Andar 12 |
 | **Yoru** | Sombra | 90 | 90 | Começa com um soldado de sombra que sempre volta | Andar 16 |
 | **Akari** | Luz | 110 | 86 | Fontes curam o dobro; a cada 40 abates, cura 2 | Andar 20, antes do topo |
 
@@ -196,7 +198,7 @@ O bloco que ensina o jogo. Quase tudo reaproveita comportamentos prontos.
 | **11. Oficina dos Autômatos** | **Autômato:** anda em linha reta e vira em ângulo de 90°. **Torreta:** parada, atira em cruz | **Colosso Sete:** perde partes, e cada parte solta ganha um ataque |
 | **12. Coração do Vulcão** | **Cavaleiro de Cinza:** escudo que só quebra com 6 acertos. **Centelha:** pequena, explode em cadeia com as vizinhas | **Fênix Negra:** renasce uma vez do ovo; destruir o ovo a tempo evita a volta |
 
-**Resgate:** Rai, que virou a bateria da oficina.
+**Resgate:** Rai, que virou a bateria da oficina *(existe)*. Na loja de Kuri ele conserta a caixa registradora, dorme em pé, acorda, se apresenta e passa a poder ser escolhido na Preparação. Quem já tinha visto a cena só até o sono volta direto para a hora em que ele acorda.
 
 ### 3.7 Bloco 4: Reino Morto (andares 13 a 16)
 
@@ -271,6 +273,7 @@ Você escolhe **uma** antes da partida: a própria do herói ou uma das que serv
 | **Carga em Chamas** *(só Asahi)* **[N]** | | Avança 170 px sem se ferir, com 34 de dano (+4 por nível) em quem estiver no caminho, deixa o chão aceso e explode na chegada: 72 px, 60 de dano (+7 por nível) | 18 s |
 | **Oito Ventos** *(só Nagi)* **[N]** | | Salta entre inimigos sem se ferir, com até 8 chutes de 36 (+4 por nível). Ninguém leva dois enquanto houver outro. A chegada solta uma rajada de 58 px | 17 s |
 | **Bloco Eterno** *(só Setsu)* **[N]** | | Por 2,6 s, ela vira um bloco de gelo que desliza com as setas e não se fere. Atropela com 22 de dano (+2,1 por nível). No fim, ou com Espaço de novo, estoura: 60 px, 46 de dano (+4,4 por nível), e até 70% a mais conforme quantos atropelou. Quem sobrevive fica preso no gelo | 24 s |
+| **Circuito Fechado** *(só Rai)* **[N]** | | Por 4 s, ele corre 40% mais e deixa um fio de luz no chão. Quando o fio se cruza, tudo dentro da volta leva 110 de dano (+11 por nível) e fica preso 0,8 s. Se o tempo acaba com ele aberto, o fio inteiro estoura, com 45% do dano | 20 s |
 | **Pulso Arcano** | Badalada | Onda de 110 px com 40 de dano (+4 por nível), forte empurrão e 0,4 s de invulnerabilidade. Apaga projéteis | 14 s |
 | **Recinto** | O mesmo | Cúpula fixa de 130 px por 5 s. Dentro dela, inimigos ficam 50% mais lentos e todo golpe seu é crítico | 40 s |
 | **Tempo Parado** | Pausa Geral | O mundo para por 3 s, menos você. O dano se acumula e cai de uma vez no fim | 45 s |
@@ -291,8 +294,9 @@ Cada herói tem um golpe só dele. Sai sozinho quando há alguém perto, não oc
 | **Asahi** | **Cajadada em Brasa** | Duas cajadadas em leque e uma batida que racha o chão e deixa fogo. 11, 11 e 24 de dano a cada 2,2 s | Bate mais longe; vem mais depressa; o fogo cobre mais chão; a batida racha tudo em volta |
 | **Nagi** | **Chute Ventania** | 2 chutes giratórios de 10 em toda a volta, a cada 1,7 s. Correndo, o descanso passa 1,5 vez mais rápido | Alcança mais longe; um chute a mais; vem mais depressa; quatro chutes seguidos |
 | **Setsu** | **Martelo de Geada** | Uma martelada pesada à frente, de 27 de dano a cada 2,3 s. Dói 40% a mais em quem está lento ou preso, que leva um floco sobre a cabeça | Bate mais longe; vem mais depressa; pontas de gelo brotam à frente; duas marteladas seguidas |
+| **Rai** | **Par de Faíscas** | Três estocadas estreitas à frente, a cada 1,3 s. Se a primeira for crítica, uma faísca salta para mais dois | Alcança mais longe; a faísca salta para mais um; vem mais depressa; cinco estocadas, e a última atravessa |
 
-Rai, Yoru e Akari chegam com o golpe e a habilidade deles.
+Yoru e Akari chegam com o golpe e a habilidade deles.
 
 ### 4.4 Mana e níveis *(existe)*
 
@@ -1004,11 +1008,21 @@ Sete por herói. **Mudam só a aparência:** a luta usa os mesmos números, tama
 | **Coração de Gelo** | Conquista: vencer as Geleiras com 3 fusões de Gelo | Cabelo e mãos de cristal |
 | **Guardiã do Ninho** | Conquista: vencer as Geleiras esquivando no máximo 20 vezes | Armadura de escamas do Dragão, asas pequenas no elmo |
 
+| Rai | Como se consegue | O que muda |
+|---|---|---|
+| **Dia de folga** | 300 moedas | Regata, bermuda, chinelo e um controle em cada mão |
+| **Piloto de Kart** | 700 moedas | Macacão xadrez, capacete aberto, duas bandeirinhas de chegada |
+| **Ladrão de Relâmpagos** | 1.400 moedas | Capa curta escura, máscara de couro, raios presos em garrafas |
+| **Rei do Fliperama** | 2.500 moedas | Coroa de botões acesos, casaco de luzes, duas alavancas douradas |
+| **Linha Viva** | Conquista: vencer a Forja com o conjunto dele completo | Traje de cobre trançado, com correntes que acendem ao correr |
+| **Coração de Bobina** | Conquista: vencer a Forja com 3 fusões de Raio | Corpo de vidro escuro, com um raio preso dentro |
+| **Aprendiz da Fênix** | Conquista: vencer a Forja sem ficar parado mais de 60 s ao todo | Casaco de penas negras com a beira em brasa |
+
 - **Onde se vê e se compra:** a tela **Skins** mostra o herói grande, nas poses dele, na forma comum ou na desperta. Abre pela Preparação (V), pela loja (V) e pela conquista que dá a skin.
 - **Comprar pede a tecla duas vezes** e já veste. Cada herói lembra a sua.
 - **As raras aparecem desde o começo**, com a conquista que as dá e o quanto falta. Quem já tinha recebido o prêmio na parte 4 já tem a skin.
 - **Regra de desenho:** toda skin mantém o pano vermelho, para você se achar no meio de 300 inimigos, e nenhuma usa o rosa dos ataques.
-- **Por dentro:** cada skin é uma roupa em `src/arte/skinsDeAsahi.js`, `skinsDeNagi.js`, `skinsDeSetsu.js` ou `skinsRarasDeSetsu.js`, sobre as poses que já existiam. A folha dela só é desenhada quando alguém a veste, em cerca de 80 ms, então a abertura do jogo não ficou mais lenta. Herói novo chega com sete.
+- **Por dentro:** cada skin é uma roupa em `src/arte/skinsDeAsahi.js`, `skinsDeNagi.js`, `skinsDeSetsu.js` ou `skinsDeRai.js` (as de conquista de Setsu e Rai ficam em `skinsRarasDe...`), sobre as poses que já existiam. A folha dela só é desenhada quando alguém a veste, em cerca de 80 ms, então a abertura do jogo não ficou mais lenta. Herói novo chega com sete.
 
 ### 9.0.2 A Vila da Torre **[N]** *(completa, aprovada em 27/12/2026)*
 
@@ -1169,6 +1183,7 @@ Vale para magias, golpes, habilidades, fusões e técnicas. Só muda o que se v�
 | **Rastro da arma** | O cajado, os chutes e o martelo deixam um risco de luz cheio e nítido, que corre de ponta a ponta e se desfia na cauda. Ele vai até onde o golpe alcança, e o contraste não o apaga. O Cajado do Amanhecer e a Lâmina do Amanhecer têm cores próprias; o Cajado Veleiro mantém as velas, e o risco passa por cima delas |
 | **Luz e sombra** | A cena é mais clara em volta de você e escurece nas bordas, com cores próprias em cada andar. O escuro forte fica só no chão: sobre a horda ele é fraco, e os avisos de perigo passam sempre por cima. Cada inimigo faz sombra no chão, e quem voa faz a dela mais longe do corpo. Braseiros, velas, cogumelos, lampiões, cristais e brasas do cenário iluminam em volta |
 | **Queda do guardião** | O tempo para e a tela escurece. O corpo racha em luz por 0,75 segundo e estoura em pedaços do próprio desenho, e uma onda corre dali e leva a horda. As cartas só abrem depois, em 1,75 segundo ao todo. Nada fere você nesse tempo nem no 0,8 segundo seguinte, para dar tempo de sair da lava, e o prêmio já está salvo antes. Enter ou um clique pula a partir de 0,35 segundo. Se ele cair longe, a tela vai até lá e volta. Com outro guardião de pé, a horda fica |
+| **Fusões** | Cada uma das 45 tem forma e movimento próprios. Em 28/12/2026, 24 foram refeitas: a lista e os motivos estão em `docs/visual-das-fusoes.md` |
 | **Último nível** | O golpe acende o chão por baixo, 16% maior. Cada magia ganha ainda uma forma só dela |
 
 | Magia no nível 5 | O que ela ganha |
@@ -1504,6 +1519,12 @@ Pedido seu: equipamentos feitos para cada personagem jogável. Cada herói ganha
 | **Manto do Gigante Branco** | Despertar 2 s mais longo (no máximo 6) | −2% de velocidade | **Costas Largas:** despertar ou vencer um elite ergue um gigante de gelo que esmurra a horda. Por elite, dura 5 s e volta em 12 s | Ao ir embora, o gigante cai para a frente e congela quem ficar embaixo |
 | **Luvas de Boneco de Neve** | A lentidão que você causa dura 40% mais | −1 banimento (some no Raro) | **Bola de Neve:** a esquiva empurra uma bola que cresce com quem pega e estoura no fim | Pegar 8 ou mais de uma vez devolve a esquiva. Volta em 6 s |
 
+| Peça de Rai | Ganha | Preço | Efeito próprio (Épico) | Segunda parte (Lendário) |
+|---|---|---|---|---|
+| **Cajado Para-Raios** | 1 estocada a mais e +10% de dano do golpe | −8% de área | **Raio Chamado:** a cada 6 golpes do Embalo, um raio cai no inimigo mais forte da tela | A haste do raio fica 4 s, ligada a você por uma corrente que fere |
+| **Manto de Bobinas** | Despertar 2 s mais longo (no máximo 6) | −5 de vida | **Bobina Acesa:** despertar ou vencer um elite liga duas bobinas, que ferem os 4 mais próximos. Por elite, dura 5 s e volta em 12 s | Ao desligar, soltam um anel de choque |
+| **Luvas de Cobre** | O Embalo enche 20% mais depressa | −1 banimento (some no Raro) | **Fio Solto:** a esquiva deixa um fio esticado por 3 s, e quem cruza leva choque | O fio dura 6 s, e dois que se tocam prendem quem está entre eles |
+
 **Conjuntos.** Vestir peças do mesmo herói soma um bônus:
 
 | Conjunto | 2 peças, de qualquer raridade | 3 peças, todas Raras ou melhores |
@@ -1511,12 +1532,13 @@ Pedido seu: equipamentos feitos para cada personagem jogável. Cada herói ganha
 | **Sol da Manhã** (Asahi) | A Cajadada em Brasa fica um grau à frente. No último grau, causa +15% de dano | **Ida e Volta:** usar a Carga em Chamas de novo em até 2 s volta ao ponto de partida (até 260 pixels), com metade do dano e sem gastar outro uso |
 | **Rota dos Ventos** (Nagi) | O Chute Ventania fica um grau à frente. No último grau, causa +15% de dano | **Rota Marcada:** Oito Ventos vai primeiro nos 3 últimos que a esquiva cruzou em 6 s, com até 3 chutes a mais. No fim, um pé gigante de vento |
 | **Primeira Neve** (Setsu) | O Martelo de Geada fica um grau à frente. No último grau, causa +15% de dano | **Três Irmãos:** ao estourar, o Bloco Eterno solta 3 blocos menores, que deslizam atrás da horda e estouram |
+| **Linha Viva** (Rai) | O Par de Faíscas fica um grau à frente. No último grau, causa +15% de dano | **Volta Dupla:** o Circuito Fechado pode fechar duas voltas antes de acabar |
 
 - **Onde aparecem:** a Preparação mostra quantas peças faltam e avisa se a habilidade certa não foi escolhida. O Arsenal, a pausa e a escolha do chefe também mostram a conta.
 - **Combina com:** no Grimório, cada peça de herói aponta três coisas que rendem com ela. Uma fusão que você ainda não fez aparece só pelos elementos.
 - **Só o dono veste.** Com outro herói, a peça não aparece no Arsenal, mas está em Melhorar peças e ainda serve na forja, que nunca gasta a última cópia dela.
 - **Como conseguir:** quem não tem nenhuma recebe as três no próximo chefe, para escolher uma. Depois, nos andares pares, a terceira opção é sempre do herói, de preferência uma que falte.
-- **Desde o Comum** a peça muda o visual: em Asahi, arco dourado no golpe, asinhas no Despertar e fogo dourado no chão; em Nagi, pás de vela no chute, uma fita de vento no Despertar e um risco verde na esquiva; em Setsu, lascas ao lado da martelada, o vulto do gigante no Despertar e neve na esquiva.
+- **Desde o Comum** a peça muda o visual: em Asahi, arco dourado no golpe, asinhas no Despertar e fogo dourado no chão; em Nagi, pás de vela no chute, uma fita de vento no Despertar e um risco verde na esquiva; em Setsu, lascas ao lado da martelada, o vulto do gigante no Despertar e neve na esquiva; em Rai, beira de cobre na estocada, as bobinas nas costas e um fio na esquiva.
 - **Perigo sempre à vista:** lâmina, asas, dragão, prancha e selos ficam abaixo dos avisos de ataque.
 - **Tela de fim:** a última linha mostra quanto cada peça rendeu.
 - **Grimório:** a aba Heróis mostra o que cada peça faz antes mesmo de achar.
@@ -1621,7 +1643,7 @@ O robô joga sem peças nem melhorias da loja.
 |---|---|---|
 | **11** | Geleiras (andares 5 a 8), Setsu e 2 peças gerais | O gelo mudou o seu jeito de andar? |
 | **12** | A Vila da Torre, em três partes: **1)** a rua, Berta, Otto e Lina *(no jogo)*; **2)** Mirela, Nara, Vesna e Haldo *(no jogo)*; **3)** Aia e Eni, Orin e o Arquimago *(no jogo)*. **Aprovada em 27/12/2026** | Há motivo para voltar mesmo depois de perder? |
-| **13** | Forja e Rai, em três partes (`docs/forja.md`): **1)** maré de lava, Têmpera, Bigorna, andares 9 e 10 *(aprovada em 27/12/2026)*; **2)** andares 11 e 12, Erupção, resgate de Rai e 2 peças gerais *(no jogo, falta o seu teste)*; **3)** Rai jogável | A lava dá vontade de arriscar? Os andares continuam surpreendendo? Rai é diferente dos outros? |
+| **13** | Forja e Rai, em três partes (`docs/forja.md`): **1)** maré de lava, Têmpera, Bigorna, andares 9 e 10 *(aprovada em 27/12/2026)*; **2)** andares 11 e 12, Erupção, resgate de Rai e 2 peças gerais *(no jogo, falta o seu teste)*; **3)** Rai jogável *(no jogo, falta o seu teste)* | A lava dá vontade de arriscar? Os andares continuam surpreendendo? Rai é diferente dos outros? |
 | **14** | Reino Morto (andares 13 a 16), Yoru e 2 peças gerais | A escuridão dá tensão sem irritar? |
 | **15** | Cidade dos Céus (andares 17 a 20), Akari, Eira, 2 peças gerais e o final | O final valeu a subida? |
 

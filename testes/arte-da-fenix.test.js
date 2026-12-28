@@ -19,6 +19,9 @@ const texto = (m) => m.map((l) => l.join('')).join('\n');
 const cor = (c) => [1, 3, 5].map((i) => parseInt(PALETA[c].slice(i, i + 2), 16));
 const claro = (c) => { const [r, g, b] = cor(c); return (r * 3 + g * 6 + b) / 10; };
 
+/** Só o que é do resgate: as poses de luta são conferidas com as dos outros heróis. */
+const resgate = Object.fromEntries(Object.entries(rai).filter(([n]) => /^rai_(preso|acorda|retrato)/.test(n)));
+
 test('as poses têm os nomes que o jogo procura, na ordem da animação e todas na mesma medida', () => {
   let total = 0;
   for (const [pose, n] of Object.entries(POSES)) {
@@ -31,7 +34,7 @@ test('as poses têm os nomes que o jogo procura, na ordem da animação e todas 
 
 test('só cores da paleta, nenhum rosa nem vermelho de herói na Fênix, e nenhum quadro repetido', () => {
   const vistos = new Map();
-  for (const [n, m] of Object.entries({ ...fenix, ...rai })) {
+  for (const [n, m] of Object.entries({ ...fenix, ...resgate })) {
     for (const c of new Set(m.flat())) { assert.ok(c === '.' || PALETA[c], `${n}: ${c}`); assert.ok(!'456M'.includes(c), `${n} tem rosa`); if (n.startsWith('fenix')) assert.ok(!'qrRp'.includes(c), `${n} tem ${c}`); }
     if (/^fenix_ovo_\d$/.test(n)) { assert.equal(m, fenix[`${n}_0`]); continue; } // o mesmo desenho, com o nome curto
     const s = texto(m); assert.ok(!vistos.has(s), `${n} é igual a ${vistos.get(s)}`); vistos.set(s, n);
@@ -97,7 +100,7 @@ test('os pontos da cabeça, do peito e das garras caem em cima do desenho', () =
 
 test('Rai tem os quadros do resgate, no mesmo chão, e o rosto e o cachecol aprovados', () => {
   const nomes = [...serie('rai_parada_', 6), 'rai_pisca_0', ...serie('rai_preso_', 3), ...serie('rai_acorda_', 4), 'rai_retrato'];
-  assert.deepEqual(Object.keys(rai).sort(), [...nomes].sort());
+  assert.deepEqual(nomes.filter((n) => !rai[n]), []);
   for (const n of nomes) { assert.deepEqual([rai[n][0].length, rai[n].length], n === 'rai_retrato' ? [46, 46] : [76, 76], n); assert.ok(rai[n].flat().includes('r'), `${n}: sem o pano vermelho`); }
   const dourado = (n) => rai[n].flat().filter((c) => c === 'C').length; // só a íris usa esta cor
   assert.ok(dourado('rai_parada_0') && dourado('rai_acorda_2') && dourado('rai_acorda_3'), 'olhos abertos');

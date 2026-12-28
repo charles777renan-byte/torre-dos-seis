@@ -436,9 +436,32 @@ export class ModoTeste {
     if (encosta || this.risco(jogador.x, jogador.y, 0.2) >= 6) this.cena.usarEspecial();
   }
 
+  /** No Circuito Fechado: dá a volta em torno do chefe ou de onde há mais gente, até o fio se cruzar. */
+  circular() {
+    const { jogador, mundo, horda } = this.cena;
+    const alvo = mundo.chefes[0]?.e;
+    if (!this.meio) {
+      const m = alvo && Math.hypot(alvo.x - jogador.x, alvo.y - jogador.y) < 170 ? alvo : horda.maisDenso(jogador.x, jogador.y, 130, 50) ?? jogador;
+      this.meio = m === alvo ? alvo : { x: m.x, y: m.y, raio: 0 };
+    }
+    const raio = 46 + (this.meio.raio ?? 0);
+    const [dx, dy] = [jogador.x - this.meio.x, jogador.y - this.meio.y];
+    const d = Math.hypot(dx, dy) || 1;
+    const puxa = Math.max(-1, Math.min(1, (raio - d) / 22)); // longe do anel, primeiro chega nele
+    const [fx, fy] = [-dy / d + (dx / d) * puxa * 1.4, dx / d + (dy / d) * puxa * 1.4];
+    const m = Math.hypot(fx, fy) || 1;
+    const passo = this.cena.atuais.velocidade / m;
+    // A volta pede coragem: ele só larga o círculo se o próximo passo dá num golpe avisado.
+    if ([0.12, 0.3].some((t) => this.risco(jogador.x + fx * passo * t, jogador.y + fy * passo * t, t) >= 5)) { this.desviar(fx * 3, fy * 3); return; }
+    jogador.dir.x = fx / m;
+    jogador.dir.y = fy / m;
+  }
+
   pilotar(estilo) {
     const { estado, mundo } = this.cena;
     if (this.cena.especial?.dentro) { this.deslizar(); return; }
+    if (this.cena.especial?.emCircuito && estilo !== 'distraido') { this.circular(); return; }
+    this.meio = null;
     if (pronto(estado.despertar) && (mundo.chefes.length || this.cena.horda.vivos.length > 60)) this.cena.despertar();
     const visao = estilo === 'distraido' ? 45 : 90;
     const { jogador, horda, energia } = this.cena;

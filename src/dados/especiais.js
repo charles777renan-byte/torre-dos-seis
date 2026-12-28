@@ -51,6 +51,13 @@ export const ESPECIAIS = {
     duracao: 2.6, minimo: 0.35, topo: 235, arranque: 5, largura: 23, descanso: 0.7, dano: 22, danoPorNivel: 2.1, empurrao: 240,
     estouro: 46, estouroPorNivel: 4.4, raio: 60, porInimigo: 1.3, contaAte: 20, forcaPorInimigo: 0.035, prende: 1.2, invulneravel: 0.5,
   },
+  circuitoFechado: {
+    dono: 'rai', nome: 'Circuito Fechado', icone: 'icone_circuito', classe: 'CircuitoFechado', cor: 0xffe14a, recarga: 20, usos: 1,
+    resumo: 'Por 4 s, você corre mais e deixa um fio de luz. Cruze o fio: tudo dentro da volta leva a descarga.',
+    // passo: de quantos em quantos pixels o fio é anotado. perto e minimo: a que distância ele já se fecha, e quanto fio a volta precisa ter. borda: quem está rente ao fio também leva.
+    duracao: 4, corre: 1.4, passo: 6, perto: 9, minimo: 110, area: 900, borda: 14,
+    dano: 110, danoPorNivel: 11, prende: 0.8, solto: 0.45, largura: 44, invulneravel: 0.4,
+  },
 };
 
 /** As que um herói pode levar, com a própria primeiro. Com "moradores", só as que a Vila já ensina; sem isso, todas. */

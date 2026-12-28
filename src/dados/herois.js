@@ -21,7 +21,13 @@ export const HEROIS = {
     dom: { id: 'abraco', nome: 'Abraço Frio', texto: 'Quem encosta em você fica 55% mais lento por 1,5 s.' },
     fala: 'Dormi dentro da minha própria obra. Que vergonha. Agora o gelo trabalha para mim.',
   },
-  rai: { nome: 'Rai', cor: 0xffe14a, elemento: 'raio', andar: 12 },
+  rai: {
+    nome: 'Rai', titulo: 'Ladino do Trovão', cor: 0xffe14a, elemento: 'raio', magia: 'raio', artigo: 'o', andar: 12,
+    vida: 90, velocidade: 104, esquivas: 1,
+    sobre: 'Consertava máquinas de fliperama. Começa sempre com Raio.',
+    dom: { id: 'embalo', nome: 'Embalo Elétrico', texto: 'A cada 300 px de corrida, o golpe seguinte é crítico.' },
+    fala: 'Eu fui a bateria de um ovo. De um ovo! Bora subir logo, antes que alguém me ligue na tomada outra vez.',
+  },
   yoru: { nome: 'Yoru', cor: 0xb070ff, elemento: 'sombra', andar: 16 },
   akari: { nome: 'Akari', cor: 0xfff2a0, elemento: 'luz', andar: 20 },
 };
@@ -30,6 +36,9 @@ export const HEROI_PADRAO = 'asahi';
 export const NIVEL_DA_FAISCA = 2; // em que nível nasce a primeira fusão de Asahi
 /** O Abraço Frio de Setsu: por quanto tempo quem encosta fica lento e a que distância já conta como encostar. */
 export const ABRACO = { lento: 1.5, folga: 9 };
+
+/** O Embalo Elétrico de Rai: quantos pixels de corrida acendem o próximo golpe. */
+export const EMBALO = 300;
 
 /** Só os que já dá para escolher. */
 export const JOGAVEIS = Object.keys(HEROIS).filter((id) => HEROIS[id].vida);

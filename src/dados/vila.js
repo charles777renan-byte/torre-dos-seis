@@ -105,12 +105,12 @@ export const EXPEDICAO = {
 /** Quantos trajes Lina guarda para cada herói. */
 export const TRAJES_POR_HEROI = 3;
 
-/** Enquanto Rai descansa na loja, ele acorda, conserta o que ninguém pediu e dorme outra vez. É o que cada um conta na primeira vez em que você passa pela casa dele. */
+/** Depois de solto, Rai conserta o que ninguém pediu. É o que cada um conta na primeira vez em que você passa pela casa dele. */
 export const NOVAS_DE_RAI = {
-  kuri: 'Rai acorda, conserta alguma coisa e dorme outra vez. Hoje já foram três, e eu só pedi que descansasse.',
-  berta: 'O rapaz da loja comeu três pratos sem sentar. No quarto prato, dormiu com a colher na mão.',
+  kuri: 'Rai desce da torre, conserta alguma coisa e dorme em pé. Hoje já foram três, e eu só pedi que descansasse.',
+  berta: 'O rapaz do trovão comeu três pratos sem sentar. No quarto prato, dormiu com a colher na mão.',
   otto: 'Rai mexeu no meu fole ontem à noite. Agora ele sopra sozinho. Ainda não sei se agradeço.',
   mirela: 'Rai pediu para ver a Sobrecarga de perto. O cabelo dele já era daquele jeito, eu juro.',
   orin: 'Meu relógio adiantou um minuto. Rai diz que o atrasado era eu.',
-  arquimago: 'O rapaz da loja perguntou onde fica a tomada do observatório. O que é uma tomada?',
+  arquimago: 'O rapaz do trovão perguntou onde fica a tomada do observatório. O que é uma tomada?',
 };

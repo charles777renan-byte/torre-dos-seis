@@ -107,7 +107,7 @@ test('o seletor diz em quem há prêmio, e a aba abre nele', () => {
 
 test('na sala de cada herói, as cinco casas cabem, e o nome e o título não passam por baixo do corpo', () => {
   for (const heroi of JOGAVEIS) {
-    const cena = lista(salvo({ herois: { nagi: 1, setsu: 1 } }), heroi);
+    const cena = lista(salvo({ herois: { nagi: 1, setsu: 1, rai: 1 } }), heroi);
     cena.montar();
     assert.equal(cena.casas.length, 5);
     cena.casas.forEach((q, i) => {

@@ -1,8 +1,11 @@
 import { Poder } from './Poder.js';
+import { CONTRASTE } from '../dados/contraste.js';
 import { INIMIGOS } from '../dados/inimigos.js';
 import { tocar } from '../sistemas/som.js';
 
 const PRATA = 0xb8b4ff;
+
+const { nitida, fundo } = CONTRASTE;
 
 /** Sombra + Tempo: os mortos dos últimos segundos voltam, por pouco tempo, do lado de Asahi. */
 export class ExercitoDeOntem extends Poder {
@@ -14,6 +17,7 @@ export class ExercitoDeOntem extends Poder {
     this.mortos = [];
     this.ultimo = { x: 0, y: 0, quadros: INIMIGOS.slime.sombra, elite: false, sobe: 0 }; // quem caiu por último, para completar as fileiras em um duelo
     this.soldados = Array.from({ length: 26 }, (_, i) => ({ sprite: this.imagem('arte', 'slime_s0', 11.6).setTint(PRATA), vivo: false, x: 0, y: 0, vaga: i }));
+    this.bandeiras = Array.from({ length: 7 }, () => this.imagem('estandarte', 0, nitida).setOrigin(0.27, 0.95));
   }
 
   medidor() { return this.falta > 0 ? this.falta / (this.dados.dura * this.cena.atributos.aliados) : Math.max(0, 1 - this.espera / this.recarga); }
@@ -57,8 +61,9 @@ export class ExercitoDeOntem extends Poder {
       Object.assign(s, { vivo: true, x: m.x, y: m.y, quadros: m.quadros, elite: m.elite, sobe: m.sobe, nasce: 0.4, golpe: Math.random() * 0.4, busca: 0, alvo: null, bote: 0, fase: Math.random() * 6, provoca: 45 });
       s.sprite.setFrame(m.quadros[0]).setScale(m.elite ? 1.5 : 1).setVisible(true);
       cena.aliados.push(s);
+      efeitos.anim('ergue_ontem', 7, s.x, s.y - 28, { duracao: 0.6, camada: fundo, eco: false });
     });
-    efeitos.anim('anel_luz', 6, jogador.x, jogador.y, { escala: 3, duracao: 0.45, camada: 9 });
+    efeitos.anim('portao_ontem', 7, jogador.x, jogador.y + 6, { escala: 1.25, duracao: 1, camada: 4.2, eco: false });
     efeitos.sombras.explode(24, jogador.x, jogador.y);
     efeitos.tremer(2, 240);
     tocar('exercito');
@@ -90,6 +95,7 @@ export class ExercitoDeOntem extends Poder {
     } else if (s.alvo && s.golpe <= 0) {
       s.golpe = dados.ritmo * atributos.recarga;
       s.bote = 0.12;
+      cena.efeitos.anim('corte_ontem', 5, s.alvo.x, s.alvo.y - 4, { angulo: Math.atan2(dy, dx), duracao: 0.22, camada: nitida, eco: false });
       cena.danificar(s.alvo, n.dano * (s.elite ? dados.forcaDoElite : 1) * atributos.dano, 'exercito', s.x, s.y, 60);
     }
   }
@@ -112,8 +118,14 @@ export class ExercitoDeOntem extends Poder {
       if (!s.vivo) continue;
       const sobe = s.nasce > 0 ? s.nasce / 0.4 : 0;
       const salto = s.bote > 0 ? 3 : Math.abs(Math.round(Math.sin(s.fase) * 1.4));
-      s.sprite.setFrame(s.quadros[Math.floor(s.fase * 0.8) % s.quadros.length]).setPosition(Math.round(s.x), Math.round(s.y - 3 - s.sobe - salto + sobe * 10)).setAlpha(acaba ? 0.35 : 0.85 - sobe * 0.6);
+      s.sprite.setFrame(s.quadros[Math.floor(s.fase * 0.8) % s.quadros.length]).setPosition(Math.round(s.x), Math.round(s.y - 3 - s.sobe - salto + sobe * 10)).setAlpha(acaba ? 0.35 : 0.9 - sobe * 0.6);
     }
+    // Um em cada quatro leva a bandeira.
+    this.bandeiras.forEach((b, i) => {
+      const s = this.soldados[i * 4];
+      b.setVisible(Boolean(s?.vivo) && s.nasce <= 0 && !acaba);
+      if (b.visible) b.setFrame(Math.floor(tempo * 7 + i) % 2).setPosition(Math.round(s.sprite.x + (s.sprite.flipX ? 7 : -7)), Math.round(s.y + 3));
+    });
   }
 
   destruir() { this.dispensar(); super.destruir(); }
