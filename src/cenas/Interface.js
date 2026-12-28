@@ -8,6 +8,7 @@ import { EVENTOS } from '../dados/eventos.js';
 import { RELIQUIAS } from '../dados/reliquias.js';
 import { RUPTURAS } from '../dados/rupturas.js';
 import { BIGORNA } from '../dados/bigorna.js';
+import { comForma, desperta, parteDaProva } from '../sistemas/despertas.js';
 import { rupturaDe } from '../sistemas/rupturas.js';
 import { FRENESI } from '../dados/frenesi.js';
 import { AGENDA } from '../dados/chefes.js';
@@ -199,14 +200,18 @@ export class Interface extends Phaser.Scene {
     const total = Math.max(espacosDePoder(estado), ids.length);
     this.espacos.forEach((e, i) => {
       const id = ids[i];
-      const dados = id && dadosDoPoder(id);
+      const dados = id && comForma(estado, id, dadosDoPoder(id));
       const x = X + i * PASSO;
       this.encher(e, 45, dados?.icone, id ? String(estado.poderes[id]) : '');
       if (i >= total) return;
       if (!id) { ret(g, x, 45, 22, 22, PEDRA.junta, 0.6); ret(g, x + 1, 46, 20, 20, PEDRA.funda, 0.6); return; }
       if (this.jogo.mundo.bonus(id) > 1) ret(g, x - 1, 44, 24, 24, PEDRA.ouro);
       vaga(g, x, 45, 22, dados.cor);
+      if (desperta(estado, id)) for (const [cx, cy] of [[0, 0], [19, 0], [0, 19], [19, 19]]) ret(g, x + cx, 45 + cy, 3, 3, PEDRA.brilho); // quinas de luz: a forma acordou
       marcasDaRuptura(g, x, 45, 22, rupturaDe(estado, id));
+      // A prova da fusão enche de baixo para cima, na beira direita da casa.
+      const prova = parteDaProva(estado, id);
+      if (prova > 0) { const alto = Math.max(1, Math.round(20 * prova)); ret(g, x + 21, 45, 4, 22, PEDRA.funda); ret(g, x + 22, 66 - alto, 2, alto, PEDRA.ouro); }
       const m = this.jogo.poderes[id]?.medidor() ?? null;
       if (m === null) return;
       ret(g, x, 68, 22, 4, PEDRA.funda);

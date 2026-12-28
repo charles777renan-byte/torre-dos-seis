@@ -96,7 +96,7 @@ export function pecasDoTreino(escolha, heroi, colecao) {
 export const nivelMaximo = (id) => (FUSOES[id] ? NIVEL_MAX_FUSAO : NIVEL_MAX_PODER);
 
 /** Leva para o estado novo o que a sala lembrava. Sem nada lembrado, uma magia para começar. */
-export function montarTreino(estado, { nivel = 1, poderes, caminhos = {}, tecnicas = {}, tracos = [], emblemas = [], reliquias = [], pactos = [], amuletos = {}, rupturas = {}, lumes = 0, brilhos = 0, comeco = 1 } = {}) {
+export function montarTreino(estado, { nivel = 1, poderes, caminhos = {}, tecnicas = {}, tracos = [], emblemas = [], reliquias = [], pactos = [], amuletos = {}, rupturas = {}, despertas = {}, lumes = 0, brilhos = 0, comeco = 1 } = {}) {
   estado.nivel = nivel;
   estado.poderes = { ...(poderes ?? { [HEROIS[estado.heroi].magia ?? 'fogo']: 1 }) };
   estado.fusoesFeitas = Object.keys(estado.poderes).filter((id) => FUSOES[id]);
@@ -108,7 +108,7 @@ export function montarTreino(estado, { nivel = 1, poderes, caminhos = {}, tecnic
   for (const id of pactos) aceitarPacto(estado, id);
   estado.amuletos = { ...amuletos };
   estado.rupturas = Object.fromEntries(Object.entries(rupturas).filter(([magia]) => estado.poderes[magia]).map(([magia, r]) => [magia, { ...r }]));
-  Object.assign(estado, { creditoDeRuptura: {}, lumes, brilhos, comeco });
+  Object.assign(estado, { creditoDeRuptura: {}, despertas: { ...despertas }, lumes, brilhos, comeco });
 }
 
 /** Lumes que a sala oferece e de quanto em quanto o Brilho anda a cada clique. */
@@ -140,6 +140,7 @@ export function girarMagia(estado, id) {
   if (!novo) {
     delete estado.poderes[id];
     if (estado.rupturas) delete estado.rupturas[id];
+    if (estado.despertas) delete estado.despertas[id];
     // O caminho sai junto, a não ser que alguma fusão ainda herde dele.
     for (const magia of FUSOES[id]?.par ?? [id]) if (!estado.poderes[magia] && !herdeirasDe(estado, magia).length) delete estado.caminhos[magia];
   }
@@ -251,7 +252,7 @@ export class ModoTreino {
     return {
       heroi: estado.heroi, especial: idEspecial, andar: andarDaSala(estado.andar), comeco: this.comeco, nivel: estado.nivel, poderes: { ...estado.poderes }, caminhos: { ...estado.caminhos }, tecnicas: Object.fromEntries(Object.keys(estado.tecnicas).map((id) => [id, nivelDaTecnica(estado, id)])), amuletos: { ...estado.amuletos },
       tracos: Object.keys(estado.tracos), emblemas: Object.keys(estado.emblemas), reliquias: Object.keys(estado.reliquias), pactos: Object.keys(estado.pactos),
-      rupturas: structuredClone(estado.rupturas ?? {}), lumes: estado.lumes ?? 0, brilhos: estado.brilhos ?? 0,
+      rupturas: structuredClone(estado.rupturas ?? {}), despertas: { ...estado.despertas }, lumes: estado.lumes ?? 0, brilhos: estado.brilhos ?? 0,
       vila: { moradores: { ...estado.vila.moradores }, prato: estado.vila.prato }, provacao: estado.provacao,
       ajustes: { ...this.ajustes }, quantos: this.quantos, elite: this.elite, conquistas: this.conquistas, veste: { ...this.veste }, gaveta: this.gaveta, vestiario: this.vestiario,
     };
@@ -325,7 +326,7 @@ export class ModoTreino {
     const tres = [0, 2, 4].map((i) => fusaoDoPar(soltos[i], soltos[i + 1]));
     cena.estado.poderes = Object.fromEntries(tres.map((id) => [id, NIVEL_MAX_FUSAO]));
     cena.estado.fusoesFeitas = tres;
-    Object.assign(cena.estado, { caminhos: {}, rupturas: {}, creditoDeRuptura: {} });
+    Object.assign(cena.estado, { caminhos: {}, rupturas: {}, despertas: {}, creditoDeRuptura: {} });
     this.mudou();
     this.despertar();
     return `${tres.map((id) => FUSOES[id].nome).join(', ')}. Aperte E na luta.`;

@@ -1,3 +1,5 @@
+import { DESPERTAS } from '../dados/despertas.js';
+import { desperta, provaDe } from '../sistemas/despertas.js';
 import { PACTOS } from '../dados/pactos.js';
 import { PODERES, ELEMENTOS } from '../dados/poderes.js';
 import { CAMINHOS, NIVEL_DO_CAMINHO } from '../dados/caminhos.js';
@@ -38,6 +40,7 @@ const LARGURA_DA_ABA = 62;
 /** Como as casas se arrumam numa aba, da mais folgada à mais apertada: [quantas por fileira, lado, passo, altura da fileira, faixa do título]. */
 const ARRUMACOES = [[4, 58, 72, 66, 28], [6, 43, 47, 52, 28], [7, 38, 40, 41, 26]];
 const PE_DA_PAGINA = 342;
+const BOTAO_DA_PAGINA = { fusao: 'Ver fusão', marca: 'Ver marca', forma: 'Ver forma' };
 const MEIO = 479; // centro da página da direita
 const LINHAS_DE_HEROI = 5; // quantos heróis cabem na página; com mais, a lista rola
 const PASSO_DO_HEROI = 54;
@@ -55,7 +58,7 @@ export class Grimorio extends Phaser.Scene {
   /** Com "jogo", a aba das fusões conhece a partida: revela mais e deixa marcar a que você quer seguir. */
   create({ volta, aba = 0, jogo = null, topo = 0, foco = null }) {
     const { width, height } = TELA;
-    this.naMarca = false; // a página da fusão mostra a marca dela no lugar do resumo
+    this.folheia = 0; // na fusão em foco: 0 é ela, 1 a marca que ela deixa, 2 a forma desperta
     gerarSinaisDasMarcas(this);
     this.volta = volta;
     this.jogo = jogo;
@@ -300,12 +303,44 @@ export class Grimorio extends Phaser.Scene {
     else {
       this.pintarEscada(q);
       for (const o of this.botaoDaMarca?.partes ?? []) o.setVisible(q.vista);
-      if (this.naMarca && q.vista) this.paginaDaMarca(q);
+      const paginas = this.paginasDe(q);
+      const agora = paginas[this.folheia % paginas.length];
+      if (this.botaoDaMarca && q.vista) { this.botaoDaMarca.nome = BOTAO_DA_PAGINA[paginas[(this.folheia + 1) % paginas.length]]; this.botaoDaMarca.pintar(false); }
+      if (agora === 'marca') this.paginaDaMarca(q);
+      else if (agora === 'forma') this.paginaDaForma(q);
       else this.paginaDeFusao(q);
     }
   }
 
-  /** No alto da página: vira entre a fusão e a marca que ela deixa. */
+  /** As páginas de uma fusão, na ordem em que o botão as vira. */
+  paginasDe({ id, vista }) { return !vista ? ['fusao'] : DESPERTAS[id] ? ['fusao', 'marca', 'forma'] : ['fusao', 'marca']; }
+
+  /** A prova da fusão e a forma que ela acorda. Antes da primeira vez, o desenho fica apagado. */
+  paginaDaForma({ id }) {
+    const g = this.pagina();
+    const f = FUSOES[id];
+    const d = DESPERTAS[id];
+    const vezes = this.salvo.despertas[id] ?? 0;
+    const { estado } = this;
+    const agora = estado && desperta(estado, id);
+    const acesa = vezes > 0 || agora;
+    this.titulo.setText('Forma desperta');
+    vaga(g, 435, 74, 88, acesa ? PEDRA.ouro : PEDRA.junta, acesa ? fundoDaCor(d.cor) : PEDRA.funda);
+    if (acesa) for (const [x, y] of [[435, 74], [517, 74], [435, 156], [517, 156]]) ret(g, x, y, 6, 6, PEDRA.brilho);
+    const icone = this.add.image(MEIO, 118, 'arte', f.icone).setScale(4);
+    if (!acesa) icone.setTint(PEDRA.junta).setTintMode(Phaser.TintModes.FILL);
+    this.partes.push(icone);
+    this.escrever(168, d.nome, { escala: 2, cor: acesa ? d.cor : PEDRA.fraco });
+    this.escrever(196, d.resumo);
+    ret(g, 344, 254, 270, 1, PEDRA.junta);
+    const y = this.escrever(260, `Prova: ${d.prova.texto}`, { cor: PEDRA.ouro });
+    const prova = estado && provaDe(estado, id);
+    if (prova) { ret(g, 364, y + 5, 230, 6, PEDRA.funda); ret(g, 365, y + 6, (228 * prova.feito) / prova.meta, 4, PEDRA.ouro); }
+    this.escrever(prova ? y + 14 : y + 6, agora ? 'Desperta nesta subida.' : prova ? `Nesta subida: ${prova.conta}.` : 'A prova começa quando a fusão chega ao nível 3 e vale por uma subida.', { cor: agora ? PEDRA.sobe : PEDRA.fraco });
+    if (vezes) this.escrever(326, vezes === 1 ? 'Você já a despertou 1 vez.' : `Você já a despertou ${vezes} vezes.`, { cor: PEDRA.fraco });
+  }
+
+  /** No alto da página: vira entre a fusão, a marca que ela deixa e a forma desperta. */
   porBotaoDaMarca() {
     const b = this.botaoDaMarca = botao(this, 522, 43, 98, { a: 19, tecla: 'E', nome: 'Ver marca' });
     this.add.zone(b.x, b.y, b.l, b.a).setOrigin(0).setInteractive({ useHandCursor: true }).on('pointerover', () => b.pintar(true)).on('pointerout', () => b.pintar(false)).on('pointerdown', () => this.virarPagina());
@@ -315,9 +350,7 @@ export class Grimorio extends Phaser.Scene {
     const q = this.casas?.[this.nav.foco];
     if (this.aba || !q?.vista) return;
     tocar('menu');
-    this.naMarca = !this.naMarca;
-    this.botaoDaMarca.nome = this.naMarca ? 'Ver fusão' : 'Ver marca';
-    this.botaoDaMarca.pintar(false);
+    this.folheia = (this.folheia + 1) % this.paginasDe(q).length;
     this.mostrar(q);
   }
 

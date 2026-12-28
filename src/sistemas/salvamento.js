@@ -1,5 +1,6 @@
 import { PACTOS } from '../dados/pactos.js';
 import { FUSOES } from '../dados/fusoes.js';
+import { DESPERTAS } from '../dados/despertas.js';
 import { CAMINHOS } from '../dados/caminhos.js';
 import { TECNICAS } from '../dados/tecnicas.js';
 import { TRACOS } from '../dados/tracos.js';
@@ -35,7 +36,7 @@ const CENA_DE = { setsu: 'Acolhida', rai: 'AcolhidaDeRai' };
 /** Quem é achado antes de dar para jogar com ele: a cena em que chega à loja de Kuri. Ela tem marca própria (bloco_), porque no dia em que ele puder subir a de resgate ainda não foi vista. */
 const CHEGADA_DE = { rai: 'AcolhidaDeRai' };
 const ANTES_DO_MAPA = ['masmorra', 'floresta']; // os andares que existiam quando os tempos ainda não eram guardados
-const vazio = () => ({ versao: VERSAO, fusoes: {}, tracos: {}, tecnicas: {}, caminhos: {}, especiais: {}, reliquias: {}, emblemas: {}, pactos: {}, dicas: {}, especial: ESPECIAL_PADRAO, colecao: { ...colecaoInicial(), skins: {}, veste: {} }, loja: lojaNova(), conquistas: conquistasNovas(), vida: vidaNova(), modelos: {}, recordes: { tempo: 0, abates: 0, nivel: 0, andar: 0 }, heroi: HEROI_PADRAO, herois: {}, andares: {}, blocos: {}, comeco: 1, pagas: [], vila: vilaNova(), missoes: missoesNovas(), dias: diasNovos() });
+const vazio = () => ({ versao: VERSAO, fusoes: {}, despertas: {}, tracos: {}, tecnicas: {}, caminhos: {}, especiais: {}, reliquias: {}, emblemas: {}, pactos: {}, dicas: {}, especial: ESPECIAL_PADRAO, colecao: { ...colecaoInicial(), skins: {}, veste: {} }, loja: lojaNova(), conquistas: conquistasNovas(), vida: vidaNova(), modelos: {}, recordes: { tempo: 0, abates: 0, nivel: 0, andar: 0 }, heroi: HEROI_PADRAO, herois: {}, andares: {}, blocos: {}, comeco: 1, pagas: [], vila: vilaNova(), missoes: missoesNovas(), dias: diasNovos() });
 
 /** Lê o progresso. Dados ausentes ou estragados viram progresso vazio, sem travar. */
 export function carregar(guarda = globalThis.localStorage) {
@@ -43,7 +44,7 @@ export function carregar(guarda = globalThis.localStorage) {
   try {
     const lido = JSON.parse(guarda.getItem(CHAVE));
     if (lido?.versao !== VERSAO) return limpo;
-    for (const [grupo, tabela] of [['fusoes', FUSOES], ['tracos', TRACOS], ['tecnicas', TECNICAS], ['caminhos', Object.assign({}, ...Object.values(CAMINHOS))], ['especiais', ESPECIAIS], ['reliquias', RELIQUIAS], ['emblemas', EMBLEMAS], ['pactos', PACTOS], ['dicas', { ...DICAS, historia: true, bloco_setsu: true, bloco_rai: true, ...Object.fromEntries(JOGAVEIS.flatMap((id) => [[`resgate_${id}`, true], [`propria_${id}`, true]])) }], ['modelos', MODELOS]]) {
+    for (const [grupo, tabela] of [['fusoes', FUSOES], ['despertas', DESPERTAS], ['tracos', TRACOS], ['tecnicas', TECNICAS], ['caminhos', Object.assign({}, ...Object.values(CAMINHOS))], ['especiais', ESPECIAIS], ['reliquias', RELIQUIAS], ['emblemas', EMBLEMAS], ['pactos', PACTOS], ['dicas', { ...DICAS, historia: true, bloco_setsu: true, bloco_rai: true, ...Object.fromEntries(JOGAVEIS.flatMap((id) => [[`resgate_${id}`, true], [`propria_${id}`, true]])) }], ['modelos', MODELOS]]) {
       for (const id of Object.keys(tabela)) {
         const n = lido[grupo]?.[id];
         if (Number.isInteger(n) && n > 0) limpo[grupo][id] = n;
@@ -91,6 +92,13 @@ export function registrarFusao(id, guarda = globalThis.localStorage) {
   p.fusoes[id] = (p.fusoes[id] ?? 0) + 1;
   guardar(p, guarda);
   return nova;
+}
+
+/** Uma fusão despertou: o Grimório lembra para sempre. */
+export function registrarDesperta(id, guarda = globalThis.localStorage) {
+  const p = carregar(guarda);
+  p.despertas[id] = (p.despertas[id] ?? 0) + 1;
+  guardar(p, guarda);
 }
 
 export function registrarDica(id, guarda = globalThis.localStorage) {

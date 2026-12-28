@@ -42,6 +42,7 @@ export class EnguiasDeRaio extends Poder {
       this.soltar(f.x, f.y, f.a, this.dados.vidaDoFilhote * this.cena.atributos.aliados);
       efeitos.anim('respingo', 5, f.x, f.y, { duracao: 0.25, camada: 13 });
     }
+    if (this.enguias.filter((g) => g.viva && g.vida < 1e6).length >= 8) this.provar(dt);
     for (const g of this.enguias) if (g.viva) this.nadar(g, dt, n, atributos);
   }
 

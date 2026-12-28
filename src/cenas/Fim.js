@@ -1,3 +1,4 @@
+import { comForma } from '../sistemas/despertas.js';
 import { PACTOS } from '../dados/pactos.js';
 import { UNIAO } from '../dados/uniao.js';
 import { FUSOES } from '../dados/fusoes.js';
@@ -159,7 +160,7 @@ export class Fim extends Phaser.Scene {
     const { lista, dePecas } = danoDaPartida(estado, pecas, FONTES);
     if (!lista.length) texto(this, 334, 150, 'Nenhum dano desta vez', { origem: 0.5, cor: PEDRA.fraco });
     lista.forEach(([id, v], i) => {
-      const p = dadosDoPoder(id) ?? OUTRAS_FONTES[id];
+      const p = comForma(estado, id, dadosDoPoder(id) ?? OUTRAS_FONTES[id]);
       const y = 90 + i * 29;
       vaga(this.g, 223, y, 26, p.cor, fundoDaCor(p.cor));
       this.add.image(236, y + 13, 'arte', p.icone);

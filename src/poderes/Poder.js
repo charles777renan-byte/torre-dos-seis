@@ -30,6 +30,9 @@ export class Poder {
     return true;
   }
 
+  /** Anota na prova desta fusão; ver dados/despertas.js. */
+  provar(quanto) { this.cena.provar?.(this.id, quanto); }
+
   /** De 0 a 1: preenche a barrinha sob o ícone. null esconde a barra. */
   medidor() { return null; }
 
@@ -51,8 +54,8 @@ export class Poder {
   /** Um golpe vai acertar Asahi: devolve o dano que ainda passa. */
   amortecer(dano) { return dano; }
 
-  /** Avisado a cada inimigo derrotado, por qualquer poder. */
-  aoAbater(_inimigo) {}
+  /** Avisado a cada inimigo derrotado, por qualquer poder. "fonte" é quem deu o último golpe. */
+  aoAbater(_inimigo, _fonte) {}
 
   /** Avisado a cada golpe que feriu, de qualquer fonte. "dano" é o que saiu mesmo da vida. Repetições não avisam. */
   aoFerir(_inimigo, _dano, _fonte) {}

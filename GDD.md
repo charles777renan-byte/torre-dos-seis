@@ -819,6 +819,10 @@ O golpe é uma onda que sai de você e fere cada inimigo da tela uma vez. Contra
 
 ---
 
+### 6.5 Fusões Despertas *(10 de 45 existem, falta o seu teste)*
+
+Cada fusão no nível 3 ganha uma **prova** própria, ligada ao jeito de jogar dela. Quem cumpre **desperta** a forma final até o fim da subida, com golpe e visual novos. O progresso aparece no quadro da fusão durante a luta, na Pausa e no Grimório. As dez primeiras usam cada elemento duas vezes. As outras 35 vêm em partes de 10, 10 e 15. A lista, as medidas e as escolhas estão em `docs/fusoes-despertas.md`.
+
 ## 7. Diferencial 2: a torre que muda
 
 ### 7.1 Regras

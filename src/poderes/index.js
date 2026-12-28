@@ -1,5 +1,7 @@
 import { dadosDoPoder } from '../sistemas/cartas.js';
 import { prepararFusao } from '../arte/efeitosDeFusaoRefeita.js';
+import { prepararDesperta } from '../arte/efeitosDespertos.js';
+import { FORMAS } from '../despertas/index.js';
 import { DancaDasBrasas } from './DancaDasBrasas.js';
 import { LaminaContida } from './LaminaContida.js';
 import { PassoRelampago } from './PassoRelampago.js';
@@ -82,8 +84,10 @@ export const CLASSES = {
   Devolucao, VentoContrario, VotoDeGelo, AdagasFarol, Devorar, ArsenalCeleste,
 };
 
-export function criarPoder(cena, id) {
+/** "acordada": na forma desperta, que tem a própria classe. */
+export function criarPoder(cena, id, acordada = false) {
   const dados = dadosDoPoder(id);
   prepararFusao(cena, id);
-  return new CLASSES[dados.classe](cena, dados, id);
+  if (acordada) prepararDesperta(cena, id);
+  return Object.assign(new (acordada ? FORMAS[id] : CLASSES[dados.classe])(cena, dados, id), { id, acordada });
 }

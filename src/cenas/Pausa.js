@@ -1,3 +1,4 @@
+import { comForma, desperta, provaDe } from '../sistemas/despertas.js';
 import { PACTOS, LIMITE_DE_PACTOS } from '../dados/pactos.js';
 import { UNIAO } from '../dados/uniao.js';
 import { AMULETOS, NIVEL_MAX_AMULETO } from '../dados/amuletos.js';
@@ -115,17 +116,18 @@ export class Pausa extends Phaser.Scene {
       const y = 57 + i * passo;
       const [id, nivel] = lista[i] ?? [];
       if (!id) { vaga(this.g, 20, y + (passo - 18) / 2, 17, PEDRA.junta); texto(this, 42, y + passo / 2 - 7, 'Espaço livre', { cor: PEDRA.pedra }); continue; }
-      const d = dadosDoPoder(id);
+      const d = comForma(estado, id, dadosDoPoder(id));
+      const prova = provaDe(estado, id);
       const c = caminhoDe(estado, id);
       const rupturas = rupturasDe(estado, id);
-      this.linha(y, { d, nivel, maximo: FUSOES[id] ? NIVEL_MAX_FUSAO : NIVEL_MAX_PODER, rupturas, parte: parte(id), maior, nome: `${d.nome}, nível ${nivel}${c ? `. Caminho: ${c.nome}` : ''}${rupturas.length ? `. Rompeu com ${nomesDasRupturas(estado, id)}` : ''}`, sobre: comRupturas(`${c?.texto ?? d.resumo} ${valoresAtuais(id, nivel, c)}. ${c ? `Na fusão: ${HERANCAS[estado.caminhos[id]].curto}.` : textoDasHerancas(estado, id)}`, rupturas) });
+      this.linha(y, { d, nivel, maximo: FUSOES[id] ? NIVEL_MAX_FUSAO : NIVEL_MAX_PODER, rupturas, parte: parte(id), maior, prova: prova && prova.feito / prova.meta, nome: `${d.nome}, ${desperta(estado, id) ? `${FUSOES[id].nome} desperta` : `nível ${nivel}`}${prova ? `. Prova: ${prova.conta} ${prova.curto}` : ''}${c ? `. Caminho: ${c.nome}` : ''}${rupturas.length ? `. Rompeu com ${nomesDasRupturas(estado, id)}` : ''}`, sobre: comRupturas(prova ? `Para despertar: ${prova.texto} ${d.resumo}` : desperta(estado, id) ? `${d.resumo} ${textoDasHerancas(estado, id)}` : `${c?.texto ?? d.resumo} ${valoresAtuais(id, nivel, c)}. ${c ? `Na fusão: ${HERANCAS[estado.caminhos[id]].curto}.` : textoDasHerancas(estado, id)}`, rupturas) });
     }
     this.golpe(57 + casas * passo, parte, maior);
     this.fimDasMagias = 57 + (casas + 1) * passo;
   }
 
   /** Uma magia ou o golpe: nome, níveis, cristais das Rupturas e, no fundo, o medidor de dano. A que mais fere enche a linha. */
-  linha(y, { d, nivel, maximo, rupturas = [], parte, maior, nome, sobre }) {
+  linha(y, { d, nivel, maximo, rupturas = [], prova = null, parte, maior, nome, sobre }) {
     const a = this.passo - 1;
     const justa = this.passo < 20; // com quatro magias ou mais, os cristais vão para o lado do nome
     this.item(16, y, LARGO, a, { nome, sobre, dentro: 4 }, (g, foco) => {
@@ -133,6 +135,7 @@ export class Pausa extends Phaser.Scene {
       ret(g, 16, y, Math.max(2, (LARGO * parte) / maior), a, d.cor, foco ? 0.36 : 0.24);
       ret(g, 16, y, 2, a, d.cor);
       const fim = trilha(g, 42, y + a - (justa ? 4 : 6), nivel, maximo, justa ? 3 : 4);
+      if (prova !== null) { ret(g, 16, y + a - 1, LARGO, 1, PEDRA.funda); ret(g, 16, y + a - 1, Math.max(1, LARGO * prova), 1, PEDRA.ouro); }
       const [r, outra] = rupturas;
       if (outra) { duasFileiras(g, 218, y + Math.floor((a - 13) / 2), rupturas); return; }
       for (let k = 0; k < (r?.nivel ?? 0); k++) cristal(g, justa ? 218 - (r.nivel - k) * 6 : fim + k * 6, justa ? y + a / 2 - 3 : y + a - 8, RUPTURAS[r.id].cor);

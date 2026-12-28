@@ -1,3 +1,5 @@
+import { DESPERTAS } from '../dados/despertas.js';
+import { comForma, desperta, despertarNaSala } from '../sistemas/despertas.js';
 import { larguraDe } from '../arte/fonte.js';
 import { PACTOS, LIMITE_DE_PACTOS } from '../dados/pactos.js';
 import { HEROIS, JOGAVEIS } from '../dados/herois.js';
@@ -244,7 +246,9 @@ export class Treino extends Phaser.Scene {
     const casa = (tabela, id, x, y, l, a, escala) => {
       const nivel = estado.poderes[id] ?? 0;
       const maximo = nivelMaximo(id);
-      const d = tabela[id];
+      const d = comForma(estado, id, tabela[id]);
+      const acordou = desperta(estado, id);
+      const acorda = nivel === maximo && !acordou && DESPERTAS[id]; // o próximo clique
       const segue = caminhoDe(estado, id);
       if (prontas.includes(id)) {
         this.casa(x, y, l, a, { ...d, cor: PEDRA.ouro }, { ligada: true, escala, titulo: `${d.nome}: pronta para fundir`, sobre: `${d.resumo} Clique para unir as duas magias.`, acao: () => this.fundir(id) });
@@ -253,8 +257,9 @@ export class Treino extends Phaser.Scene {
       const ruptura = nivel ? rupturaDe(estado, id) : null;
       const rompeu = ruptura && nomesDasRupturas(estado, id);
       this.casa(x, y, l, a, d, {
-        ligada: nivel > 0, nivel, maximo, escala, ruptura, titulo: `${d.nome}: ${nivel ? `nível ${nivel} de ${maximo}${segue ? `, caminho ${segue.nome}` : ''}${rompeu ? `. Rompeu com ${rompeu}` : ''}` : 'fora'}`, sobre: nivel && FUSOES[id] && curtoDasHerancas(estado, id) ? `${d.resumo} ${curtoDasHerancas(estado, id)}` : `${segue?.texto ?? d.resumo} ${valoresAtuais(id, Math.max(1, nivel), segue)}.`,
+        ligada: nivel > 0, nivel, maximo, escala, ruptura, titulo: `${d.nome}: ${acordou ? `${FUSOES[id].nome} desperta` : nivel ? `nível ${nivel} de ${maximo}${acorda ? ', o próximo clique desperta' : ''}${segue ? `, caminho ${segue.nome}` : ''}${rompeu ? `. Rompeu com ${rompeu}` : ''}` : 'fora'}`, sobre: acordou ? d.resumo : nivel && FUSOES[id] && curtoDasHerancas(estado, id) ? `${d.resumo} ${curtoDasHerancas(estado, id)}` : `${segue?.texto ?? d.resumo} ${valoresAtuais(id, Math.max(1, nivel), segue)}.`,
         acao: () => {
+          if (despertarNaSala(estado, id)) { treino.mudou(); return `${d.nome} despertou: ${DESPERTAS[id].nome}.`; }
           const novo = girarMagia(estado, id);
           treino.mudou();
           return novo === null ? `Já são ${MAGIAS_NO_TREINO} magias. Tire uma antes.` : novo ? `${d.nome} no nível ${novo}.` : `${d.nome} saiu.`;
@@ -262,7 +267,7 @@ export class Treino extends Phaser.Scene {
       });
     };
     this.rotulo(24, 47, 'Magias');
-    texto(this, 616, 47, 'Cada clique sobe um nível. No máximo, o próximo tira.', { origem: 1, cor: PEDRA.fraco });
+    texto(this, 616, 47, 'Cada clique sobe um nível. Dez fusões despertam depois do máximo.', { origem: 1, cor: PEDRA.fraco });
     ELEMENTOS.forEach((id, i) => casa(PODERES, id, 24 + i * 60, 62, 52, 46, 2));
     // Embaixo de cada magia, os dois caminhos dela.
     ELEMENTOS.forEach((magia, i) => Object.entries(CAMINHOS[magia]).forEach(([id, c], k) => {
@@ -284,7 +289,7 @@ export class Treino extends Phaser.Scene {
     const ids = Object.keys(estado.poderes);
     this.bloco(24, 270, 114, 'Tudo no máximo', 'Sobe ao máximo as magias que estão com você.', () => { for (const id of ids) estado.poderes[id] = nivelMaximo(id); treino.mudou(); return ids.length ? 'Suas magias estão no máximo.' : 'Escolha uma magia antes.'; });
     this.bloco(144, 270, 114, 'Tudo no nível 1', 'Volta ao começo as magias que estão com você.', () => { for (const id of ids) estado.poderes[id] = 1; treino.mudou(); return 'Suas magias estão no nível 1.'; });
-    this.bloco(264, 270, 114, 'Tirar todas', 'Ficam só o golpe e as técnicas.', () => { estado.poderes = {}; estado.fusoesFeitas = []; estado.caminhos = {}; estado.rupturas = {}; treino.mudou(); return 'Sem magias: ficaram o golpe e as técnicas.'; });
+    this.bloco(264, 270, 114, 'Tirar todas', 'Ficam só o golpe e as técnicas.', () => { estado.poderes = {}; estado.fusoesFeitas = []; estado.caminhos = {}; estado.rupturas = {}; estado.despertas = {}; treino.mudou(); return 'Sem magias: ficaram o golpe e as técnicas.'; });
     this.bloco(384, 270, 114, 'União dos Seis', 'Troca suas magias por três fusões de seis elementos sorteados e enche o Despertar. Cada clique sorteia outros.', () => treino.seisElementos());
     this.bloco(504, 270, 113, 'Fundir', prontas.length ? `${prontas.map((id) => FUSOES[id].nome).slice(0, 4).join(', ')}: ${prontas.length > 1 ? 'prontas. Vai a primeira; clique no ícone dourado para escolher.' : 'pronta.'} Na luta, a tecla F faz o mesmo.` : 'Leve duas magias ao nível máximo: qualquer par se funde. Na luta, a tecla F faz o mesmo.', () => this.fundir(), { tom: prontas.length ? 'ouro' : 'apagado' });
   }

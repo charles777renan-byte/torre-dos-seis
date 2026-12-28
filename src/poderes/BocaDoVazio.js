@@ -47,6 +47,7 @@ export class BocaDoVazio extends Poder {
 
   implodir(n, atributos) {
     const { cena, dados } = this;
+    this.provar(this.mortos);
     const forca = 1 + this.mortos * dados.porMorto;
     const raio = this.raio * (0.85 + 0.25 * (this.mortos / dados.limiteDeMortos));
     this.espera = dados.recarga * atributos.recarga;
