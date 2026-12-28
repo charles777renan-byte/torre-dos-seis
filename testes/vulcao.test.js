@@ -360,6 +360,33 @@ test('ponte: de quase todo lugar ela acha outra ilha, e quem atravessa andando n
   assert.ok(achou >= N * 0.85, `achou ${achou} de ${N}`);
 });
 
+test('ponte: ir ver o caminho com o chão seco e voltar não gasta as primeiras lajes', () => {
+  let foram = 0;
+  for (let k = 0; k < 30; k++) {
+    const c = partida({ lava: 'vulcao' });
+    emAlgumLugar(c);
+    if (c.momentos.ponte({}) !== true) continue;
+    foram++;
+    const { via } = c.momentos.doVulcao;
+    const { mare, jogador } = c;
+    const v = HEROIS[k % 3];
+    const anda = (lado) => Object.assign(jogador, { vx: via.ux * v * lado, vy: via.uy * v * lado });
+    Object.assign(jogador, { x: via.x, y: via.y - PES });
+    jogador.feridas.length = 0;
+    // Mais de 74 px adiante, a distância em que ela começa a afundar atrás de você. Depois, de volta à margem.
+    const ida = (90 + Math.random() * 30) / v;
+    anda(1); c.passar(ida);
+    anda(-1); c.passar(ida);
+    anda(0);
+    c.passar(9, () => mare.fase !== 'cheia');
+    c.passar(0.5 + Math.random());
+    anda(1);
+    c.passar(via.longe / v + 0.3, () => assert.ok(!mare.emLava(jogador.x, jogador.y + PES), 'a laje já tinha afundado'));
+    assert.equal(jogador.feridas.length, 0);
+  }
+  assert.ok(foram > 20);
+});
+
 test('ponte: quem para no meio, ou volta, nunca fica preso', () => {
   for (let k = 0; k < 24; k++) {
     const c = partida({ lava: 'vulcao' });
