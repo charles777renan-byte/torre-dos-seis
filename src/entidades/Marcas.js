@@ -179,7 +179,12 @@ export class Marcas {
     if (e.estreia || e.suspenso || e.debaixo || this.vagas.comeco < 1 || this.longe(e)) { e.marcaPronta = this.agora + 0.6 + Math.random() * 0.6; return; }
     this.vagas.comeco--;
     this.contas.comeco++;
+    // Outra fusão pode ter marcado "e" enquanto esta esperava na fila: a memória já é da outra, e cada ficha só entende a sua.
+    const alheia = e.marca !== id;
+    const memoria = e.marcaMem;
+    if (alheia) e.marcaMem = null;
     this.agir({ id, base }, () => FICHAS[id][tipoDoInimigo(e.tipo)].marca(this, e));
+    if (alheia) e.marcaMem = memoria;
   }
 
   longe(p) { const { jogador } = this.cena; return Math.abs(p.x - jogador.x) > 350 || Math.abs(p.y - jogador.y) > 215; }
