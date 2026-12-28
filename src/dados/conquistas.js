@@ -122,6 +122,11 @@ export const GRUPOS = {
     setsuNeve: { heroi: 'setsu', nome: 'Primeira Neve', texto: 'Vença as Geleiras com Setsu e o conjunto dela completo.', icone: 'peca_quebraGelo', premio: { skin: 'setsu' }, ...com('setsu', (e) => e.equipamento.conjunto?.tres, 'geleiras') },
     setsuGelo: { heroi: 'setsu', nome: 'Coração de inverno', texto: 'Vença as Geleiras com Setsu e 3 fusões de Gelo.', icone: 'icone_gelo', premio: { skin: 'setsu' }, ...com('setsu', (e) => comMagia(e, 'gelo') >= 3, 'geleiras') },
     setsuFirme: { heroi: 'setsu', nome: 'Passo de montanha', texto: 'Vença as Geleiras com Setsu, esquivando no máximo 20 vezes.', icone: 'peca_bolaDeNeve', premio: { skin: 'setsu' }, ...com('setsu', (e) => e.conta.esquivas <= 20, 'geleiras') },
+    raiGolpe: { heroi: 'rai', nome: 'Mão leve', texto: 'Abata 5.000 inimigos com o Par de Faíscas, somando tudo.', icone: 'icone_golpeRai', premio: 100, total: 5000, sempre: doGolpe('rai') },
+    raiVolta: { heroi: 'rai', nome: 'Volta completa', texto: 'Derrube 25 inimigos com um só Circuito Fechado.', icone: 'icone_circuito', premio: 100, total: 25, subida: deUmaVez('rai') },
+    raiLinha: { heroi: 'rai', nome: 'Linha Viva', texto: 'Vença a Forja com Rai e o conjunto dele completo.', icone: 'peca_paraRaios', premio: { skin: 'rai' }, ...com('rai', (e) => e.equipamento.conjunto?.tres, 'forja') },
+    raiTensao: { heroi: 'rai', nome: 'Alta tensão', texto: 'Vença a Forja com Rai e 3 fusões de Raio.', icone: 'icone_raio', premio: { skin: 'rai' }, ...com('rai', (e) => comMagia(e, 'raio') >= 3, 'forja') },
+    raiParar: { heroi: 'rai', nome: 'Sem parar', texto: 'Vença a Forja com Rai sem ficar parado mais de 60 s ao todo.', icone: 'peca_cobre', premio: { skin: 'rai' }, ...com('rai', (e) => e.conta.parado <= 60, 'forja') },
   } },
 };
 

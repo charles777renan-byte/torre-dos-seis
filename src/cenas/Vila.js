@@ -4,7 +4,6 @@ import { RELIQUIAS } from '../dados/reliquias.js';
 import { MORADORES, NOVAS_DE_RAI, PRATOS, PRONTOS, TRAJES_POR_HEROI } from '../dados/vila.js';
 import { HEROIS, HEROI_PADRAO, JOGAVEIS } from '../dados/herois.js';
 import { achados, casaNoPonto, chama, estadoDaCasa, podeReabrir, quantosMoram, reabrir, SINAL, sinalDaCasa, trajesDe } from '../sistemas/vila.js';
-import { descansa } from '../sistemas/mapa.js';
 import { opcoes } from '../sistemas/opcoes.js';
 import { estaoFora, voltaram } from '../sistemas/expedicoes.js';
 import { escolhida } from '../sistemas/provacoes.js';
@@ -57,7 +56,7 @@ export class Vila extends Phaser.Scene {
     this.rua.add(this.fundo);
     this.kuri = this.add.image(loteDe('kuri').x - 14, RUA - 1, 'arte', 'kuri_parada_0').setOrigin(0.5, 0.62).setCrop(0, 0, 76, 31); // só o que aparece no balcão
     this.rua.add(this.kuri);
-    this.letreiro = descansa(this.p, 'rai') ? this.add.graphics() : null; // as lâmpadas que Rai ligou na caixa registradora
+    this.letreiro = this.p.herois.rai ? this.add.graphics() : null; // as lâmpadas que Rai ligou na caixa registradora
     if (this.letreiro) this.rua.add(this.letreiro);
     for (const id of Object.keys(this.p.vila.moradores)) this.receber(id);
     // Quem já saiu da torre e não vai subir agora espera perto do portão.
@@ -226,10 +225,10 @@ export class Vila extends Phaser.Scene {
     }
   }
 
-  /** O que a casa em foco conta de Rai enquanto ele descansa na loja: uma vez por visita. */
+  /** O que a casa em foco conta de Rai depois que ele foi solto: uma vez por visita. */
   novidade() {
     const { id } = this.lote;
-    const conta = NOVAS_DE_RAI[id] && !this.ouvidas.includes(id) && descansa(this.p, 'rai') && (id === 'kuri' || this.p.vila.moradores[id]);
+    const conta = NOVAS_DE_RAI[id] && !this.ouvidas.includes(id) && this.p.herois.rai && (id === 'kuri' || this.p.vila.moradores[id]);
     if (!conta) return '';
     this.ouvidas.push(id);
     return NOVAS_DE_RAI[id];

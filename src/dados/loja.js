@@ -36,7 +36,7 @@ export const FALAS = {
   primeira: 'Oi! Eu sou Kuri. Junto o que a torre deixa cair e vendo para quem sobe. Depois de cada subida, chegam peças novas.',
   novas: ['Que bom ver você de pé! Chegou coisa nova.', 'Voltou! Enquanto você subia, juntei tudo isto.', 'Vitrine nova! Pode olhar à vontade.'],
   oi: ['Entra, entra! Tudo aqui veio lá de cima.', 'A torre deixa cair, eu junto. É um bom acordo.', 'Ainda são as mesmas de antes. Depois da sua próxima subida, chegam outras.'],
-  comRai: ['Fale baixo, Rai pegou no sono agora. A caixa registradora, não.', 'O troco sai certo desde que Rai mexeu na caixa. A musiquinha é por conta dela.', 'Rai ainda está recarregando. Pode olhar à vontade!'], // enquanto ele descansa ali
+  comRai: ['Rai passou aqui e consertou a balança. Ela não estava quebrada.', 'O troco sai certo desde que Rai mexeu na caixa. A musiquinha é por conta dela.', 'Se a caixa pedir uma ficha, aperte o botão verde. Foi ideia de Rai.'], // depois que ele foi solto, junto com as de sempre
   ensaio: 'Aqui é de mentira, então gaste à vontade! Nada disso fica no seu progresso.',
   melhorias: 'Estas saem da minha oficina. Você compra uma vez, e elas valem para sempre.',
   raridade: ['Simples, mas segura o tranco.', 'Um tiquinho melhor que o de sempre.', 'Achei esta atrás de uma parede falsa.', 'Ela zumbe de noite. Acho que quer companhia.', 'Quase fiquei com ela para mim.', 'Não pergunte como consegui. Nem eu sei direito.'],

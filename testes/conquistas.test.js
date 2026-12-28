@@ -29,16 +29,16 @@ const todas = Object.values(CONQUISTAS);
 const UMA = Object.keys(FUSOES)[0];
 
 const QUANTAS = { torre: 6, guardioes: ANDARES.length, vila: 3, herois: 5 * JOGAVEIS.length };
-test('são 76 conquistas: uma por guardião, dez por grupo, seis da torre, três da Vila e cinco por herói, cada uma com nome, pedido e prêmio próprios', () => {
-  assert.equal(todas.length, 76);
+test('são 81 conquistas: uma por guardião, dez por grupo, seis da torre, três da Vila e cinco por herói, cada uma com nome, pedido e prêmio próprios', () => {
+  assert.equal(todas.length, 81);
   for (const [id, g] of Object.entries(GRUPOS)) assert.equal(Object.keys(g.lista).length, QUANTAS[id] ?? 10, id);
   // Cada guardião da torre tem a sua casa, na ordem da subida, e o prêmio cresce com a altura.
   assert.deepEqual(Object.keys(GRUPOS.guardioes.lista), ANDARES.map((a) => a.chefe));
   assert.deepEqual(Object.values(GRUPOS.guardioes.lista).map((c) => c.premio), ANDARES.map((_, i) => 25 * (i + 1)));
   for (const [id, g] of Object.entries(GRUPOS)) if (id !== 'guardioes') assert.ok(Object.values(g.lista).filter((c) => !c.heroi).length <= 10, g.nome);
   for (const h of JOGAVEIS) assert.equal(todas.filter((c) => c.heroi === h).length, 5, h);
-  assert.equal(new Set(todas.map((c) => c.nome)).size, 76);
-  assert.equal(new Set(todas.map((c) => c.texto)).size, 76);
+  assert.equal(new Set(todas.map((c) => c.nome)).size, 81);
+  assert.equal(new Set(todas.map((c) => c.texto)).size, 81);
   for (const c of todas) assert.ok(c.premio.skin ? HEROIS[c.premio.skin] : (c.premio % 25 === 0 && c.premio <= 500), c.id);
   // Três skins por herói. As moedas pagam boa parte da loja, não ela inteira.
   for (const h of JOGAVEIS) assert.equal(todas.filter((c) => c.premio.skin === h).length, 3, h);
@@ -71,7 +71,7 @@ test('ninguém começa com conquista feita, e todas dá para fazer', () => {
   // Em caso extremo, cada uma sai de algum lugar: nenhum id errado, nenhum limite impossível.
   const p = carregar(caixa());
   Object.assign(p, { fusoes: cheio(FUSOES), tecnicas: cheio(TECNICAS), reliquias: cheio(RELIQUIAS), andares: Object.fromEntries(ANDARES.map((a) => [a.id, 300])), blocos: { ruinas: 1200 }, recordes: { tempo: 3000, abates: 25000, nivel: 80, andar: 8 }, herois: { nagi: 1 } });
-  Object.assign(p.vida, { abates: 300000, chefes: 60, forjas: 1, compras: 5, vitorias: { asahi: 8, nagi: 7 }, golpes: { asahi: 5000, nagi: 5000, setsu: 5000 } });
+  Object.assign(p.vida, { abates: 300000, chefes: 60, forjas: 1, compras: 5, vitorias: { asahi: 8, nagi: 7 }, golpes: { asahi: 5000, nagi: 5000, setsu: 5000, rai: 5000 } });
   p.modelos = cheio(MODELOS, 4);
   Object.assign(p.modelos, { forja: 6, tear: 5, ...Object.fromEntries(Object.entries(MODELOS).filter(([, m]) => m.fixa).map(([id, m]) => [id, m.fixa + 1])) });
   p.colecao.pecas[0].nivel = 10;
@@ -90,6 +90,8 @@ test('ninguém começa com conquista feita, e todas dá para fazer', () => {
   for (const e of subidas) conferir(p, e, true);
   const gelo = Object.keys(FUSOES).filter((id) => FUSOES[id].par.includes('gelo')).slice(0, 3);
   conferir(p, partida({ ...base, heroi: 'setsu', andar: 8, vencidos: 8, poderes: Object.fromEntries(gelo.map((id) => [id, 3])) }, { melhorUso: 20, esquivas: 20 }), 'geleiras');
+  const raio = Object.keys(FUSOES).filter((id) => FUSOES[id].par.includes('raio')).slice(0, 3);
+  conferir(p, partida({ ...base, heroi: 'rai', andar: 12, vencidos: 12, poderes: Object.fromEntries(raio.map((id) => [id, 3])) }, { melhorUso: 25, parado: 60 }), 'forja');
   assert.deepEqual(Object.keys(CONQUISTAS).filter((id) => !p.conquistas.feitas[id]), []);
 });
 
@@ -154,7 +156,7 @@ test('subida guardada antes das conquistas não ganha o que ninguém contou', ()
   assert.deepEqual([carregar(g).vida.chefes, carregar(g).vida.vitorias], [4, { asahi: 1 }]);
   // Uma conta guardada pela metade ganha o que faltar.
   const meia = voltarEstado({ estado: { ...JSON.parse(JSON.stringify(e)), conta: { golpes: 3 } }, pecas: [], melhorias: {} });
-  assert.deepEqual(meia.conta, { ...contaNova(), golpes: 3 });
+  assert.deepEqual(meia.conta, { ...contaNova(), parado: 9999, golpes: 3 });
 });
 
 test('a melhor marca de uma subida só fica guardada para a barra', () => {

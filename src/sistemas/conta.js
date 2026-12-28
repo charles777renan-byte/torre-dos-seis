@@ -22,13 +22,14 @@ export const contaNova = () => ({
   baus: 0, fontes: 0, // Baús Selados abertos e Fontes escolhidas na escadaria
   vestidas: 0, // peças com que a subida começou
   fusaoAos: 0, // segundos de subida na primeira fusão
+  parado: 0, // segundos sem se mover, ao todo
 });
 
 /**
  * Uma subida guardada antes de existir a conta: o que ninguém contou não pode virar "não fez".
  * "antes" são os guardiões e a vitória que ela já tinha: as somas da vida inteira começaram com eles dentro.
  */
-export const contaPerdida = (estado, pecas = []) => ({ ...contaNova(), antes: { chefes: estado?.chefes ?? 0, venceu: fezAsRuinas(estado) }, golpes: 999, golpesNoAndar: 999, esquivas: 999, esquivasNoAndar: 999, especiais: 999, fontes: 999, fusaoAos: 9999, vestidas: pecas.length || 3 });
+export const contaPerdida = (estado, pecas = []) => ({ ...contaNova(), antes: { chefes: estado?.chefes ?? 0, venceu: fezAsRuinas(estado) }, golpes: 999, golpesNoAndar: 999, esquivas: 999, esquivasNoAndar: 999, especiais: 999, fontes: 999, fusaoAos: 9999, parado: 9999, vestidas: pecas.length || 3 });
 
 /** Guardiões que esta subida ainda tem para somar, e se ela traz uma vitória nas Ruínas. */
 export const guardioesDe = (e) => Math.max(0, (e?.chefes ?? 0) - (e?.conta?.antes?.chefes ?? 0));

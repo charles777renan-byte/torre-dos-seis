@@ -409,6 +409,20 @@ PPPPUPPPPP
     t.g(1, 10, 'w...wi...i....\n.w.iwwwwwwwwi.\n..iwIi.wI.iwIw\n.i.I..iw..I..i\nw..I.w..I..w..');
     t.p(4, 8, 'w'); t.p(2, 8, 'i'); t.p(5, 9, 'I'); t.p(14, 9, 'w');
   },
+  icone_golpeRai: (t) => { // duas adagas cruzadas e a faísca onde elas se tocam
+    for (const s of [0, 1]) {
+      const em = (x) => (s ? 15 - x : x);
+      t.l(em(3), 12, em(12), 3, 'w'); t.l(em(4), 12, em(13), 3, 'x'); t.l(em(3), 11, em(11), 3, 'φ'); t.p(em(13), 2, 'Q'); t.p(em(14), 1, 'Q');
+      t.l(em(2), 10, em(5), 13, 'y'); t.l(em(1), 14, em(3), 12, 'д'); t.p(em(0), 15, 'ж');
+    }
+    t.d(7.5, 7.5, 1.7, 'w');
+    for (const [x, y] of [[7, 3], [8, 4], [7, 11], [8, 12], [3, 7], [12, 8]]) t.p(x, y, 'Q');
+  },
+  icone_circuito: (t) => { // ele corre e o fio se fecha atrás dele
+    t.pintar((x, y) => { const u = (x - 7.5) / 7; const v = (y - 8.5) / 5.6; const d = Math.hypot(u, v); return d > 1.06 || d < 0.72 ? null : d > 0.98 ? 'C' : d > 0.86 ? 'Q' : 'x'; });
+    t.g(5, 5, '..wQ.\n.wQ..\nwwwQ.\n..wQ.\n.wQ..\n.Q...');
+    t.d(12.5, 3.5, 2.5, 'K'); t.d(12.5, 3.5, 1.6, 'w'); t.p(12, 3, 'x'); t.p(15, 1, 'Q'); t.p(9, 1, 'Q'); t.p(15, 7, 'x');
+  },
   icone_cargaChamas: (t) => {
     t.pintar((x, y) => {
       const u = (15 - x) / 15; const d = Math.abs(y - 7.5);

@@ -1,13 +1,12 @@
 // Rai, o Ladino do Trovão. O mesmo esqueleto de Asahi (heroi.js), capa curta de viajante, cachecol fino e duas adagas curvas.
-// Aqui estão só os quadros do resgate. Correr, lutar e a forma desperta esperam a parte 3: os esboços estão em docs/propostas/forja/arte/rai_a.js.
 //
 // QUADROS (76 x 76). O chão fica 15 abaixo do meio do quadro em todos: dá para trocar um pelo outro sem mexer na posição.
-//   rai_parada_0..5   de pé, com as adagas (ciclo)          rai_pisca_0
+//   as mesmas poses de todos os heróis (POSES), na forma comum e na desperta ("_d")
 //   rai_preso_0..2    suspenso, de olhos fechados, com a luz dele saindo pelas voltas de cobre (ciclo). Os cabos compridos são da cena: PRESAS_DE_RAI diz onde eles chegam
 //   rai_acorda_0..3   cai de joelhos, leva a mão à cabeça, abre um olho e se põe de pé com uma faísca na mão. Toca UMA vez
 //   rai_retrato       cabeça e ombros, grandes (46 x 46)
 import { Tela, capsula, elipse, poligono, ponta, linhas, sombrear, TAU } from './boneco.js';
-import { MEIO, CHAO, ciclo, corrente, posar } from './heroi.js';
+import { MEIO, CHAO, ciclo, corrente, posar, quadrosDoHeroi } from './heroi.js';
 
 const CABELO = 'vuЦX'; // brilho, claro, base, sombra
 const CAPA = 'υωX'; const FORRO = 'հձղ'; const COURO = 'джл';
@@ -16,7 +15,7 @@ const CAPA = 'υωX'; const FORRO = 'հձղ'; const COURO = 'джл';
  * Mecha de cabelo: uma lâmina que nasce em "a", passa perto de "b" e termina em bico em "c".
  * "luz": trecho [de, até] do comprimento em que o brilho atravessa a mecha.
  */
-function mecha(t, [a, b, c], r, rampa = CABELO, { tinta = rampa[3], luz = [0.22, 0.42] } = {}) {
+export function mecha(t, [a, b, c], r, rampa = CABELO, { tinta = rampa[3], luz = [0.22, 0.42] } = {}) {
   const N = 22;
   const l = Array.from({ length: N + 1 }, (_, i) => { const k = i / N; const u = 1 - k; return [u * u * a[0] + 2 * u * k * b[0] + k * k * c[0], u * u * a[1] + 2 * u * k * b[1] + k * k * c[1], Math.max(0.42, r * (1 - k ** 1.7)), k]; });
   const m = r + 1;
@@ -31,7 +30,7 @@ function mecha(t, [a, b, c], r, rampa = CABELO, { tinta = rampa[3], luz = [0.22,
 }
 
 /** O rosto, sem cabelo: queixo fino, olhos dourados e meio sorriso de canto. */
-const ROSTO = linhas(`
+export const ROSTO = linhas(`
 sssssssss
 sssssssss
 sЦЦssssss
@@ -45,15 +44,15 @@ SssssssSS
 ..SkkwS..
 ...SSS...
 `);
-const trocar = (m, de, novas) => m.map((l, y) => novas[y - de] ?? l);
-const DORMINDO = trocar(ROSTO, 5, ['sssssssss', 'sssssssss', 'SEEEssEES']);
-const DOENDO = trocar(DORMINDO, 9, ['.Ssskkss.', '..SsskS..']);
+export const trocar = (m, de, novas) => m.map((l, y) => novas[y - de] ?? l);
+export const DORMINDO = trocar(ROSTO, 5, ['sssssssss', 'sssssssss', 'SEEEssEES']);
+export const DOENDO = trocar(DORMINDO, 9, ['.Ssskkss.', '..SsskS..']);
 const UM_OLHO = trocar(ROSTO, 5, ['ssssssEEE', 'sssssswCs', 'SEEEsswxS', 'SssssssSS', '.Sssskks.']);
 
 const PERNA = 1.5; const MANGA = 1.3; const LAMINA = 10;
 
 /** Adaga curva: lâmina de aço claro com o fio aceso. "lado": para onde ela se curva. Devolve a ponta. */
-function adaga(t, m, a, longe, lado = 1) {
+export function adaga(t, m, a, longe, lado = 1) {
   const d = [Math.sin(a), -Math.cos(a)];
   const em = (k, v = 0) => [m[0] + d[0] * k - d[1] * v * lado, m[1] + d[1] * k + d[0] * v * lado];
   const meio = (k) => -2.8 * (k / LAMINA) ** 2; const largo = (k) => 1.45 * (1 - 0.72 * (k / LAMINA) ** 2);
@@ -70,9 +69,37 @@ function adaga(t, m, a, longe, lado = 1) {
   return em(1.5 + LAMINA, meio(LAMINA));
 }
 
+/** A cabeça de Rai. As skins trocam as cores do cabelo, tiram o capuz caído ou só o alto da cabeça, quando há chapéu. */
+export function pintarCabeca(e, { capuz = true, rampa = CABELO, alto = true } = {}) {
+  const { t, p, cab: [x, y] } = e;
+  const v = p.mecha ?? 0;
+  // Capuz caído nas costas
+  if (capuz) {
+    t.parte(elipse(x + 1.6, y + 14.4, 4.4, 2.6, -0.35), CAPA, { tinta: 'K' });
+    t.parte(elipse(x + 2.8, y + 13.6, 2.8, 1.3, -0.2), 'ձղղ');
+  }
+  // No chão, as pontas se espalham para os lados em vez de passar dele
+  const deitado = Boolean(p.deitado);
+  const m = (a, b, c, r, atraso = 0, o) => { if (deitado) [b, c] = [b, c].map((q) => [Math.max(q[0], -1.4 + q[1] * 0.06), q[1]]); const d = [-Math.max(0, v) * atraso, -v * atraso]; mecha(t, [a, [b[0] + d[0] * 0.5, b[1] + d[1] * 0.4], [c[0] + d[0], c[1] + d[1]]].map((q) => [x + q[0], y + q[1]]), r, rampa, o); };
+  // Pontas grandes, todas varridas para trás pelo vento
+  m([4, 9.6], [2.4, 12.8], [0.4, 15.6], 1.5, 0.4);
+  m([3.4, 7.4], [-1, 8.6], [-5, 12.6], 2.3, 0.9);
+  if (alto) m([3.4, 4], [-2, 2.8], [-7.6, 5], 2.5, 1);
+  if (alto) m([6.4, 2], [1.6, -1.8], [-4.8, -2.2], 2.5, 0.7);
+  t.parte(elipse(x + 7, y + 5.4, 6.2, 5.6), rampa[1] + rampa[2] + rampa[2], { cortes: [0.5, 0] });
+  t.carimbar(p.rosto ?? (p.doi ? DOENDO : p.dorme ? DORMINDO : ROSTO), x + 4, y + 2, { tinta: null });
+  m([4.4, 4], [2.8, 8.4], [3.8, 12.2], 1.5);
+  // Franja de lado: a testa aparece sobre um olho e some sobre o outro
+  m([6, 2], [9.6, 1.6], [10, 5.4], 1.7);
+  m([8, 1.4], [14.8, 1], [15, 10.4], 2.1);
+  if (alto) m([3, 4], [6.4, -2.6], [13, 1.8], 2.2, 0, { luz: [0.3, 0.6] });
+}
+
 export const ROUPA = {
   medidas: { coxa: 5.7, canela: 5.9, tronco: 7.6, braco: 4.3, bastao: 2 + LAMINA, cabeca: 14.4 },
-  faisca: 'x',
+  faisca: 'Q',
+  // Desperto: a luz corre pelos fios do cabelo, que segue escuro, e o forro da capa e as lâminas acendem
+  acesa: { v: 'Q', u: 'v', Ц: 'u', ղ: 'ձ', ձ: 'հ', հ: 'Q', C: 'x', x: 'Q', t: 'Q' },
 
   solto({ t, p, peito, quadril: q }) {
     // Cachecol fino: uma ponta comprida e outra curta, do nó no ombro
@@ -116,10 +143,10 @@ export const ROUPA = {
       t.parte(poligono([[x - 2.4, y - 1.8], [x + 1.6, y - 1.8], [x + 2.4, y + 2.4], [x - 0.6, y + 3.6], [x - 3.6, y + 2.8]], (a, b) => (b > y + 2.2 + (a < x ? (a - x) * -0.05 : (x - a) * 0.3) ? 'ձ' : a < x - 0.6 ? 1 : 0)), CAPA, { tinta: 'K' });
     }
     (e.maos ??= [])[longe ? 1 : 0] = m;
-    if (longe && !p.vazias) adaga(t, m, p.outra ?? 1, true, p.ladoOutra ?? 1);
+    if (longe && !p.vazias) e.duas = [adaga(t, m, p.outra ?? 1, true, p.ladoOutra ?? 1)];
   },
 
-  arma(e, pe, topo, dir) { if (e.p.vazias) return; const b = ROUPA.medidas.bastao; adaga(e.t, [topo[0] - dir[0] * b, topo[1] - dir[1] * b], e.p.bastao, false, e.p.lado ?? 1); },
+  arma(e, pe, topo, dir) { if (e.p.vazias) return; const b = ROUPA.medidas.bastao; (e.duas ??= [])[1] = adaga(e.t, [topo[0] - dir[0] * b, topo[1] - dir[1] * b], e.p.bastao, false, e.p.lado ?? 1); },
 
   tronco({ t, peito: a, quadril: q }) {
     // Colete de couro justo, cinto fino e saiote curto
@@ -129,35 +156,26 @@ export const ROUPA = {
     t.ponto(q[0] + 1.4, q[1] - 0.7, 'y');
   },
 
-  cabeca(e) {
-    const { t, p, cab: [x, y] } = e;
-    const v = p.mecha ?? 0;
-    // Capuz caído nas costas
-    t.parte(elipse(x + 1.6, y + 14.4, 4.4, 2.6, -0.35), CAPA, { tinta: 'K' });
-    t.parte(elipse(x + 2.8, y + 13.6, 2.8, 1.3, -0.2), 'ձղղ');
-    const m = (a, b, c, r, atraso = 0, o) => { const d = [-Math.max(0, v) * atraso, -v * atraso]; mecha(t, [a, [b[0] + d[0] * 0.5, b[1] + d[1] * 0.4], [c[0] + d[0], c[1] + d[1]]].map((q) => [x + q[0], y + q[1]]), r, CABELO, o); };
-    // Pontas grandes, todas varridas para trás pelo vento
-    m([4, 9.6], [2.4, 12.8], [0.4, 15.6], 1.5, 0.4);
-    m([3.4, 7.4], [-1, 8.6], [-5, 12.6], 2.3, 0.9);
-    m([3.4, 4], [-2, 2.8], [-7.6, 5], 2.5, 1);
-    m([6.4, 2], [1.6, -1.8], [-4.8, -2.2], 2.5, 0.7);
-    t.parte(elipse(x + 7, y + 5.4, 6.2, 5.6), 'uЦЦ', { cortes: [0.5, 0] });
-    t.carimbar(p.rosto ?? (p.dorme ? DORMINDO : ROSTO), x + 4, y + 2, { tinta: null });
-    m([4.4, 4], [2.8, 8.4], [3.8, 12.2], 1.5);
-    // Franja de lado: a testa aparece sobre um olho e some sobre o outro
-    m([6, 2], [9.6, 1.6], [10, 5.4], 1.7);
-    m([8, 1.4], [14.8, 1], [15, 10.4], 2.1);
-    m([3, 4], [6.4, -2.6], [13, 1.8], 2.2, 0, { luz: [0.3, 0.6] });
-  },
+  cabeca: (e) => pintarCabeca(e),
   gola({ t, peito: [x, y] }) {
     // Cachecol fino e o broche da capa
     t.parte(capsula([x - 2.2, y + 0.3], [x + 2.8, y + 0.7], 1.05), 'qrR', { cortes: [0.3, -0.4] });
     t.parte(elipse(x + 1.8, y + 2.2, 0.9, 0.9), 'Yyy');
   },
+
+  luzes: (e) => acender(e),
 };
 
+/** A luz das adagas: "arco" liga uma ponta à outra, e "estala" acende a ponta 0 (longe) ou 1 (perto). */
+export function acender({ t, p, duas }) {
+  if (!duas) return;
+  if (p.arco && duas[0] && duas[1]) raio(t, duas[0], duas[1], p.arco);
+  const q = duas[p.estala];
+  if (q) faisca(t, Math.round(q[0]), Math.round(q[1]), 2);
+}
+
 /** Arco elétrico em ziguezague entre dois pontos. */
-function raio(t, a, b, fase = 1) {
+export function raio(t, a, b, fase = 1) {
   const n = 5; const pontos = [];
   const d = [b[0] - a[0], b[1] - a[1]]; const c = Math.hypot(...d) || 1;
   for (let i = 0; i <= n; i++) { const k = i / n; const s = i && i < n ? (i % 2 ? 1.4 : -1.4) * (fase % 2 ? 1 : -1) : 0; pontos.push([a[0] + d[0] * k - (d[1] / c) * s, a[1] + d[1] * k + (d[0] / c) * s]); }
@@ -167,6 +185,72 @@ const parada = (f, dorme = false) => ({
   coxas: [-0.34, 0.4], joelhos: [0.06, 0.26 + 0.1 * Math.sin(f)], inclina: 0.1 + 0.03 * Math.sin(f), x: -1, sobe: -0.5 + 0.5 * Math.sin(f), bracos: [-0.5, 0.85], cotovelos: [1.2, 1.1],
   bastao: 1.75 + 0.04 * Math.sin(f), lado: 1, pega: 1, mao: 0, outra: 0.75, ladoOutra: 1, mecha: 0.4 * Math.sin(f), aba: 0.2 + 0.15 * Math.sin(f), dorme, fitas: { alto: -0.05 + 0.1 * Math.sin(f), onda: 0.5, fase: f },
 });
+const corrida = (f) => {
+  const pernas = [f, f + Math.PI];
+  return {
+    coxas: pernas.map((a) => 0.26 + 1.15 * Math.sin(a)), joelhos: pernas.map((a) => 0.2 + 1.5 * Math.max(0, Math.cos(a + 0.25))), inclina: 0.62, x: -1,
+    sobe: 1.9 * Math.max(0, Math.sin(2 * f + 0.9)), bracos: [-0.45 - 0.2 * Math.sin(f), 0.3 * Math.sin(f) + 0.95], cotovelos: [0.1, 1.2],
+    bastao: -1.85 + 0.12 * Math.sin(f), lado: -1, pega: 1, mao: 0, outra: 1.25 - 0.3 * Math.sin(f), mecha: 1.3 + 0.5 * Math.sin(2 * f - 1), aba: 1.5 + 0.3 * Math.sin(2 * f), fitas: { alto: 0.12 + 0.1 * Math.sin(2 * f), onda: 0.45, fase: f * 2 },
+  };
+};
+/** Rente ao chão, com as duas adagas para trás. */
+const deslize = (k) => ({
+  coxas: [-1.25, 1.4], joelhos: [0.3, 0.75 - k * 0.1], inclina: 0.86, x: -1, bracos: [-1.3, -0.9], cotovelos: [0.1, 0.1], bastao: -1.75, lado: -1, pega: 1, mao: 0, outra: -1.5, ladoOutra: -1,
+  mecha: 2, aba: 2, queixo: 1, arco: 1 + k, fitas: { alto: 0.12 + k * 0.06, onda: 0.25, fase: k * 2.1 },
+});
+/** Estocada: uma adaga estica, a outra fica recolhida atrás; a mão troca a cada uma. */
+const estocada = (k) => ({
+  coxas: k ? [-1.1, 1.15] : [1.15, -1.1], joelhos: k ? [0.1, 0.95] : [0.95, 0.1], inclina: 0.66, x: -4, bracos: k ? [-0.75, 1.5] : [1.5, -0.75], cotovelos: k ? [0.1, 0.05] : [0.05, 0.1],
+  bastao: k ? -1.75 : 1.5, lado: k ? -1 : 1, outra: k ? 1.5 : -1.6, ladoOutra: k ? 1 : -1, pega: 1, mao: 0, estala: k ? 0 : 1, mecha: 1.7, aba: 1.9, fitas: { alto: 0.2, onda: 0.4, fase: 1 + k },
+});
+/** As duas juntas, no fim do salto à frente. */
+const dupla = { ...estocada(0), inclina: 0.8, x: -3, bracos: [1.55, 1.3], cotovelos: [0.02, 0.05], bastao: 1.62, outra: 1.35, ladoOutra: -1, estala: 1, arco: 1, mecha: 2.2, aba: 2.2, fitas: { alto: 0.15, onda: 0.25, fase: 2 } };
+/** Corte de lado: [braço de perto, adaga, braço de longe, adaga, tronco, avanço]. */
+const corte = ([braco, bastao, longe, outra, inclina, avanco], k) => ({
+  coxas: [-0.35 - 0.6 * avanco, 0.5 + 0.55 * avanco], joelhos: [0.3 - 0.15 * avanco, 0.6 + 0.3 * avanco], inclina, bracos: [braco, longe], cotovelos: [0.25, 0.35], bastao, lado: 1, pega: 1, mao: 0, outra, ladoOutra: 1,
+  mecha: -0.4 + 2 * avanco, aba: -0.3 + 1.8 * avanco, x: -2 + 2 * avanco, fitas: { alto: -0.2 + 0.4 * avanco, onda: 0.5, fase: k },
+});
+/** Carga: na ponta do pé, as adagas cruzadas à frente e a luz correndo de uma para a outra. */
+const carga = (f) => ({
+  coxas: [-0.35, 0.5], joelhos: [0.25, 0.5 + 0.1 * Math.sin(f)], inclina: 0.02, sobe: 0.8 + 0.7 * Math.sin(f), bracos: [1.25, 1.45], cotovelos: [0.75, 0.55], bastao: 0.75, lado: 1, pega: 1, mao: 0, outra: -0.35, ladoOutra: -1,
+  arco: Math.sin(f) > 0 ? 1 : 2, estala: Math.cos(f) > 0 ? 1 : 0, mecha: 1.2 + 0.6 * Math.sin(f), aba: 0.8 + 0.4 * Math.sin(f), fitas: { alto: 0.45 + 0.15 * Math.sin(f), onda: 0.6, fase: f },
+});
+const magia = [
+  { ...carga(0), bracos: [2.5, 2.2], cotovelos: [0.15, 0.2], bastao: 0.35, outra: 0.1, sobe: 2.6, arco: 0, estala: 1, fitas: { alto: -0.4, onda: 0.35, fase: 0 } },
+  { ...corte([1.9, 0.9, 1.6, 1.1, 0.3, 0.7], 1), estala: 1 },
+  { ...dupla, x: -2, arco: 2 },
+  { ...dupla, x: -2, inclina: 0.7, arco: 0, estala: 0, fitas: { alto: 0.05, onda: 0.35, fase: 3.4 } },
+];
+const dano = (k) => ({
+  coxas: [0.55, 1.05], joelhos: [0.5, 0.7 + k * 0.2], inclina: -0.45, sobe: 1.8 - k, bracos: [-1.2, 1.5], cotovelos: [0.4, 0.5], bastao: -0.7, lado: -1, pega: 1, mao: 0, outra: 0.9, dorme: true, doi: true, mecha: -1.1, x: -1, aba: -0.7,
+  fitas: { alto: -0.1, onda: 0.6, fase: k * 2 },
+});
+const joelhos = (k) => ({
+  coxas: [0.45, 1.35 - k * 0.1], joelhos: [2.0, 1.45], altura: 5.6 - k, inclina: 0.3 + k * 0.3, bracos: [0.25 + k * 0.2, 0.8], cotovelos: [0.2, 0.5], bastao: 1.75, lado: 1, pega: 1, mao: 0, outra: 1.9, dorme: true, doi: true, queixo: 1 + k,
+  mecha: -0.4, aba: 0, fitas: { alto: -0.35, onda: 0.35, fase: k },
+});
+
+export const POSES = {
+  poses: {
+    parada: ciclo(6, (f) => parada(f)),
+    pisca: [parada((5 / 6) * TAU, true)],
+    corre: ciclo(8, corrida),
+    desliza: [0, 1].map(deslize),
+    desce: [[-0.9, -1.4, 1.2, 0.9, -0.1, 0], [0.8, 1.2, 0.6, 1.4, 0.35, 0.8]].map(corte),
+    sobe: [[0.5, 1.9, -0.6, -1.2, 0.46, 0.5], [1.4, 1.2, -0.7, -1.3, 0.34, 0.8]].map(corte),
+    corte: [[1.9, 0.75, -0.8, -1.4, 0.15, 1], [1.5, 1.75, -0.9, -1.5, 0.5, 1]].map(corte),
+    golpe: [estocada(0), estocada(1), dupla],
+    // Investida: quase deitado no ar, uma adaga à frente e a outra atrás
+    avanco: [0, 1].map((k) => ({ ...estocada(k), coxas: k ? [-1.3, 1.3] : [1.3, -1.3], joelhos: k ? [0.3, 1.2] : [1.2, 0.3], altura: 9, sobe: 1.5 + k, inclina: 0.95, x: -3, mecha: 2.2, aba: 2.1, fitas: { alto: 0.15, onda: 0.3, fase: k * 2.2 } })),
+    carga: ciclo(4, carga),
+    magia,
+    dano: [0, 1].map(dano),
+    queda: [dano(1), joelhos(0), joelhos(1)],
+  },
+  caido: { deitado: true, aba: -1.1, coxas: [0.05, 0.3], joelhos: [0.1, 0.5], inclina: 0, bracos: [0.5, 0.9], cotovelos: [0.4, 0.5], bastao: 0.35, outra: 0.6, pega: 1, mao: 0, dorme: true, doi: true, fitas: { alto: -1.3, onda: 0.3, fase: 1 } },
+  luzes: [[MEIO - 8, CHAO - 16], [MEIO - 4, CHAO - 21], [MEIO - 12, CHAO - 23]],
+};
+
 // Olhos de gato: o canto de fora sobe
 const OLHO_PERTO = linhas(`
 EE.......
@@ -249,7 +333,7 @@ function cabo(t, p, r = 1.1, cores = COBRE) {
   }, { caixa: [Math.min(...xs) - r, Math.min(...ys) - r, Math.max(...xs) + r, Math.max(...ys) + r] }), '', { tinta: 'K' });
 }
 /** Faíscas soltas: um ponto claro com os braços curtos. */
-const faisca = (t, x, y, r = 1) => { for (let i = r; i > 0; i--) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) t.ponto(x + a * i, y + b * i, i === r ? 'x' : 'Q'); t.ponto(x, y, 'w'); };
+export const faisca = (t, x, y, r = 1) => { for (let i = r; i > 0; i--) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) t.ponto(x + a * i, y + b * i, i === r ? 'x' : 'Q'); t.ponto(x, y, 'w'); };
 
 /** Suspenso pelos pulsos, com a cabeça caída. "i": a volta de cobre por onde a luz dele está passando. */
 function preso(i) {
@@ -285,10 +369,9 @@ const acorda = (i) => sombrear(posar(ACORDA[i], { ...ROUPA, luzes({ t, peito: [x
   const [a, b] = maos[1]; raio(t, [a + 1, b - 2], [a + 7, b - 9], 1); raio(t, [a + 2, b - 1], [a + 9, b - 2], 2); faisca(t, Math.round(a + 2), Math.round(b - 3), 2);
 } }).m, MEIO, CHAO + 1.5, i === 3 ? 8 : 10, 2);
 
-/** Os quadros de Rai que o jogo usa até ele poder subir. */
+/** Todos os quadros de Rai: as poses de todo herói, com os mesmos nomes, e os do resgate. */
 export function quadrosDeRai() {
-  const d = { rai_pisca_0: posar(parada((5 / 6) * TAU, true), ROUPA).m, rai_retrato: retrato() };
-  ciclo(6, (f) => parada(f)).forEach((p, i) => { d[`rai_parada_${i}`] = posar(p, ROUPA).m; });
+  const d = { ...quadrosDoHeroi('rai', POSES, ROUPA), rai_retrato: retrato() };
   for (let i = 0; i < 3; i++) d[`rai_preso_${i}`] = preso(i);
   for (let i = 0; i < 4; i++) d[`rai_acorda_${i}`] = acorda(i);
   return d;

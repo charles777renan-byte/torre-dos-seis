@@ -130,7 +130,7 @@ test('o recorde de um bloco conta só o tempo dele, venha você do 1 ou do 5', {
     const p = carregar();
     assert.deepEqual(p.blocos, blocos, `do ${comeco}`);
     assert.deepEqual([c.estado.blocoDesde, c.tempoDoBloco, c.melhores], [(9 - comeco) * 300, naForja, { andar: true, bloco: true }]);
-    assert.deepEqual(p.herois, comeco === 1 ? { nagi: 1, setsu: 1 } : comeco === 5 ? { setsu: 1 } : {}, 'cada bloco solta quem estava preso no topo dele');
+    assert.deepEqual(p.herois, comeco === 1 ? { nagi: 1, setsu: 1, rai: 1 } : comeco === 5 ? { setsu: 1, rai: 1 } : { rai: 1 }, 'cada bloco solta quem estava preso no topo dele');
   });
 });
 
@@ -201,8 +201,7 @@ test('depois que o bloco cai, Setsu não chama mais do pergaminho', () => {
   assert.match(luzesQueChamam(quemNaoChama(p)), /quatro luzes/);
   p.herois.setsu = 1;
   assert.match(luzesQueChamam(quemNaoChama(p)), /três luzes/);
-  // Rai ainda não sobe, mas já foi achado: a luz dele também para de chamar.
-  p.blocos.forja = 0;
+  p.herois.rai = 1;
   assert.match(luzesQueChamam(quemNaoChama(p)), /duas luzes/);
   assert.equal(HEROIS.setsu.andar, BLOCOS.geleiras.ate);
 });

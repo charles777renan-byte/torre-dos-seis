@@ -27,9 +27,9 @@ const CHAVE = MOSTRUARIO ? 'torre.mostruario' : 'acorde.progresso'; // nome anti
 const VERSAO = 1;
 const RECORDES = ['tempo', 'abates', 'nivel', 'andar'];
 /** Quem foi achado antes de dar para jogar com ele: bloco vencido → herói. */
-const JA_ACHADOS = { geleiras: 'setsu' };
+const JA_ACHADOS = { geleiras: 'setsu', forja: 'rai' };
 /** Quem tem uma cena de resgate própria. */
-const CENA_DE = { setsu: 'Acolhida' };
+const CENA_DE = { setsu: 'Acolhida', rai: 'AcolhidaDeRai' };
 /** Quem é achado antes de dar para jogar com ele: a cena em que chega à loja de Kuri. Ela tem marca própria (bloco_), porque no dia em que ele puder subir a de resgate ainda não foi vista. */
 const CHEGADA_DE = { rai: 'AcolhidaDeRai' };
 const ANTES_DO_MAPA = ['masmorra', 'floresta']; // os andares que existiam quando os tempos ainda não eram guardados

@@ -10,7 +10,6 @@ import { tocar } from '../sistemas/som.js';
 import { texto, moedas, milhar, vizinho } from './ui.js';
 import { PEDRA, TOM, ret, painelDePedra, bloco, vaga, pontos, botao, cantosDeFoco, fundoDaCor, rostos, casaDePeca } from './pecas.js';
 import { TELA } from '../sistemas/tela.js';
-import { descansa } from '../sistemas/mapa.js';
 
 const BANCA = { x: 14, y: 36 };
 const BALCAO_Y = BANCA.y + 136;
@@ -43,7 +42,7 @@ export class Loja extends Phaser.Scene {
     this.g = this.add.graphics();
     this.frente = this.add.graphics().setDepth(2);
     this.cantos = cantosDeFoco(this);
-    this.dizer(guarda ? FALAS.ensaio : !antes.conhece ? FALAS.primeira : Phaser.Utils.Array.GetRandom(!antes.vista ? FALAS.novas : descansa(this.salvo, 'rai') ? FALAS.comRai : FALAS.oi), 'sorri');
+    this.dizer(guarda ? FALAS.ensaio : !antes.conhece ? FALAS.primeira : Phaser.Utils.Array.GetRandom(!antes.vista ? FALAS.novas : this.salvo.herois.rai ? [...FALAS.oi, ...FALAS.comRai] : FALAS.oi), 'sorri');
     this.montar();
     const mover = (dx, dy) => () => this.focar(vizinho(this.casas, this.foco, dx, dy));
     const outra = () => this.trocarPrateleira(this.prateleira === 'pecas' ? 'melhorias' : 'pecas');

@@ -158,8 +158,8 @@ test('nenhuma textura de efeito usa um nome que já existe', async () => {
   const pasta = new URL('../src/arte/', import.meta.url);
   const donos = new Map();
   const contexto = { createImageData: (l, a) => ({ data: new Uint8ClampedArray(l * a * 4) }), putImageData() {} };
-  // efeitosDePecas.js já chama o de Setsu: contado outra vez, pareceria repetido.
-  for (const arquivo of readdirSync(pasta).filter((f) => f.startsWith('efeitosDe') && f !== 'efeitosDeSetsu.js')) {
+  // efeitosDePecas.js já chama os de Setsu e de Rai: contados outra vez, pareceriam repetidos.
+  for (const arquivo of readdirSync(pasta).filter((f) => f.startsWith('efeitosDe') && !['efeitosDeSetsu.js', 'efeitosDeRai.js'].includes(f))) {
     const m = await import(new URL(arquivo, pasta));
     const textures = {
       createCanvas(chave) {
@@ -170,7 +170,7 @@ test('nenhuma textura de efeito usa um nome que já existe', async () => {
     };
     for (const [nome, gerar] of Object.entries(m)) if (nome.startsWith('gerarEfeitos')) gerar({ textures }, Math.random);
   }
-  for (const t of ['martelada_gelo', 'ponta_gelo', 'bloco_eterno', 'bloco_estoura', 'bloco_menor', 'bola_neve', 'bola_estoura', 'gigante_branco', 'gigante_punho', 'gigante_cai', 'floco_carga']) assert.ok(donos.has(t), t);
+  for (const t of ['martelada_gelo', 'ponta_gelo', 'bloco_eterno', 'bloco_estoura', 'bloco_menor', 'bola_neve', 'bola_estoura', 'gigante_branco', 'gigante_punho', 'gigante_cai', 'floco_carga', 'par', 'par_cobre', 'estalo_raio', 'faisca_embalo', 'bobinas', 'haste_raio', 'raio_chamado', 'anel_choque']) assert.ok(donos.has(t), t);
   for (const e of ELEMENTOS) assert.ok(donos.has(`acerto_${e}`) && donos.has(`chao_${e}`), e);
   for (const e of MARCAS_GRANDES) assert.ok(donos.has(`chao_${e}_g`), e);
   for (const t of Object.keys(MARCA_DA_ANIMACAO)) assert.ok(donos.has(t), t);

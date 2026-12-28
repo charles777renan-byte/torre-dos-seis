@@ -1,6 +1,6 @@
 // As skins de cada herói. Mudam só a aparência: nenhuma dá dano, vida ou velocidade.
 //   preco: quanto custa com Kuri. conquista: de qual conquista ela é o prêmio. Cada skin tem um dos dois.
-// O desenho de cada uma está em src/arte/skinsDeAsahi.js, skinsDeNagi.js e skinsDeSetsu.js, com o mesmo id.
+// O desenho de cada uma está em src/arte/skinsDeAsahi.js, skinsDeNagi.js, skinsDeSetsu.js e skinsDeRai.js, com o mesmo id.
 export const SKINS = {
   nevasca: { heroi: 'asahi', nome: 'Gorro de Neve', cor: 0xa9d4ff, preco: 300, texto: 'Gorro de tricô, casaco felpudo e botas de pelo, para quem ouviu falar das Geleiras.', fala: 'Fui eu que fiz o pompom. Levou três dias!' },
   bruxa: { heroi: 'asahi', nome: 'Chapéu de Bruxa', cor: 0xb08aff, preco: 700, texto: 'Aba larga, ponta torta e um vestido da cor da noite. A lua veio presa no cajado.', fala: 'O chapéu é maior por dentro. Já perdi um lanche aí.' },
@@ -25,6 +25,14 @@ export const SKINS = {
   neve: { heroi: 'setsu', nome: 'Primeira Neve', cor: 0xfff0c0, conquista: 'setsuNeve', texto: 'Quimono branco e dourado, com um grande floco aceso às costas.' },
   cristal: { heroi: 'setsu', nome: 'Coração de Gelo', cor: 0x8ff0ff, conquista: 'setsuGelo', texto: 'O cabelo e as mãos viraram cristal, e a luz passa por eles.' },
   escama: { heroi: 'setsu', nome: 'Guardiã do Ninho', cor: 0xe8eefc, conquista: 'setsuFirme', texto: 'Armadura de escamas brancas, que o Dragão deixou cair, e asas pequenas no elmo.' },
+
+  folga: { heroi: 'rai', nome: 'Dia de Folga', cor: 0x7ad0ff, preco: 300, texto: 'Regata, bermuda, chinelo e um controle em cada mão.', fala: 'Os controles não ligam em nada. Ele aperta mesmo assim.' },
+  kart: { heroi: 'rai', nome: 'Piloto de Kart', cor: 0xf2f0fa, preco: 700, texto: 'Macacão xadrez, capacete aberto e duas bandeirinhas de chegada.', fala: 'Só falta o kart. Estou procurando debaixo da escada.' },
+  relampagos: { heroi: 'rai', nome: 'Ladrão de Relâmpagos', cor: 0xb8a0ff, preco: 1400, texto: 'Capa curta escura, máscara de couro e raios presos em garrafas.', fala: 'Não abra as garrafas aqui dentro. Falo sério desta vez.' },
+  fliperama: { heroi: 'rai', nome: 'Rei do Fliperama', cor: 0xffd35c, preco: 2500, texto: 'Coroa de botões acesos, casaco de luzes e duas alavancas douradas.', fala: 'Aperte os botões da coroa. Um deles toca música!' },
+  linhaViva: { heroi: 'rai', nome: 'Linha Viva', cor: 0xffb46a, conquista: 'raiLinha', texto: 'Traje de cobre trançado, com correntes que acendem ao correr.' },
+  bobina: { heroi: 'rai', nome: 'Coração de Bobina', cor: 0xfff07a, conquista: 'raiTensao', texto: 'Corpo de vidro escuro, com um raio preso dentro.' },
+  aprendiz: { heroi: 'rai', nome: 'Aprendiz da Fênix', cor: 0xff8a3c, conquista: 'raiParar', texto: 'Casaco de penas negras com a beira em brasa.' },
 };
 
 /** As skins de um herói: primeiro as da loja, da mais barata à mais cara; depois as de conquista. */

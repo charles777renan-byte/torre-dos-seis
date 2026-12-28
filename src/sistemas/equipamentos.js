@@ -44,7 +44,7 @@ export function valoresDaPeca({ modelo, raridade, nivel, extra }, chefes = 0) {
 
 /** Soma das peças equipadas. Sem peças, tudo é neutro. "efeitos" diz a força do efeito próprio de cada uma. */
 export function bonusDe(pecas = [], chefes = 0) {
-  const b = { elementos: {}, outros: 0, dano: 0, velocidade: 0, area: 0, recarga: 0, critico: 0, coleta: 0, vidaMax: 0, esquiva: 0, regenera: 0, defesa: 0, mana: 0, reliquias: 0, sorteios: 0, banimentos: 0, espacosDeReliquia: 0, batidas: 0, golpe: 0, despertar: 0, fogoNoChao: 0, longe: 0, frio: 0, efeitos: {}, conjunto: conjuntoDe(pecas) };
+  const b = { elementos: {}, outros: 0, dano: 0, velocidade: 0, area: 0, recarga: 0, critico: 0, coleta: 0, vidaMax: 0, esquiva: 0, regenera: 0, defesa: 0, mana: 0, reliquias: 0, sorteios: 0, banimentos: 0, espacosDeReliquia: 0, batidas: 0, golpe: 0, despertar: 0, fogoNoChao: 0, longe: 0, frio: 0, embalo: 0, efeitos: {}, conjunto: conjuntoDe(pecas) };
   for (const peca of pecas) {
     const { ganha, paga, extra } = valoresDaPeca(peca, chefes);
     if (peca.raridade >= EPICO) b.efeitos[peca.modelo] = { forca: forcaDoEfeito(peca, chefes), segunda: peca.raridade >= LENDARIO && peca.raridade < UNICO };
@@ -85,7 +85,7 @@ export function forcaDoEquipamento(b, fonte) {
 
 const NOMES = {
   outros: 'dano das outras magias', dano: 'dano', velocidade: 'velocidade', area: 'área', recarga: 'recarga', critico: 'chance de crítico', coleta: 'raio de coleta',
-  vidaMax: 'vida máxima', mana: 'mana', reliquias: 'força das relíquias', defesa: 'dano recebido', golpe: 'dano do golpe', fogoNoChao: 'duração do seu fogo no chão', longe: 'distância da esquiva', frio: 'duração da sua lentidão',
+  vidaMax: 'vida máxima', mana: 'mana', reliquias: 'força das relíquias', defesa: 'dano recebido', golpe: 'dano do golpe', fogoNoChao: 'duração do seu fogo no chão', longe: 'distância da esquiva', frio: 'duração da sua lentidão', embalo: 'pressa do Embalo Elétrico',
 };
 const segundos = (v) => String(Math.round(v * 10) / 10).replace('.', ',');
 const decimal = (v) => String(Math.round(v * 10) / 10).replace('.', ',');
@@ -114,7 +114,7 @@ export function numeroDoValor([k, v]) {
 }
 
 const CURTOS = {
-  outros: 'nas outras magias', critico: 'de crítico', coleta: 'de coleta', reliquias: 'nas relíquias', defesa: 'de dano sofrido', vidaMax: 'de vida', esquiva: 'na esquiva', regenera: 'de cura ao parar', despertar: 'no Despertar', golpe: 'no golpe', fogoNoChao: 'no fogo do chão', longe: 'na esquiva', frio: 'na sua lentidão',
+  outros: 'nas outras magias', critico: 'de crítico', coleta: 'de coleta', reliquias: 'nas relíquias', defesa: 'de dano sofrido', vidaMax: 'de vida', esquiva: 'na esquiva', regenera: 'de cura ao parar', despertar: 'no Despertar', golpe: 'no golpe', fogoNoChao: 'no fogo do chão', longe: 'na esquiva', frio: 'na sua lentidão', embalo: 'no Embalo',
 };
 /** Versão de poucas letras de um valor, para painéis estreitos. */
 export function resumoDoValor([k, v], modelo) {
@@ -128,7 +128,7 @@ export function resumoDoValor([k, v], modelo) {
 
 const TITULOS = {
   outros: 'Outras magias', critico: 'Chance de crítico', coleta: 'Raio de coleta', vidaMax: 'Vida máxima', reliquias: 'Força das relíquias', defesa: 'Dano recebido',
-  esquiva: 'Esquiva volta antes', regenera: 'Cura por s ao parar', sorteios: 'Trocas de cartas', banimentos: 'Banimentos', espacosDeReliquia: 'Espaços de relíquia', batidas: 'Batidas do golpe', despertar: 'Tempo do Despertar', fogoNoChao: 'Duração do fogo', longe: 'Distância da esquiva', frio: 'Duração da lentidão',
+  esquiva: 'Esquiva volta antes', regenera: 'Cura por s ao parar', sorteios: 'Trocas de cartas', banimentos: 'Banimentos', espacosDeReliquia: 'Espaços de relíquia', batidas: 'Batidas do golpe', despertar: 'Tempo do Despertar', fogoNoChao: 'Duração do fogo', longe: 'Distância da esquiva', frio: 'Duração da lentidão', embalo: 'Pressa do Embalo',
 };
 /** O nome de um valor sem o número, para tabelas. */
 export function nomeDoValor([k], modelo) {

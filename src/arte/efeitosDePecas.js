@@ -2,6 +2,7 @@
 import { PALETA as P } from './paleta.js';
 import { folha, rastro } from './efeitosDePoder.js';
 import { gerarEfeitosDeSetsu } from './efeitosDeSetsu.js';
+import { gerarEfeitosDeRai } from './efeitosDeRai.js';
 
 export function gerarEfeitosDePecas(cena) {
   rastro(cena, 'arco_sol', 1.15, ['#ffffff', '#fff6c0', '#ffe070', '#f4a838', '#a8601c']);
@@ -114,6 +115,7 @@ export function gerarEfeitosDePecas(cena) {
 
   gerarDeNagi(cena);
   gerarEfeitosDeSetsu(cena);
+  gerarEfeitosDeRai(cena);
 }
 
 const TAU = Math.PI * 2;

@@ -613,7 +613,8 @@ export class Jogo extends Phaser.Scene {
       tocar('bloqueio', e);
       return;
     }
-    const critico = !repetido && (Math.random() < this.atributos.critico + this.herancas.critico(fonte) || this.especial.critico(e));
+    const critico = !repetido && (Math.random() < this.atributos.critico + this.herancas.critico(fonte) || this.especial.critico(e) || (this.golpe?.certeiro && fonte === this.golpe.dados.id));
+    if (critico && this.golpe && fonte === this.golpe.dados.id) this.golpe.foiCritico = true;
     // Fusões e algumas magias têm um fator contra chefes: as que limpam a horda não podem ser inúteis no duelo. O que as heranças causam por conta própria não usa esse fator.
     const magia = TECNICAS[fonte]?.magia ?? fonte; // técnicas aproveitam o que ajuda o elemento delas
     const contraChefe = e.tipo.chefe && !this.herancas.agindo ? dadosDoPoder(fonte)?.noChefe ?? 1 : 1;

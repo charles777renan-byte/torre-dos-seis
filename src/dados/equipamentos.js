@@ -88,6 +88,9 @@ Object.assign(MODELOS, {
   quebraGelo: { dono: 'setsu', espaco: 'cajado', nome: 'Cajado Quebra-Gelo', icone: 'peca_quebraGelo', cor: 0xa8e4ff, ganha: [['batidas', [1, 1, 1, 1, 1, 1]], ['golpe', 0.1]], paga: [['coleta', -0.15]] },
   giganteBranco: { dono: 'setsu', espaco: 'manto', nome: 'Manto do Gigante Branco', icone: 'peca_giganteBranco', cor: 0xdff2ff, ganha: [['despertar', 2]], paga: [['velocidade', -0.02]] },
   bolaDeNeve: { dono: 'setsu', espaco: 'luvas', nome: 'Luvas de Boneco de Neve', icone: 'peca_bolaDeNeve', cor: 0xf2fbff, ganha: [['frio', 0.4]], paga: [['banimentos', [-1, -1, 0, 0, 0, 0]]] },
+  paraRaios: { dono: 'rai', espaco: 'cajado', nome: 'Cajado Para-Raios', icone: 'peca_paraRaios', cor: 0xffe14a, ganha: [['batidas', [1, 1, 1, 1, 1, 1]], ['golpe', 0.1]], paga: [['area', -0.08]] },
+  bobinas: { dono: 'rai', espaco: 'manto', nome: 'Manto de Bobinas', icone: 'peca_bobinas', cor: 0xe89a54, ganha: [['despertar', 2]], paga: [['vidaMax', -5]] },
+  cobre: { dono: 'rai', espaco: 'luvas', nome: 'Luvas de Cobre', icone: 'peca_cobre', cor: 0xffd09a, ganha: [['embalo', 0.2]], paga: [['banimentos', [-1, -1, 0, 0, 0, 0]]] },
 });
 
 /** Efeito próprio de cada modelo: "texto" vale do Épico em diante e "segunda", do Lendário. O dano cresce com o nível de Asahi. */
@@ -118,6 +121,9 @@ export const EFEITOS = {
   quebraGelo: { nome: 'Fenda Branca', texto: 'A cada 30 acertos em inimigos lentos, o martelo abre uma fenda de gelo', segunda: 'As pontas ficam 4 s de pé e estouram com o martelo', acertos: 30, pontas: 7, passo: 28, intervalo: 0.045, raio: 30, dano: 110, danoPorNivel: 11, empurrao: 60, prende: 0.8, dura: 4, toca: 20, lento: 0.6, estoura: 42, parte: 0.7 },
   giganteBranco: { nome: 'Costas Largas', texto: 'Despertar ou vencer elite ergue um gigante que esmurra. Volta em 12 s', segunda: 'Ao ir embora, o gigante cai para a frente e congela quem ficar embaixo', dura: 5, espera: 12, ritmo: 0.72, queda: 0.22, alcance: 125, raio: 48, dano: 20, danoPorNivel: 1.9, empurrao: 130, comprimento: 170, largura: 84, tomba: 0.3, danoDaQueda: 140, danoDaQuedaPorNivel: 13, prende: 2 },
   bolaDeNeve: { nome: 'Bola de Neve', texto: 'A esquiva empurra uma bola de neve, que cresce e estoura no fim', segunda: 'Pegar 8 ou mais de uma vez devolve a esquiva. Volta em 6 s', rapidez: 250, comprimento: 270, raio: 13, cresce: 1.5, maximo: 36, toque: 13, toquePorNivel: 1.2, dano: 30, danoPorNivel: 2.7, porInimigo: 0.07, contaAte: 15, alem: 22, empurrao: 170, leva: 0.9, paraDevolver: 8, esperaDaVolta: 6 },
+  paraRaios: { nome: 'Raio Chamado', texto: 'A cada 6 golpes do Embalo, um raio cai no mais forte da tela', segunda: 'A haste do raio fica 4 s, ligada a você por corrente', criticos: 6, dano: 260, danoPorNivel: 26, raio: 40, parteEmVolta: 0.5, dura: 4, ritmo: 0.3, largura: 18, choque: 12, choquePorNivel: 1.2, alcance: 260 },
+  bobinas: { nome: 'Bobina Acesa', texto: 'Despertar ou vencer elite liga bobinas, que ferem os 4 mais próximos', segunda: 'Ao desligar, elas soltam um anel de choque em volta de você', dura: 5, espera: 12, ritmo: 0.5, alvos: 4, alcance: 130, dano: 17, danoPorNivel: 1.7, anel: 105, danoDoAnel: 110, danoDoAnelPorNivel: 11, tonteia: 1.2, empurrao: 160 },
+  cobre: { nome: 'Fio Solto', texto: 'A esquiva deixa um fio esticado por 3 s, e quem cruza leva choque', segunda: 'O fio dura 6 s. Dois que se tocam prendem quem está entre eles', dura: 3, duraMais: 6, largura: 14, descanso: 0.5, dano: 22, danoPorNivel: 2.2, tonteia: 0.6, toca: 16, prende: 1.6, fios: 4 },
   coracao: { nome: 'Muralha Viva', texto: 'Sem se mover, você recebe 30% menos dano, e cada golpe solta um tremor em volta. O Golem Tumular nasce já crescido', protege: 0.3, raio: 84, dano: 70, danoPorNivel: 6, empurrao: 200, almas: 1 },
   tear: { nome: 'Fios Ligados', texto: 'Até 5 inimigos feridos ficam ligados: 15% do dano de um passa para os outros. O Bosque Faminto ganha +2 vinhas', ligados: 5, passa: 0.15, ritmo: 0.2, alcance: 260, vinhas: 2 },
   quinta: { nome: 'Quinta Ponta', texto: 'Você ganha um quinto espaço de poder', fixo: true },
@@ -169,6 +175,9 @@ export const COMBINA = {
   quebraGelo: [['peca', 'bolaDeNeve'], ['tecnica', 'voto'], ['fusao', 'marCongelado']],
   giganteBranco: [['peca', 'quebraGelo'], ['emblema', 'carrasco'], ['emblema', 'raiz']],
   bolaDeNeve: [['peca', 'nevisco'], ['especial', 'blocoEterno'], ['fusao', 'marCongelado']],
+  paraRaios: [['peca', 'cobre'], ['tecnica', 'moeda'], ['fusao', 'sentenca']],
+  bobinas: [['peca', 'paraRaios'], ['emblema', 'carrasco'], ['fusao', 'legiao']],
+  cobre: [['especial', 'circuitoFechado'], ['tecnica', 'adagas'], ['peca', 'paraRaios']],
 };
 
 /**
@@ -193,6 +202,12 @@ export const CONJUNTOS = {
     duas: 'O Martelo de Geada fica um grau à frente. No último, causa +15% de dano',
     pede: 'blocoEterno', tres: 'Três Irmãos', texto: 'Ao estourar, o Bloco Eterno solta 3 blocos menores, que deslizam atrás da horda e estouram',
     blocos: 3, parte: 0.5, rapidez: 190, dura: 1.5, alcance: 200, raio: 42, largura: 12,
+  },
+  rai: {
+    nome: 'Linha Viva', icone: 'conjunto_rai', cor: 0xffd766, graus: 1, noUltimo: 0.15,
+    duas: 'O Par de Faíscas fica um grau à frente. No último, causa +15% de dano',
+    pede: 'circuitoFechado', tres: 'Volta Dupla', texto: 'O Circuito Fechado pode fechar duas voltas antes de acabar',
+    voltas: 2, folego: 2,
   },
 };
 

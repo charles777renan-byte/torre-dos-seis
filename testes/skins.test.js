@@ -38,7 +38,7 @@ const igual = (a, b) => a.length === b.length && a.every((l, y) => l.every((c, x
 for (const h of JOGAVEIS) {
   test(`skins de ${h}: todas as poses, na mesma tela, só com cores conhecidas e sem parecer perigo`, () => {
     assert.deepEqual(Object.keys(VESTIARIO[h].skins), skinsDe(h), 'cada skin tem o seu desenho');
-    const base = Object.fromEntries(Object.entries(montarDesenhos()).filter(([n]) => n.startsWith(`${h}_`)));
+    const base = Object.fromEntries(Object.entries(montarDesenhos()).filter(([n]) => n.startsWith(`${h}_`) && !/_(preso|acorda)_|_retrato$/.test(n))); // sem as cenas do resgate, que só existem na roupa de sempre
     for (const id of skinsDe(h)) {
       const q = quadrosDaSkin(h, id);
       const cores = paletaDaSkin(h, id);

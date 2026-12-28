@@ -75,7 +75,9 @@ test('toda subida guardada na torre de 10 andares continua de onde parou, com tu
     const { ponto, agora } = lerSubida(gaveta(null, guardada));
     assert.ok(ponto && agora, caso);
     const e = voltarEstado(ponto);
-    for (const k of ['andar', 'nivel', 'vida', 'poderes', 'abates', 'tempo', 'chefes', 'comeco', 'heroi', 'lumes', 'vencidos', 'rupturas', 'bigornaEm', 'fusoesFeitas', 'conta', 'blocoDesde']) assert.deepEqual(e[k], era[k], `${caso}: ${k}`);
+    for (const k of ['andar', 'nivel', 'vida', 'poderes', 'abates', 'tempo', 'chefes', 'comeco', 'heroi', 'lumes', 'vencidos', 'rupturas', 'bigornaEm', 'fusoesFeitas', 'blocoDesde']) assert.deepEqual(e[k], era[k], `${caso}: ${k}`);
+    // O tempo parado ninguém contava ainda: vale como perdido, para não virar "não parou".
+    assert.deepEqual(e.conta, { parado: 9999, ...era.conta }, caso);
     // No 11 e no 12, onde a torre dava a volta, agora há andares de verdade: a subida volta a ter um fim. Do 13 em diante, segue sem fim.
     const novo = era.andar === 11 || era.andar === 12;
     assert.equal(e.semFim, era.andar > 12, caso);
@@ -190,7 +192,7 @@ test('registrar a subida que venceu a Forja soma como as outras', () => {
   assert.equal(BLOCOS.forja.ate, 12);
 });
 
-test('o texto de chegada muda no andar de quem já saiu, e só nele, com Rai ainda por jogar', () => {
+test('o texto de chegada muda no andar de quem já saiu, e só nele, também com Rai', () => {
   const p = salvo(10).progresso;
   assert.deepEqual([jaSaiu(p, 'setsu'), jaSaiu(p, 'rai')], [true, false]);
   const chegar = (id, prog, heroi = 'asahi') => {
@@ -198,5 +200,5 @@ test('o texto de chegada muda no andar de quem já saiu, e só nele, com Rai ain
     return Boolean(m.jaSaiu());
   };
   assert.deepEqual([chegar('ninho', p), chegar('vulcao', p)], [true, false]);
-  assert.deepEqual([chegar('vulcao', { ...p, blocos: { ...p.blocos, forja: 1 } }), chegar('ninho', { herois: {}, blocos: {} }), chegar('ninho', { herois: {}, blocos: {} }, 'setsu')], [true, false, true]);
+  assert.deepEqual([chegar('vulcao', { ...p, herois: { ...p.herois, rai: 1 } }), chegar('ninho', { herois: {}, blocos: {} }), chegar('ninho', { herois: {}, blocos: {} }, 'setsu')], [true, false, true]);
 });
