@@ -55,7 +55,9 @@ export class DividaDeSangue extends Poder {
     efeitos.anim('correntes', 7, jogador.x, jogador.y, { escala: raio / 86, duracao: 0.62, camada: nitida, eco: false });
     efeitos.tremer(this.devendo > 0 ? 4 : 2, 220);
     tocar('dividaCobra');
-    horda.noCirculo(jogador.x, jogador.y, raio, (e) => cena.danificar(e, dano, 'divida', jogador.x, jogador.y, 170));
+    let cobrados = 0;
+    horda.noCirculo(jogador.x, jogador.y, raio, (e) => { cobrados++; cena.danificar(e, dano, 'divida', jogador.x, jogador.y, 170); });
+    this.provar(cobrados);
   }
 
   desenhar(tempo) {

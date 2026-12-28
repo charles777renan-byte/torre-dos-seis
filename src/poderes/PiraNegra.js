@@ -60,6 +60,7 @@ export class PiraNegra extends Poder {
       }
       if (!a.e.vivo) { this.acesos[i] = this.acesos[this.acesos.length - 1]; this.acesos.pop(); }
     }
+    this.provar(this.acesos.length);
     this.saltar(n, atributos);
   }
 

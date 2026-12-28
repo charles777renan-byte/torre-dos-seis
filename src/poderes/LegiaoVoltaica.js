@@ -85,6 +85,7 @@ export class LegiaoVoltaica extends Poder {
       horda.prender(e, n.trava);
       cena.danificar(e, n.dano * atributos.dano, 'legiao', e.x, e.y, 0);
     }
+    this.provar(atingidos.size);
     tocar('legiao');
   }
 

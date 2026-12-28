@@ -43,6 +43,7 @@ export class Obelisco extends Poder {
     }
     if (this.t <= 0) return;
     this.t -= dt;
+    if (this.dentro) this.provar(dt);
     this.nasce = Math.max(0, this.nasce - dt);
     if (this.clarear) this.clarao(n, atributos);
     if ((this.golpe -= dt) <= 0) {

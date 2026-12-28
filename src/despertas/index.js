@@ -28,6 +28,21 @@ import { CeuFechado } from './CeuFechado.js';
 import { EternoRetorno } from './EternoRetorno.js';
 import { NoiteSemFim } from './NoiteSemFim.js';
 import { RelogioDoSol } from './RelogioDoSol.js';
+import { MilCortes } from './MilCortes.js';
+import { CaveiraErrante } from './CaveiraErrante.js';
+import { PiaoDoInverno } from './PiaoDoInverno.js';
+import { CasaDosEspelhos } from './CasaDosEspelhos.js';
+import { MatilhaDoTrovao } from './MatilhaDoTrovao.js';
+import { GeneralSemRosto } from './GeneralSemRosto.js';
+import { VermeDasDunas } from './VermeDasDunas.js';
+import { QuedaDosGigantes } from './QuedaDosGigantes.js';
+import { Kraken } from './Kraken.js';
+import { SeteCeus } from './SeteCeus.js';
+import { ValsaDeRubi } from './ValsaDeRubi.js';
+import { MarDeTubaroes } from './MarDeTubaroes.js';
+import { PassosDoTita } from './PassosDoTita.js';
+import { OlharDaMedusa } from './OlharDaMedusa.js';
+import { BalancaDeSangue } from './BalancaDeSangue.js';
 
 /** A classe de cada forma desperta, pela fusão. */
 export const FORMAS = {
@@ -35,4 +50,5 @@ export const FORMAS = {
   tumular: ReiDosTumulos, instante: HoraPartida, martirio: CemVelas, trono: JardimDoRei, rio: DoisRios,
   magma: CaldeiraViva, bosque: MaeDaMata, marCongelado: InvernoInteiro, cerca: TeiaPolar, adiado: UltimoTrovao, exercito: CargaDosSeculos, eclipse: EclipseTotal, revoada: AveDaAlvorada, foices: LuasCeifadoras, furia: InfernoRubro,
   farol: CostaEmChamas, geiser: FendaFervente, glaciar: GargantaBranca, guarda: NauDosAfogados, ferro: EstrelaDeFerro, batimento: LinhaDaVida, moncao: CeuFechado, retrocesso: EternoRetorno, bando: NoiteSemFim, meioDia: RelogioDoSol,
+  dancaTrovao: MilCortes, pira: CaveiraErrante, coroa: PiaoDoInverno, prisma: CasaDosEspelhos, passoTrovao: MatilhaDoTrovao, legiao: GeneralSemRosto, areia: VermeDasDunas, obelisco: QuedaDosGigantes, abismo: Kraken, arcoIris: SeteCeus, rosa: ValsaDeRubi, mareRubra: MarDeTubaroes, brasaEterna: PassosDoTita, eraDePedra: OlharDaMedusa, divida: BalancaDeSangue,
 };

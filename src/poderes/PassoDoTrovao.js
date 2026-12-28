@@ -46,6 +46,7 @@ export class PassoDoTrovao extends Poder {
     this.parado = 0;
     Object.assign(c, { vivo: true, vez: this.vez++, x: jogador.x, y: jogador.y, t: this.dados.dura * this.cena.atributos.aliados, golpe: 0.15 + Math.random() * 0.2, pose: 0 });
     c.sprite.setVisible(true).setFlipX(jogador.olhar < 0);
+    this.provar(1);
   }
 
   avancarClone(c, dt, n, atributos) {

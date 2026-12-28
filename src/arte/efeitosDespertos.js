@@ -5,6 +5,7 @@ import { capsula, elipse, poligono } from './boneco.js';
 import { pintar } from './efeitosDeRai.js';
 import { PINTURAS_2 } from './efeitosDespertos2.js';
 import { PINTURAS_3 } from './efeitosDespertos3.js';
+import { PINTURAS_4 } from './efeitosDespertos4.js';
 import { AZUL, OURO, VAZIO, TAU, mod, grao, xadrez } from './tintaDesperta.js';
 
 const { sin, cos, abs, floor, max, min, hypot, atan2, PI } = Math;
@@ -305,6 +306,7 @@ const PINTURAS = {
   },
   ...PINTURAS_2,
   ...PINTURAS_3,
+  ...PINTURAS_4,
 };
 export const DESENHADAS = Object.keys(PINTURAS);
 

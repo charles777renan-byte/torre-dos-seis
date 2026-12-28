@@ -1,6 +1,6 @@
 # Fusões Despertas
 
-Partes 1, 2 e 3 de 4 (10, 10, 10 e 15), construídas em 28/12/2026. Falta o teste no computador de quem joga.
+As 45 fusões despertam. As quatro partes (10, 10, 10 e 15) foram construídas em 28/12/2026. Falta o teste no computador de quem joga.
 
 ## Como funciona
 
@@ -62,6 +62,26 @@ De novo, cada elemento aparece duas vezes. As 15 que faltam usam cada um três v
 | Retrocesso | 20 desandando de uma vez | **Eterno Retorno** | Quem entra no círculo à sua volta é mandado de volta, e o vulto que fica estoura |
 | Bando Noturno | 6 filhotes voando por 45 s, somando | **Noite sem Fim** | Quem morre mordido vira morcego. Com 26, todos mergulham juntos e trazem vida |
 | Meio-Dia | 36 acertados num só meio-dia | **Relógio do Sol** | Cada batida queima uma hora do relógio e prende a do outro lado. Às doze, queima tudo |
+
+## As quinze da parte 4
+
+| Fusão | Prova | Forma | O que muda |
+|---|---|---|---|
+| Relâmpago em Brasa | 25 sequências com o fôlego cheio | **Mil Cortes** | Riscos ficam no ar e cortam todos juntos. Onde se cruzam, dói mais |
+| Fogo-Fátuo | 28 inimigos com a chama acesa ao mesmo tempo | **Caveira Errante** | Um crânio enorme sopra fogo roxo. A cada 18 mortos em chamas, todos os acesos explodem |
+| Coroa de Granizo | 20 acertados numa só explosão do selo | **Pião do Inverno** | Um pião de gelo ricocheteia pela horda e se parte em doze lanças |
+| Prisma | 15 acertados num só pulso | **Casa dos Espelhos** | O feixe salta entre seis espelhos, fecha uma estrela e dispara para fora |
+| Passo do Trovão | 500 clones deixados pelo caminho | **Matilha do Trovão** | Três lobos de raio atravessam a horda. A cada 4 s uivam e caem raios |
+| Legião Voltaica | 16 acertados numa só troca de lugar | **General sem Rosto** | Um gigante surge no meio da horda girando a alabarda, e o vulto dele repete o golpe |
+| Tempestade de Areia | Areia no tamanho máximo por 180 s, somando | **Verme das Dunas** | Um verme nada por baixo do chão, suga o maior grupo e sobe de boca aberta |
+| Obelisco | 120 s dentro do círculo, somando | **Queda dos Gigantes** | Obeliscos tombam em fila sobre a horda. O círculo que protege anda com você |
+| Abismo | 100 inimigos afundados de vez | **Kraken** | Os braços batem no chão um a um e afundam quem está quase sem vida |
+| Arco-Íris | 25 acertados num só arco | **Sete Céus** | Sete anéis, cada cor com o seu efeito. Ao se fecharem, punem cada efeito |
+| Rosa de Rubi | 120 rosas que explodiram | **Valsa de Rubi** | As pétalas dançam em oito. Depois de 40 cortes, cada uma crava num inimigo e congela |
+| Maré Rubra | 32 acertados numa só maré | **Mar de Tubarões** | Três tubarões caçam num mar à sua volta. Cheio, um gigante cruza a tela |
+| Brasa Eterna | 12 acertados numa só volta do fogo | **Passos do Titã** | Pés de rocha pisam na horda, e cada pegada queima mais três vezes |
+| Era de Pedra | 400 inimigos virados em estátua | **Olhar da Medusa** | O olhar varre a horda e a petrifica. Ela fecha os olhos, e todos se partem juntos |
+| Dívida de Sangue | 20 inimigos cobrados de uma vez | **Balança de Sangue** | Correntes anotam o dano de cada um. A cada 3 s a balança cobra tudo e cai um peso |
 
 ## Decisões pequenas
 
@@ -172,6 +192,39 @@ Dano por segundo da forma contra a fusão no nível 3, e as provas nas subidas d
 
 Conta de cada quadro com 300 inimigos e três formas juntas: de 0,5 a 0,83 milésimo de segundo, contra 0,34 a 0,82 das fusões comuns. O teste `testes/despertas-em-luta.test.js` confere que nenhuma destas formas deixa inimigo preso no ar ou aliado sobrando quando sai de cena.
 
-## Para as próximas partes
+### Parte 4
 
-Uma forma nova pede: a linha em `src/dados/despertas.js`, a classe em `src/despertas/`, o desenho em `src/arte/efeitosDespertos.js` (ou num arquivo ao lado, como `efeitosDespertos3.js`) e a chamada `this.provar(...)` na fusão. O teste `testes/despertas.test.js` confere o resto.
+Dano por segundo da forma contra a fusão no nível 3, e as provas na última rodada dos robôs:
+
+| Forma | Horda | Chefe | Cuidadoso cumpriu | Tempo do meio | Distraído cumpriu |
+|---|---|---|---|---|---|
+| Mil Cortes | 1,4× | 2,0× | 3 de 3 | 7 min 46 s | 7 de 7 |
+| Caveira Errante | 2,8× | 1,9× | 3 de 3 | 17 min 44 s | 3 de 7 |
+| Pião do Inverno | 1,3× | 1,8× | 2 de 3 | 21 min 10 s | 3 de 7 |
+| Casa dos Espelhos | 1,3× | 2,0× | 3 de 3 | 9 min 53 s | 5 de 7 |
+| Matilha do Trovão | 1,3× | 1,9× | 3 de 3 | 2 min 59 s | 7 de 7 |
+| General sem Rosto | 3,0× | 2,6× | 3 de 3 | 9 min 52 s | 7 de 7 |
+| Verme das Dunas | 2,3× | 1,8× | 3 de 3 | 3 min 32 s | 7 de 7 |
+| Queda dos Gigantes | 1,4× | 2,1× | 4 de 4 | 4 min 48 s | 5 de 8 |
+| Kraken | 3,1× | 1,8× | 4 de 4 | 9 min 50 s | 4 de 8 |
+| Sete Céus | 1,3× | 2,1× | 4 de 4 | 10 min 7 s | 6 de 8 |
+| Valsa de Rubi | 1,3× | 1,8× | 4 de 4 | 6 min 7 s | 8 de 8 |
+| Mar de Tubarões | 1,1× | 1,9× | 4 de 4 | 7 min 7 s | 8 de 8 |
+| Passos do Titã | 1,5× | 1,6× | 4 de 4 | 10 min 26 s | 5 de 8 |
+| Olhar da Medusa | 1,2× | 1,8× | 4 de 4 | 8 min 11 s | 6 de 8 |
+| Balança de Sangue | 2,1× | 2,7× | 3 de 4 | 8 min 33 s | 6 de 8 |
+
+- Fogo-Fátuo, Legião, Areia, Abismo e Dívida rendem pouco na medida da horda. Por isso as formas deles aparecem com 2 a 3 vezes, mas dão o mesmo dano que as outras (de 3.900 a 6.100 por segundo).
+- Depois da primeira rodada, ficaram mais fáceis as provas do Fogo-Fátuo (40 para 28), da Coroa (24 para 20), do Prisma (20 para 15), do Abismo (120 para 100) e da Maré (35 para 32). Ficaram mais longas as do Passo do Trovão (300 para 500), da Areia (60 para 180 s) e do Obelisco (60 para 120 s).
+- A cura da Balança caiu para um terço: na primeira rodada o distraído venceu 6 de 6 com ela.
+
+| Robô | Vitórias com despertar | Vitórias sem |
+|---|---|---|
+| Cuidadoso | 100 de 103 (97%) | 81 de 82 (99%) |
+| Distraído | 50 de 214 (23%) | 34 de 198 (17%) |
+
+As vitórias somam as duas rodadas. Conta de cada quadro com 300 inimigos e três formas juntas: de 0,5 a 0,61 milésimo de segundo, contra 0,49 a 0,77 das fusões comuns.
+
+## Para uma forma nova
+
+Uma forma nova pede: a linha em `src/dados/despertas.js`, a classe em `src/despertas/`, o desenho em `src/arte/efeitosDespertos.js` (ou num arquivo ao lado, como `efeitosDespertos4.js`) e a chamada `this.provar(...)` na fusão. O teste `testes/despertas.test.js` confere o resto.

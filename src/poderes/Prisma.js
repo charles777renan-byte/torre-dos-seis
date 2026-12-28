@@ -68,6 +68,7 @@ export class Prisma extends Poder {
       if (this.pulsos === dados.pulsos) horda.prender(e, n.congela, n.dano * atributos.dano, 'prisma');
       cena.danificar(e, n.dano * atributos.dano, 'prisma', this.x, this.y, 15);
     }
+    this.provar(atingidos.size);
     cena.efeitos.tremer(1, 60);
   }
 

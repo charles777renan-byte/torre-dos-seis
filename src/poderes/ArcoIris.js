@@ -49,6 +49,7 @@ export class ArcoIris extends Poder {
       for (let i = feitas; i <= k && e.vivo; i++) this.colorir(i, e, o, n, atributos);
       o.passou.set(e, k + 1);
     });
+    this.provar(o.passou.size);
     if (o.d > dados.alcance) this.arco = null;
   }
 

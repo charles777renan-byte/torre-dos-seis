@@ -116,6 +116,6 @@ export class TeiaPolar extends forma(Poder, 'cerca') {
       ziguezague(g, a.x, a.y - 6, b.x, b.y - 6, 0x5ac8ff, tempo, i, 1.4);
     });
     if (aceso) for (const [i, [x, y, x2, y2]] of this.antes.entries()) { g.lineStyle(13, 0x3a8ad0, 0.8).lineBetween(x, y - 6, x2, y2 - 6); ziguezague(g, x, y - 6, x2, y2 - 6, 0xffe14a, tempo, i, 3); }
-    for (const p of this.nos) if (p.vivo) p.sprite.setVisible(true).setFrame(Math.floor(tempo * 6 + p.x) % 3).setPosition(Math.round(p.x), Math.round(p.y) + 6 - Math.round(p.nasce * 90)).setDepth(p.y > this.cena.jogador.y ? 20.3 : 10.8);
+    for (const p of this.nos) if (p.vivo) p.sprite.setVisible(true).setFrame(Math.floor(tempo * 6 + Math.abs(p.x)) % 3).setPosition(Math.round(p.x), Math.round(p.y) + 6 - Math.round(p.nasce * 90)).setDepth(p.y > this.cena.jogador.y ? 20.3 : 10.8);
   }
 }

@@ -44,10 +44,13 @@ export class BrasaEterna extends Poder {
     cena.efeitos.fogo.explode(6, x, y);
     if (feitas) cena.efeitos.tremer(1.5, 90);
     tocar(feitas ? 'brasaVolta' : 'brasaEterna', { x, y });
+    let pegos = 0;
     cena.horda.noCirculo(x, y, raio, (e) => {
+      pegos++;
       cena.horda.queimar(e, dados.tempoQueima, dados.queima * forca, 'brasaEterna');
       cena.danificar(e, n.dano * forca, 'brasaEterna', x, y, 60);
     });
+    if (feitas) this.provar(pegos);
   }
 
   desenhar(tempo) {
@@ -59,7 +62,7 @@ export class BrasaEterna extends Poder {
       if (!ha) continue;
       // O mostrador fecha conforme a hora chega.
       const escala = area * (1 + b.feitas * 0.15);
-      b.chao.setFrame(Math.floor(tempo * 6 + b.x) % 4).setPosition(Math.round(b.x), Math.round(b.y)).setScale(escala).setAlpha(b.t < 0.6 ? 1 : 0.5);
+      b.chao.setFrame(Math.floor(tempo * 6 + Math.abs(b.x)) % 4).setPosition(Math.round(b.x), Math.round(b.y)).setScale(escala).setAlpha(b.t < 0.6 ? 1 : 0.5);
       b.hora.setFrame(Math.min(7, Math.floor((1 - b.t / this.dados.intervalo) * 8))).setPosition(Math.round(b.x), Math.round(b.y)).setScale(escala);
     }
   }

@@ -1,4 +1,4 @@
-// As formas da parte 3 numa luta sem tela: ferem, não fazem conta errada e devolvem ao chão tudo o que pegaram.
+// As formas das partes 3 e 4 numa luta sem tela: ferem, não fazem conta errada e devolvem ao chão tudo o que pegaram.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -11,7 +11,7 @@ const { Horda } = await import('../src/entidades/Horda.js');
 const { Perigos } = await import('../src/entidades/Perigos.js');
 const { FUSOES } = await import('../src/dados/fusoes.js');
 const { FORMAS } = await import('../src/despertas/index.js');
-const PARTE_3 = ['farol', 'geiser', 'glaciar', 'guarda', 'ferro', 'batimento', 'moncao', 'retrocesso', 'bando', 'meioDia'];
+const PARTES_3_E_4 = ['farol', 'geiser', 'glaciar', 'guarda', 'ferro', 'batimento', 'moncao', 'retrocesso', 'bando', 'meioDia', 'dancaTrovao', 'pira', 'coroa', 'prisma', 'passoTrovao', 'legiao', 'areia', 'obelisco', 'abismo', 'arcoIris', 'rosa', 'mareRubra', 'brasaEterna', 'eraDePedra', 'divida'];
 const DT = 1 / 60;
 
 function luta(id, { chefe = false } = {}) {
@@ -19,11 +19,11 @@ function luta(id, { chefe = false } = {}) {
   const cena = {
     estado: { tempo: 0, andar: 1, nivel: 5, vida: 60, equipamento: { efeitos: {}, frio: 0 } }, atuais: { efeitos: 1 }, atributos: { vidaMax: 100, aliados: 1 }, ferida: 0.5, aliados: [], poderes: {}, golpes: 0, curou: 0,
     add: { image: () => imagem, graphics: () => imagem }, energia: { soltar: nada }, especial: { ritmoDe: () => 1 }, dicas: { mostrar: nada },
-    efeitos: { anim: nada, fagulhas: nada, queda: nada, marcar: nada, tremer: nada, raio: nada, luz: solto.a, sombras: solto.a, pedacos: solto.a },
+    efeitos: { anim: nada, fagulhas: nada, queda: nada, marcar: nada, tremer: nada, raio: nada, imagem: nada, corte: nada, fogo: solto.a, luz: solto.a, sombras: solto.a, pedacos: solto.a },
     mundo: { velocidade: 1, evento: null, agora: null, chefes: [], andar: { massa: 'slime' } }, chao: { em: () => 'firme' },
-    curarPontos(n) { cena.curou += n; },
+    curarPontos(n) { cena.curou += n; }, pagarVida: nada, folha: 'a', quadro: (q) => q,
   };
-  cena.jogador = { cena, x: 0, y: 0, dir: { x: 0, y: 0 }, olhar: 1, parada: true, ferir: nada };
+  cena.jogador = { cena, x: 0, y: 0, dir: { x: 0, y: 0 }, olhar: 1, parada: true, ferir: nada, posar: nada };
   cena.perigos = new Perigos(cena);
   cena.horda = new Horda(cena);
   const poder = new FORMAS[id](cena, FUSOES[id], id);
@@ -41,7 +41,7 @@ function luta(id, { chefe = false } = {}) {
   return { cena, poder };
 }
 
-for (const id of PARTE_3) {
+for (const id of PARTES_3_E_4) {
   test(`${id}: fere a horda e o chefe, e ao sair não deixa ninguém no ar nem aliado sobrando`, () => {
     for (const quando of [1.3, 3.7, 6.1, 9.4]) {
       const { cena, poder } = luta(id);

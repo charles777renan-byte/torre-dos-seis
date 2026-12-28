@@ -20,12 +20,13 @@ const { larguraDe } = await import('../src/arte/fonte.js');
 const IDS = Object.keys(DESPERTAS);
 const com = (poderes) => Object.assign(criarEstado(), { poderes });
 
-test('as trinta primeiras usam cada elemento exatamente seis vezes', () => {
-  assert.equal(IDS.length, 30);
+test('as quarenta e cinco fusões despertam, e cada elemento aparece nove vezes', () => {
+  assert.equal(IDS.length, 45);
   const conta = {};
   for (const id of IDS) for (const e of FUSOES[id].par) conta[e] = (conta[e] ?? 0) + 1;
-  assert.deepEqual(conta, Object.fromEntries(Object.keys(conta).map((e) => [e, 6])));
+  assert.deepEqual(conta, Object.fromEntries(Object.keys(conta).map((e) => [e, 9])));
   assert.equal(Object.keys(conta).length, ELEMENTOS.length);
+  assert.deepEqual([...IDS].sort(), Object.keys(FUSOES).sort());
   assert.deepEqual(Object.keys(FORMAS).sort(), [...IDS].sort());
   assert.deepEqual([...DESENHADAS].sort(), [...IDS].sort());
 });
@@ -46,8 +47,8 @@ test('a prova só conta com a fusão no máximo, e quem cumpre desperta uma vez'
     assert.equal(comForma(e, id, FUSOES[id]).nome, DESPERTAS[id].nome);
     assert.equal(comForma(e, id, FUSOES[id]).icone, FUSOES[id].icone);
   }
-  const semProva = com({ prisma: 3 });
-  assert.equal(contarProva(semProva, 'prisma', 999), false, 'as outras 15 ainda não têm prova');
+  const magia = com({ fogo: 3 });
+  assert.equal(contarProva(magia, 'fogo', 999), false, 'só fusão tem prova');
 });
 
 test('a subida guardada traz a forma e a prova; número estragado sai sozinho', () => {

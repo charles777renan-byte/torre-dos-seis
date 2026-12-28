@@ -31,6 +31,7 @@ export class RosaDeRubi extends Poder {
       if (r.t <= 0) { this.recolher(r); continue; } // ninguém pisou: ela murcha
       if (r.nasce > 0 || !this.pisaram(r)) continue;
       this.recolher(r);
+      this.provar(1);
       this.explodir(r, n, atributos);
     }
     for (const p of this.petalas) if (p.t > 0) this.voar(p, dt, n, atributos);
@@ -116,12 +117,12 @@ export class RosaDeRubi extends Poder {
     for (const r of this.rosas) {
       if (r.t <= 0) continue;
       const armada = r.nasce <= 0;
-      const q = armada ? 3 + (Math.floor(tempo * 3 + r.x) % 2) : Math.min(2, Math.floor((NASCE - r.nasce) / 0.12));
+      const q = armada ? 3 + (Math.floor(tempo * 3 + Math.abs(r.x)) % 2) : Math.min(2, Math.floor((NASCE - r.nasce) / 0.12));
       const acaba = r.t < 1.5 && Math.floor(tempo * 10) % 2;
       const x = Math.round(r.x);
       const y = Math.round(r.y);
       r.sprite.setFrame(q).setPosition(x, y).setAlpha(acaba ? 0.5 : 1);
-      r.chao.setFrame(armada ? 1 + (Math.floor(tempo * 4 + r.x) % 2) : 0).setPosition(x, y).setAlpha(acaba ? 0.4 : 0.9);
+      r.chao.setFrame(armada ? 1 + (Math.floor(tempo * 4 + Math.abs(r.x)) % 2) : 0).setPosition(x, y).setAlpha(acaba ? 0.4 : 0.9);
     }
     for (const p of this.petalas) if (p.t > 0) p.sprite.setPosition(Math.round(p.x), Math.round(p.y));
   }

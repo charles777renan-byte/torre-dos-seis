@@ -189,4 +189,96 @@ export const DESPERTAS = {
     resumo: 'Um relógio de sol se abre no chão. Cada batida queima uma hora inteira e prende a do outro lado. Às doze, queima tudo.',
     forca: 1.6, noChefe: 2.1, raio: 160, ritmo: 0.34, abre: 0.3, salta: 5, batida: 1.6, prende: 0.5, doze: 1.1, alem: 1.15, solta: 95,
   },
+
+  // Parte 4
+  dancaTrovao: {
+    nome: 'Mil Cortes', cor: 0xffd070,
+    prova: { texto: 'Solte 25 sequências com o fôlego cheio.', curto: 'com fôlego cheio', meta: 25 },
+    resumo: 'Você risca o ar de inimigo em inimigo. Num piscar de olhos, todos os riscos cortam juntos. Onde se cruzam, dói mais.',
+    forca: 1.8, noChefe: 2.9, riscos: 9, entre: 0.045, pausa: 0.26, some: 0.24, recarga: 1.15, longe: 205, passa: 46, largura: 22, cruzado: 0.45, maximo: 3,
+  },
+  pira: {
+    nome: 'Caveira Errante', cor: 0xc890ff,
+    prova: { texto: 'Tenha 28 inimigos com a chama acesa ao mesmo tempo.', curto: 'acesos juntos', meta: 28, melhor: true },
+    resumo: 'Um crânio enorme caça a horda e sopra fogo roxo. A cada 18 mortos em chamas ele gargalha, e todos os acesos explodem.',
+    forca: 1.3, noChefe: 0.74, velocidade: 125, perto: 62, sopro: 118, abre: 0.5, ritmo: 0.3, parteSopro: 0.9, almas: 18, doChefe: 1, raioEstouro: 40, estouro: 2.4,
+  },
+  coroa: {
+    nome: 'Pião do Inverno', cor: 0xc8f8ff,
+    prova: { texto: 'Acerte 20 inimigos com uma só explosão do selo.', curto: 'numa só explosão', meta: 20, melhor: true },
+    resumo: 'As lâminas viram um pião de gelo que ricocheteia pela horda. Rachado de tanto bater, ele se parte em doze lanças.',
+    forca: 2, noChefe: 0.25, velocidade: 330, raio: 34, intervalo: 0.3, passa: 34, longe: 175, lancas: 12, corre: 420, voo: 0.55, raioLanca: 15, lanca: 0.8, renasce: 0.45,
+  },
+  prisma: {
+    nome: 'Casa dos Espelhos', cor: 0xe8f4ff,
+    prova: { texto: 'Acerte 15 inimigos com um só pulso do prisma.', curto: 'num só pulso', meta: 15, melhor: true },
+    resumo: 'Seis espelhos giram à sua volta, e o feixe salta de um a outro até fechar uma estrela. Fechada, seis raios saem dela.',
+    forca: 2, noChefe: 0.58, raio: 112, salto: 0.09, ritmo: 0.22, brilha: 0.7, recarga: 0.95, giro: 0.45, largura: 20, fora: 150, fim: 2.2, dura: 0.3,
+  },
+  passoTrovao: {
+    nome: 'Matilha do Trovão', cor: 0xd8ff8a,
+    prova: { texto: 'Deixe 500 clones pelo caminho.', curto: 'clones', meta: 500 },
+    resumo: 'Os clones viram três lobos de raio que atravessam a horda, mais rápidos se você corre. A cada 4 s uivam, e o céu responde.',
+    forca: 1.7, noChefe: 0.72, lobos: 3, velocidade: 270, correndo: 1.35, passa: 44, raio: 25, intervalo: 0.32, longe: 180, cada: 4, uivo: 0.5, raios: 3, raioDoRaio: 34, ajuda: 0.1,
+  },
+  legiao: {
+    nome: 'General sem Rosto', cor: 0xc8a0ff,
+    prova: { texto: 'Acerte 16 inimigos com uma só troca de lugar.', curto: 'numa só troca', meta: 16, melhor: true },
+    resumo: 'Os soldados viram um gigante que some e surge no meio da horda, girando a alabarda. O vulto dele repete o golpe onde estava.',
+    forca: 2.2, noChefe: 0.26, recarga: 0.95, adianta: 0.02, minimo: 0.5, raio: 74, avisa: 0.16, vulto: 0.5, parteVulto: 0.6, caminho: 0.5, cada: 7, cerco: 6, longe: 88,
+  },
+  areia: {
+    nome: 'Verme das Dunas', cor: 0xf0d090,
+    prova: { texto: 'Mantenha a areia no tamanho máximo por 180 s, somando tudo.', curto: 'no máximo', meta: 180, sufixo: ' s' },
+    resumo: 'Algo enorme nada debaixo da areia. Ele fareja o maior grupo, suga todos para um ponto e sobe com a boca aberta.',
+    forca: 4.5, noChefe: 0.32, nada: 150, correndo: 90, avisa: 0.45, fica: 0.75, ritmo: 0.22, raio: 62, suga: 170, sobe: 2.2, mastiga: 0.7, descanso: 0.35, ajuda: 0.08,
+  },
+  obelisco: {
+    nome: 'Queda dos Gigantes', cor: 0xffeca0,
+    prova: { texto: 'Fique 120 s dentro do círculo, somando tudo.', curto: 'no círculo', meta: 120, sufixo: ' s' },
+    resumo: 'Obeliscos gigantes tombam sobre a horda, e da ponta de cada um nasce o próximo. O círculo que protege anda com você.',
+    forca: 2.6, noChefe: 0.27, recarga: 1.7, fila: 4, nasce: 0.2, tomba: 0.26, fica: 0.5, longo: 112, largura: 46, ponta: 46, parteDaPonta: 0.7, circulo: 0.6,
+  },
+  abismo: {
+    nome: 'Kraken', cor: 0x9088f0,
+    prova: { texto: 'Afunde de vez 100 inimigos.', curto: 'afundados', meta: 100 },
+    resumo: 'Das poças sobe um kraken. Os oito braços batem no chão, um depois do outro, e afundam de vez quem está quase sem vida.',
+    forca: 1.4, noChefe: 0.9, cada: 0.24, bate: 0.2, some: 0.26, longo: 132, largura: 30, puxao: 55, puxaAte: 140, mora: 4.5, mergulha: 0.4, cabeca: 40, fuga: 95,
+  },
+  arcoIris: {
+    nome: 'Sete Céus', cor: 0xfff0c0,
+    prova: { texto: 'Acerte 25 inimigos com um só arco.', curto: 'num só arco', meta: 25, melhor: true },
+    resumo: 'Sete anéis se abrem em volta de você, cada cor com o seu efeito. Depois se fecham de uma vez e punem cada efeito.',
+    forca: 3, noChefe: 0.77, faixa: 21, comeco: 20, abre: 0.08, dura: 1.7, ritmo: 0.4, fecha: 0.3, recarga: 0.5, curaMaxima: 6,
+  },
+  rosa: {
+    nome: 'Valsa de Rubi', cor: 0xff7a70,
+    prova: { texto: 'Faça 120 rosas explodirem.', curto: 'rosas', meta: 120 },
+    resumo: 'As pétalas dançam em volta de você, desenhando um oito. Depois de 40 cortes, cada uma voa para um inimigo e o congela.',
+    forca: 1.2, noChefe: 2, petalas: 28, giro: 1.7, roda: 0.55, sozinha: 6, largo: 128, alto: 74, raio: 13, intervalo: 0.35, cortes: 40, mira: 0.35, voa: 0.26, alcance: 230, estouro: 28, parte: 1.1, volta: 0.5, cura: 3,
+  },
+  mareRubra: {
+    nome: 'Mar de Tubarões', cor: 0xe85a50,
+    prova: { texto: 'Acerte 32 inimigos com uma só maré.', curto: 'numa só maré', meta: 32, melhor: true },
+    resumo: 'A maré vira um mar, e três tubarões caçam nele. Quando os abates enchem o mar, um gigante atravessa a tela saltando.',
+    forca: 1.1, noChefe: 0.24, raio: 105, tubaroes: 3, cada: 0.7, salto: 0.42, raioMordida: 34, mordida: 0.55, meia: 48, cruza: 0.95,
+  },
+  brasaEterna: {
+    nome: 'Passos do Titã', cor: 0xffa050,
+    prova: { texto: 'Acerte 12 inimigos com uma só volta do fogo.', curto: 'numa só volta', meta: 12, melhor: true },
+    resumo: 'Um titã invisível pisa na horda, um pé depois do outro. Cada pegada em brasa volta a queimar três vezes, mais forte.',
+    forca: 1.8, noChefe: 0.68, cada: 0.62, cai: 0.2, passo: 66, lado: 15, raio: 46, volta: 1, parte: 0.35, longe: 190,
+  },
+  eraDePedra: {
+    nome: 'Olhar da Medusa', cor: 0xb8d8a0,
+    prova: { texto: 'Transforme 400 inimigos em estátua.', curto: 'estátuas', meta: 400 },
+    resumo: 'A cabeça da Medusa varre a horda com o olhar, e quem ela vê vira pedra. Quando ela fecha os olhos, todos se partem juntos.',
+    forca: 2.2, noChefe: 0.36, alcance: 175, abre: 0.42, giro: 2.4, porSegundo: 16, limite: 24, olha: 2.3, fecha: 0.5, ritmo: 0.35, parteOlhar: 0.3, raio: 36, quebra: 0.8,
+  },
+  divida: {
+    nome: 'Balança de Sangue', cor: 0xf07060,
+    prova: { texto: 'Cobre a dívida de 20 inimigos de uma vez.', curto: 'de uma vez', meta: 20, melhor: true },
+    resumo: 'Correntes marcam quem está por perto e anotam o dano que cada um sofre. A cada 3 s a balança cobra tudo, e um peso cai.',
+    forca: 2, noChefe: 0.4, cada: 3, alcance: 135, marcados: 18, porSegundo: 14, anota: 0.35, teto: 2.5, parte: 0.8, raioPeso: 72, peso: 1.6, cai: 0.32, cura: 0.08, paga: 0.25,
+  },
 };
