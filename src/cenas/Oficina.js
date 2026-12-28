@@ -100,7 +100,7 @@ export class Oficina extends Phaser.Scene {
     const sai = podeSair(c, q);
     const feita = q.raridade >= UNICO;
     const usam = quemUsa(c, q);
-    const preso = feita ? 'Só existe uma desta: ela não pode ser vendida.' : usam.length ? `${usam.map((h) => HEROIS[h].nome).join(' e ')} ${usam.length > 1 ? 'estão' : 'está'} com ela.` : 'Ela está trancada.';
+    const preso = MODELOS[q.modelo].fixa ? 'Só existe uma desta: ela não pode ser vendida.' : usam.length ? `${usam.map((h) => HEROIS[h].nome).join(' e ')} ${usam.length > 1 ? 'estão' : 'está'} com ela.` : 'Ela está trancada.';
     const { dono } = MODELOS[q.modelo];
     const faltam = PECAS_DA_FORJA - usa.length;
     // Há peça livre à vista, mas ela é a última do modelo: a forja a poupa, e a tela diz por quê.
@@ -108,7 +108,7 @@ export class Oficina extends Phaser.Scene {
     return [
       ['subir', 'U', custo ? `Nível: ${custo}` : 'No máximo', 'ouro', custo && c.moedas >= custo, custo ? `Subir de nível custa ${custo} moedas, e você tem ${c.moedas}.` : 'Esta peça já está no nível máximo.'],
       ['forjar', 'F', 'Forjar', 'ouro', usa.length === PECAS_DA_FORJA, feita ? 'Peças feitas à mão não passam pela forja.' : q.raridade >= RARIDADE_MAXIMA ? 'Mítico é o mais alto que a forja alcança.' : poupada ? `${faltam > 1 ? 'Faltam' : 'Falta'} ${faltam}. A última cópia de uma peça de herói não é gasta.` : `A forja gasta ${PECAS_DA_FORJA} peças de raridade ${RARIDADES[q.raridade].nome}, livres e destrancadas. Faltam ${faltam}.`],
-      ['vender', 'V', feita ? 'Vender' : `Vender: ${valorDeVenda(q)}`, 'vermelho', sai, preso],
+      ['vender', 'V', MODELOS[q.modelo].fixa ? 'Vender' : `Vender: ${valorDeVenda(q)}`, 'vermelho', sai, preso],
       ['trancar', 'T', q.trancada ? 'Soltar' : 'Trancar', 'pedra', true],
     ];
   }

@@ -301,7 +301,7 @@ export class Horda {
   /** Encostou em você. A Disparada acesa atropela os comuns; quem está manso não fere. */
   encostar(e, dano, contato = false) {
     const { jogador } = this.cena;
-    if (!e.elite && jogador.atropelar?.(e)) return;
+    if (!e.elite && (this.cena.dons?.atropela?.(e) || jogador.atropelar?.(e))) return;
     if (e.manso <= 0) jogador.ferir(dano, e.tipo, contato);
   }
 

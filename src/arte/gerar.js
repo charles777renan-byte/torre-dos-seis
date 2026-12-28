@@ -14,6 +14,7 @@ import { gerarEfeitosDeCaminhos } from './efeitosDeCaminhos.js';
 import { gerarEfeitosDeTracos } from './efeitosDeTracos.js';
 import { gerarEfeitosDeImpacto } from './efeitosDeImpacto.js';
 import { gerarEfeitosDeMagias } from './efeitosDeMagias.js';
+import { gerarLuz } from './luz.js';
 import { gerarBrilhos } from './brilhos.js';
 import { gerarPaisagem } from './paisagem.js';
 import { gerarBanca } from './banca.js';
@@ -160,6 +161,7 @@ export function gerarTexturas(cena, primeiras = []) {
   gerarEfeitosDeTracos(cena);
   gerarEfeitosDeImpacto(cena);
   gerarEfeitosDeMagias(cena);
+  gerarLuz(cena);
   gerarEfeitosDePecas(cena);
   gerarPaisagem(cena);
   gerarBanca(cena);

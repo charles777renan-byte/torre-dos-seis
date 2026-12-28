@@ -1,13 +1,14 @@
 // Efeitos dos golpes corpo a corpo e das habilidades próprias de cada herói, em tons chapados.
 import { PALETA as P } from './paleta.js';
-import { folha, corte } from './efeitosDePoder.js';
+import { folha, rastro } from './efeitosDePoder.js';
 
 const TAU = Math.PI * 2;
 const mod = (a, n) => ((a % n) + n) % n;
 
 export function gerarEfeitosDeGolpe(cena) {
-  corte(cena, 'arco_cajado', 1.15, [P.w, P.Y, P.y, P.z]);
-  corte(cena, 'giro_vento', Math.PI, [P.w, P.W, P.B, P.D]);
+  rastro(cena, 'arco_cajado', 1.15, ['#ffffff', '#fff0a0', '#ffc23c', '#ff7a2c', '#b8341c']);
+  rastro(cena, 'giro_vento', 2.5, ['#ffffff', '#d4fff0', '#7cf0c8', '#2cb894', '#146858']);
+  rastro(cena, 'arco_martelo', 1.35, ['#ffffff', '#dcf6ff', '#96dcff', '#4a9ce8', '#2458a8']);
 
   // Chão rachado, visto de cima e um pouco achatado: raio 44. As fendas abrem, brilham e esfriam.
   folha(cena, 'racha_chao', 7, 96, 72, (q, dx, dy0) => {

@@ -12,7 +12,7 @@ import { NIVEL_MAX_PODER } from '../dados/jogador.js';
 import { NIVEL_MAX_AMULETO } from '../dados/amuletos.js';
 import { HEROIS, HEROI_PADRAO, JOGAVEIS } from '../dados/herois.js';
 import { CHEFES } from '../dados/chefes.js';
-import { EPICO, LENDARIO, MITICO, MODELOS } from '../dados/equipamentos.js';
+import { EPICO, LENDARIO, MITICO, UNICO, MODELOS } from '../dados/equipamentos.js';
 import { equipadas, lerColecao, modelosDe } from './equipamentos.js';
 import { INIMIGOS } from '../dados/inimigos.js';
 import { aplicarCarta, dadosDoPoder, fusoesDisponiveis } from './cartas.js';
@@ -75,14 +75,20 @@ export const AJUSTES = {
   ritmo: 1, // velocidade do jogo
 };
 
-/** O que dá para vestir na sala: nada, a sua roupa, as três peças do herói numa raridade, ou as duas gerais da Forja. */
-export const PECAS_NO_TREINO = { nenhuma: 'Nenhuma', minhas: 'Minhas', epico: 'Épicas', lendario: 'Lendárias', mitico: 'Míticas', forja: 'Forja' };
+/** O que dá para vestir na sala: nada, a sua roupa, as três peças do herói numa raridade, ou uma das "Raras", que o botão vai trocando. */
+export const PECAS_NO_TREINO = { nenhuma: 'Nenhuma', minhas: 'Minhas', epico: 'Épicas', lendario: 'Lendárias', mitico: 'Míticas', forja: 'Raras' };
+/** As que cabem em qualquer herói. Cada Única vem sozinha, porque só se veste uma. As Secretas ficam para você achar. */
+export const RARAS_NO_TREINO = { forja: 'as duas da Forja', nascidas: 'três que nascem Míticas', prodigio: MODELOS.prodigio.nome, ...Object.fromEntries(Object.entries(MODELOS).filter(([, m]) => m.fixa === UNICO).map(([id, m]) => [id, m.nome])) };
+/** A próxima da roda, ou a primeira para quem vem de fora dela. */
+export function girarRaras(escolha) { const ids = Object.keys(RARAS_NO_TREINO); return ids[(ids.indexOf(escolha) + 1) % ids.length]; }
 const RARIDADE_NO_TREINO = { epico: EPICO, lendario: LENDARIO, mitico: MITICO };
 
 /** Peças com que a sala começa. "minhas" são as que o herói veste no progresso; quem ainda está preso leva a cópia que receberia ao ser solto. */
 export function pecasDoTreino(escolha, heroi, colecao) {
   if (escolha === 'minhas') return equipadas(lerColecao(colecao, [HEROI_PADRAO, heroi]), heroi);
   if (escolha === 'forja') return Object.keys(MODELOS).filter((id) => MODELOS[id].bloco === 3 && !MODELOS[id].dono).map((modelo, i) => ({ n: i + 1, modelo, raridade: LENDARIO, nivel: 1, extra: null }));
+  if (escolha === 'nascidas') return ['estelar', 'desmedido', 'dado'].map((modelo, i) => ({ n: i + 1, modelo, raridade: MITICO, nivel: 1, extra: null }));
+  if (RARAS_NO_TREINO[escolha]) return [{ n: 1, modelo: escolha, raridade: MODELOS[escolha].fixa, nivel: 1, extra: null }];
   const raridade = RARIDADE_NO_TREINO[escolha];
   return raridade === undefined ? [] : modelosDe(heroi).map((modelo, i) => ({ n: i + 1, modelo, raridade, nivel: 1, extra: null }));
 }

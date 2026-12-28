@@ -9,7 +9,7 @@ import { TRACOS } from '../dados/tracos.js';
 import { RELIQUIAS } from '../dados/reliquias.js';
 import { MORADORES } from '../dados/vila.js';
 import { mora } from '../sistemas/vila.js';
-import { EFEITOS, MODELOS, UNICO, SECRETO } from '../dados/equipamentos.js';
+import { EFEITOS, MODELOS, MITICO, UNICO, SECRETO, NASCIDAS_MITICAS } from '../dados/equipamentos.js';
 import { combinaCom, conjuntoDe, descreverConjunto, descreverPeca, equipadas, modelosDe } from '../sistemas/equipamentos.js';
 import { EMBLEMAS } from '../dados/emblemas.js';
 import { ESPECIAIS } from '../dados/especiais.js';
@@ -162,7 +162,7 @@ export class Grimorio extends Phaser.Scene {
       return {
         id, visto, raridade, nome: secreta ? '???' : d.nome, icone: d.icone, cor: d.cor, extra: visto && !m.fixa ? `Melhor até agora: ${d.raridade}` : d.espaco,
         // Únicos mostram a condição; Secretos, só o enigma, até você achar.
-        falta: m.fixa === UNICO ? `${m.pede}.` : m.fixa ? `${m.enigma}.` : m.bloco === 3 ? 'Os guardiões da Forja deixam escolher esta peça.' : m.bloco === 2 ? 'Os guardiões das Geleiras deixam escolher esta peça.' : 'Cada chefe vencido deixa escolher uma peça.',
+        falta: m.fixa === MITICO ? `Do andar ${NASCIDAS_MITICAS.andar} em diante, um guardião pode trazer esta peça. Só existe uma.` : m.fixa === UNICO ? `${m.pede}.` : m.fixa ? `${m.enigma}.` : m.bloco === 3 ? 'Os guardiões da Forja deixam escolher esta peça.' : m.bloco === 2 ? 'Os guardiões das Geleiras deixam escolher esta peça.' : 'Cada chefe vencido deixa escolher uma peça.',
         texto: [...(m.fixa ? [] : d.linhas.map((t) => `${t}.`)), ...d.dons.map((o) => `${o.nome}: ${o.texto}.`)].join('\n'), preco: d.preco && `${d.preco}.`,
       };
     };
@@ -173,7 +173,7 @@ export class Grimorio extends Phaser.Scene {
       heroi: h, nome: HEROIS[h].nome, verbo: 'achadas',
       itens: modelosDe(h).map((id) => ({ combina: combinaCom(id), ...peca([id, MODELOS[id]]), nome: MODELOS[id].nome, antes: `${EFEITOS[id].nome}, no Épico: ${EFEITOS[id].texto}.\n${EFEITOS[id].nome} II, no Lendário: ${EFEITOS[id].segunda}.`, falta: `Só ${HEROIS[h].nome} veste. Os chefes dos andares pares trazem uma destas.` })),
     }));
-    return [{ nome: 'Únicas', verbo: 'achadas', itens: de((f) => f === UNICO) }, { nome: 'Secretas', verbo: 'achadas', itens: de((f) => f === SECRETO) }];
+    return [{ nome: 'Míticas de nascença', verbo: 'achadas', itens: de((f) => f === MITICO) }, { nome: 'Únicas', verbo: 'achadas', itens: de((f) => f === UNICO) }, { nome: 'Secretas', verbo: 'achadas', itens: de((f) => f === SECRETO) }];
   }
 
   /** As oito Rupturas estão sempre à vista. "ativa" é a que uma magia desta subida já tem. */

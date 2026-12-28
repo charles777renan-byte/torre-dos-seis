@@ -24,6 +24,11 @@ export const UNICO = 6;
 export const SECRETO = 7;
 /** Até onde o sorteio e a forja chegam. */
 export const RARIDADE_MAXIMA = MITICO;
+/**
+ * Míticas de nascença: modelos que só existem em Mítico, um de cada. Do andar "andar" em diante, um guardião pode trazer uma no lugar de uma
+ * das três peças. "chance" é por bloco da torre; depois de "protegida" guardiões sem nenhuma, a seguinte é certa.
+ */
+export const NASCIDAS_MITICAS = { andar: 5, chance: [0, 0.1, 0.16, 0.22, 0.28], protegida: 6 };
 /** Peça viva: cada chefe vencido na partida a deixa mais forte. */
 export const VIVA = { porChefe: 0.1, maximo: 0.5 };
 /** Depois de tantas ofertas de chefe sem nada Épico ou melhor, a próxima traz um. */
@@ -117,6 +122,16 @@ export const EFEITOS = {
   tear: { nome: 'Fios Ligados', texto: 'Até 5 inimigos feridos ficam ligados: 15% do dano de um passa para os outros. O Bosque Faminto ganha +2 vinhas', ligados: 5, passa: 0.15, ritmo: 0.2, alcance: 260, vinhas: 2 },
   quinta: { nome: 'Quinta Ponta', texto: 'Você ganha um quinto espaço de poder', fixo: true },
   veu: { nome: 'Última Hora', texto: 'Uma vez por partida, a morte não é o fim: você volta com metade da vida', vida: 0.5, raio: 170, dano: 120, danoPorNivel: 8, empurrao: 420, invulneravel: 2.5, fixo: true },
+  estelar: { nome: 'Constelação', texto: 'A cada 8 abates, uma estrela nasce onde o inimigo caiu. Com 6, elas se ligam e queimam quem está dentro do desenho', segunda: 'Uma estrela cadente cai em cada ponta do desenho', abates: 8, estrelas: 6, entre: 0.45, vao: 46, alcance: 210, solta: 400, liga: 0.5, some: 0.45, folga: 12, dano: 95, danoPorNivel: 9.5, empurrao: 0, raioDaCadente: 34, parteDaCadente: 0.6, intervalo: 0.08 },
+  desmedido: { nome: 'Grande Demais', texto: 'Com 80 abates, você dobra de tamanho por 6 s: os comuns não ferem você, e cada passo treme o chão. Volta em 12 s', segunda: 'Ao encolher, você cai com tudo e joga a horda longe', abates: 80, dura: 6, espera: 12, vezes: 2, passo: 38, raio: 58, dano: 55, danoPorNivel: 5, empurrao: 120, raioDaQueda: 125, parteDaQueda: 3, empurraoDaQueda: 420 },
+  dado: { nome: 'Sorte Lançada', texto: 'A cada 12 s, um dado rola: vento, gelo, mana, cura ou fúria. No 6, tudo de uma vez', segunda: 'Rolam dois dados. Se derem igual, os dois valem em dobro', espera: 12, rola: 0.75, mostra: 1.1, raio: 125, dano: 70, danoPorNivel: 6.5, empurrao: 420, prende: 1.1, mana: 0.1, cura: 3, furia: 0.25, dura: 5 },
+  prodigio: { nome: 'Salto de Nível', texto: 'Cada nível que você sobe puxa toda a mana do chão e solta uma onda que joga a horda longe', segunda: 'A onda também fere quem está em volta', raio: 135, dano: 60, danoPorNivel: 6, empurrao: 380 },
+  ninho: { nome: 'Berço de Cinzas', texto: 'Se um golpe deixa você com menos de 30% da vida, você vira um ovo por 2 s. Nada fere o ovo, e ele choca em fogo e cura 20%. Volta em 60 s, ou em 40 s com a Brasa Eterna', fusao: 'brasaEterna', esperaCurta: 40, limite: 0.3, dura: 2, cura: 0.2, espera: 60, raio: 120, dano: 150, danoPorNivel: 13, empurrao: 320, queima: 3, parteDaQueima: 0.15, invulneravel: 0.8 },
+  outroLado: { nome: 'Linha do Espelho', texto: 'A cada 12 s, um espelho fica no chão por 6 s. Seu reflexo anda do outro lado dele, e a luz entre vocês dois corta a horda. Com o Prisma, ele fica 9 s', fusao: 'prisma', duraMais: 9, espera: 12, dura: 6, frente: 52, maximo: 170, quebra: 260, largura: 14, ritmo: 0.2, dano: 24, danoPorNivel: 2.2, lento: 0.5 },
+  goela: { nome: 'Fome de Pedra', texto: 'A cada 12 s, uma goela sai do chão sob o maior grupo, engole até 10 comuns e fere o resto. Com a Boca do Vazio, cabem 16', fusao: 'vazio', cabemMais: 16, espera: 12, alcance: 210, minimo: 3, aviso: 0.65, dura: 1.15, raio: 50, puxa: 90, quantos: 10, dano: 220, danoPorNivel: 20, empurrao: 0 },
+  milNomes: { nome: 'Nome Emprestado', texto: 'A cada 20 s, uma magia que você não tem luta do seu lado por 9 s', espera: 20, dura: 9, nivel: 3, sobe: 15, fixo: true },
+  horaParada: { nome: 'Hora Parada', texto: 'Sem se mover, a torre anda a 40% da velocidade, e suas magias recarregam como sempre. Dura 3 s e volta enquanto você corre', ritmo: 0.4, dura: 3, enche: 8, depois: 0.12, minimo: 0.8, fixo: true },
+  outraMao: { nome: 'Duas Escolhas', texto: 'A cada 4 cartas de nível que você escolhe, uma das que recusou vem junto', cada: 4, fixo: true },
   avesso: { nome: 'Pelo Avesso', texto: 'Sua primeira fusão da partida não gasta as duas magias', fixo: true },
 };
 
@@ -127,6 +142,20 @@ Object.assign(MODELOS, {
   quinta: { fixa: SECRETO, espaco: 'cajado', nome: 'Cajado da Quinta Ponta', icone: 'peca_quinta', enigma: 'Quatro lugares pedem companhia. Chegue ao guardião com um só ocupado, vença, e um quinto se revela', ganha: [['dano', 0.04]], paga: [] },
   veu: { fixa: SECRETO, espaco: 'manto', nome: 'Véu da Última Hora', icone: 'peca_veu', enigma: 'Só veste o frio quem já o sentiu de perto. Vença o guardião quando faltar quase nada de você', ganha: [['velocidade', 0.04]], paga: [] },
   avesso: { fixa: SECRETO, espaco: 'luvas', nome: 'Luvas do Avesso', icone: 'peca_avesso', enigma: 'Aceite o que a torre der. Não peça outra coisa, não recuse nada, até o segundo guardião cair', ganha: [['area', 0.04]], paga: [] },
+});
+
+/** As que nascem Míticas, as Únicas dos guardiões de cima e mais três Secretas. O que elas fazem mora em entidades/PecasMiticas, PecasUnicas e PecasSecretas. */
+Object.assign(MODELOS, {
+  estelar: { fixa: MITICO, espaco: 'cajado', nome: 'Cajado Estelar', icone: 'peca_estelar', cor: 0xb9c4ff, ganha: [['dano', 0.03]], paga: [] },
+  desmedido: { fixa: MITICO, espaco: 'manto', nome: 'Manto Desmedido', icone: 'peca_desmedido', cor: 0xe0a860, ganha: [['vidaMax', 8]], paga: [] },
+  dado: { fixa: MITICO, espaco: 'luvas', nome: 'Luvas da Sorte', icone: 'peca_dado', cor: 0xffe27a, ganha: [['critico', 0.02]], paga: [] },
+  prodigio: { fixa: MITICO, espaco: 'manto', nome: 'Manto do Prodígio', icone: 'peca_prodigio', cor: 0x6ff0c0, ganha: [['mana', 0.25]], paga: [] },
+  goela: { fixa: UNICO, espaco: 'cajado', nome: 'Cajado da Goela', icone: 'peca_goela', chefe: 'verme', pede: 'Vença o Verme das Minas fazendo ele engolir um Barril Vivo e levando no máximo 3 golpes dele', historia: 'A fome dele não coube debaixo da terra', ganha: [['dano', 0.04]], paga: [] },
+  ninho: { fixa: UNICO, espaco: 'manto', nome: 'Manto do Ninho', icone: 'peca_ninho', chefe: 'fenix', pede: 'Vença a Fênix Negra quebrando o ovo antes que ele choque', historia: 'O ovo quebrou, mas a cinza ainda está quente', ganha: [['vidaMax', 10]], paga: [] },
+  outroLado: { fixa: UNICO, espaco: 'luvas', nome: 'Luvas do Outro Lado', icone: 'peca_outroLado', chefe: 'reflexo', pede: 'Vença o Reflexo esquivando no máximo 3 vezes durante a luta', historia: 'Ele aprendeu a andar olhando para você', ganha: [['area', 0.04]], paga: [] },
+  milNomes: { fixa: SECRETO, espaco: 'cajado', nome: 'Cajado de Mil Nomes', icone: 'peca_milNomes', enigma: 'Dois nomes viram um, e algo se perde. Leve todos inteiros até o terceiro guardião cair', ganha: [['dano', 0.04]], paga: [] },
+  horaParada: { fixa: SECRETO, espaco: 'manto', nome: 'Manto da Hora Parada', icone: 'peca_horaParada', enigma: 'Só quem nunca descansa aprende a fazer o resto descansar. Um andar inteiro, do primeiro passo ao último golpe', ganha: [['velocidade', 0.04]], paga: [] },
+  outraMao: { fixa: SECRETO, espaco: 'luvas', nome: 'Luvas da Outra Mão', icone: 'peca_outraMao', enigma: 'Nada do que a torre oferece serve? Diga isso a ela muitas vezes, dos dois jeitos que você conhece, e vença mesmo assim', ganha: [['area', 0.04]], paga: [] },
 });
 
 /** Com o que cada peça de herói rende mais: [tipo, id]. Aparece no Grimório. */

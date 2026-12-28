@@ -109,7 +109,7 @@ export const CELEBRACAO = {
 };
 
 /** O que não vem de um poder nem de um herói. */
-const OUTRAS = { golpeUnico: ['luz'], erupcao: ['terra'], clarao: ['sombra'], sombraFiel: ['sombra'], exagero: ['fogo'], barril: ['fogo'], peca_pavio: ['fogo'], peca_fuligem: ['fogo'], centelha: ['fogo'], torreta: ['fogo'] };
+const OUTRAS = { golpeUnico: ['luz'], erupcao: ['terra'], clarao: ['sombra'], sombraFiel: ['sombra'], exagero: ['fogo'], barril: ['fogo'], peca_pavio: ['fogo'], peca_fuligem: ['fogo'], peca_ninho: ['fogo'], peca_goela: ['terra'], peca_desmedido: ['terra'], peca_estelar: ['luz'], peca_outroLado: ['luz'], peca_dado: ['vento'], peca_prodigio: ['luz'], centelha: ['fogo'], torreta: ['fogo'] };
 
 const vistos = new Map();
 /** Os elementos de uma fonte de dano. Uma fusão tem dois, e os clarões dela se alternam. */

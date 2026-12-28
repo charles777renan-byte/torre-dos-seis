@@ -232,6 +232,21 @@ export function aplicarCarta(estado, carta) {
   estado.vida = Math.min(calcularAtributos(estado).vidaMax, estado.vida + cura);
 }
 
+/** Duas Escolhas: a cada tantas cartas de nível, uma das recusadas também é sua. Chame depois de aplicar a escolhida. Devolve a que veio, ou null. */
+export function levarRecusada(estado, cartas, i, sorte = Math.random) {
+  if (!estado.equipamento.efeitos.outraMao) return null;
+  estado.feitos.cartas = (estado.feitos.cartas ?? 0) + 1;
+  if (estado.feitos.cartas < EFEITOS.outraMao.cada) return null;
+  // Só vem o que ainda cabe: a escolhida pode ter ocupado o último espaço. Se nada couber, a conta espera a próxima.
+  const cabem = candidatas(estado);
+  const outras = cartas.filter((c, k) => k !== i && cabem.some((q) => q.tipo === c.tipo && q.id === c.id && q.nivel === c.nivel));
+  if (!outras.length) return null;
+  estado.feitos.cartas = 0;
+  const veio = outras[Math.floor(sorte() * outras.length)];
+  aplicarCarta(estado, veio);
+  return veio;
+}
+
 /** A carta melhora algo que já é seu: não há o que escolher. */
 const soMelhora = (estado, c) => (c.tipo === 'ruptura' ? Boolean(rupturaCom(estado, c.magia, c.id)) : c.tipo !== 'fusao' && c.nivel > 1);
 

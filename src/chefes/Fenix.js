@@ -567,6 +567,7 @@ export class Fenix extends Fera {
     this.forma = 'nasce';
     this.t = 0;
     this.sobra = 0;
+    if (cena.estado?.feitos) cena.estado.feitos.chocou++;
     e.intocavel = true;
     e.sprite.setScale(1);
     this.largarIsca();

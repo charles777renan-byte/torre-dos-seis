@@ -27,7 +27,9 @@ export class Ventania extends Golpe {
     const x = jogador.x + Math.cos(angulo) * dados.adiante;
     const y = jogador.y + Math.sin(angulo) * dados.adiante;
     jogador.posar(batida % 2 ? 'golpe_2' : 'golpe_1', dados.intervalo + 0.04);
-    cena.efeitos.anim(this.pecas?.arco ?? 'giro_vento', 6, x, y, { escala: raio / 60, angulo: angulo + batida * 2.1, espelhar: batida % 2 === 1, duracao: 0.24, seguir: jogador });
+    const giro = { escala: raio / 60, angulo: angulo + batida * 2.1, espelhar: batida % 2 === 1 };
+    if (this.pecas?.arco) cena.efeitos.anim(this.pecas.arco, 6, x, y, { ...giro, duracao: 0.24, seguir: jogador });
+    this.riscar('giro_vento', x, y, giro);
     const ultimo = batida === this.quantas - 1;
     if (ultimo) {
       cena.efeitos.anim('estouro_vento', 6, x, y, { escala: raio / 42, duracao: 0.26 });

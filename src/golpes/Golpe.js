@@ -1,8 +1,10 @@
 import { DANO_POR_NIVEL, GRAU_MAXIMO, nivelDoGolpe } from '../dados/golpes.js';
+import { CONTRASTE } from '../dados/contraste.js';
 import { CONJUNTOS } from '../dados/equipamentos.js';
 import { grausAdiante } from '../sistemas/equipamentos.js';
 import { tocar } from '../sistemas/som.js';
 
+const RASTRO = 0.3; // segundos que o risco da arma fica no ar
 const PELO_BARRIL = 2; // com um barril aceso ao alcance, o descanso passa tantas vezes mais depressa
 
 /** Base dos golpes corpo a corpo: grau, dano e a sequência de batidas. */
@@ -66,6 +68,12 @@ export class Golpe {
     cena.efeitos.luz.explode(18, x, y);
     if (!cena.mundo.mensagem) cena.mundo.avisar(`${dados.nome} ${grau}`, dados.ganhos[grau - 2], dados.cor, 2.6);
     tocar('golpeSobe');
+  }
+
+  /** O rastro da arma vai até onde o golpe alcança. É fino, e por isso o contraste não o apaga. */
+  riscar(textura, x, y, dados) {
+    const { efeitos, jogador } = this.cena;
+    efeitos.anim(textura, 6, x, y, { duracao: RASTRO, camada: CONTRASTE.nitida, seguir: jogador, ...dados });
   }
 
   bater(_batida, _n, _atributos, _jogador) {}

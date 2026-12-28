@@ -287,7 +287,7 @@ export function encherMostruario(guarda = globalThis.localStorage) {
   for (const [id, m] of Object.entries(MODELOS)) {
     // Um mostruário antigo só ganha os modelos criados depois dele.
     if (!novo && (p.modelos[id] || p.colecao.pecas.some((q) => q.modelo === id))) continue;
-    if (m.fixa === UNICO) receberFeitaAMao(p.colecao, id);
+    if (m.fixa === UNICO || m.fixa === MITICO) receberFeitaAMao(p.colecao, id);
     if (!m.fixa) for (const r of [EPICO, LENDARIO, MITICO]) novaPeca(p.colecao, id, r);
   }
   guardar(p, guarda);

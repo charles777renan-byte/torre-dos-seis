@@ -434,7 +434,7 @@ Até **4** por partida. Vêm do Baú Selado e da primeira vitória sobre cada ch
 
 Você escolhe **antes de subir**, na tela de preparação: um cajado, um manto e um par de luvas. As peças **ficam com você** entre as partidas. O equipamento dá o plano; as cartas dizem se ele deu certo.
 
-São **135 peças** no plano para todos os heróis: 21 modelos que existem em seis raridades, 6 Únicos e 3 Secretos. Hoje há 107, com 17 modelos: os 13 da tabela abaixo, os dois das Geleiras e os dois da Forja. Faltam 4 modelos, dois por bloco novo (ver "Peças gerais dos próximos blocos"), e 4 Únicos, que chegam com os chefes desses blocos. Fora essa conta, cada herói tem três modelos só dele (ver "Peças dos heróis", na etapa 9.5).
+São **145 peças** no plano para todos os heróis: 21 modelos que existem em seis raridades, 4 que nascem Míticos, 9 Únicos e 6 Secretos. Hoje há 117, com 17 modelos: os 13 da tabela abaixo, os dois das Geleiras e os dois da Forja. Faltam 4 modelos, dois por bloco novo (ver "Peças gerais dos próximos blocos"), e 4 Únicos, que chegam com os chefes desses blocos. Fora essa conta, cada herói tem três modelos só dele (ver "Peças dos heróis", na etapa 9.5).
 
 **Cada herói lembra a própria roupa.** Uma peça comum pode estar em dois heróis, porque só um sobe por vez.
 
@@ -526,6 +526,7 @@ Cada bloco novo traz **duas peças que qualquer herói pode vestir**, com o tema
 - **Limite:** 120 peças (eram 90 antes de Setsu). Com a coleção cheia, a peça nova vira moedas. Com os modelos novos, conferir se basta.
 - **Sorte protegida:** a cada 8 escolhas sem nada Épico ou melhor (6 ou 4 com o Faro de Raposa), a próxima traz um. Se o herói ainda não tem uma das peças dele em Épico, é ela que vem.
 - **Subida sem fim:** os andares seguem contando. A partir do 5º, as chances são as do bloco 2; do 9º, as do bloco 3.
+- **Míticas de nascença [N]:** quatro modelos que só existem em Mítico, um de cada. Do andar 5 em diante, um guardião pode trazer uma no lugar de uma das três peças: 10% no bloco 2 e 16% no bloco 3. Depois de seis guardiões sem nenhuma, a próxima vem com certeza. Não se vendem, não vão para a forja e não contam no limite de uma Única ou Secreta.
 - **Únicos:** cada um pertence a um chefe e só sai ao vencê-lo cumprindo uma condição escrita no Grimório.
 - **Secretos:** só pelo enigma. As respostas ficam fora deste documento, para você também poder descobrir. No código, elas estão em `src/dados/segredos.js`, com um aviso no topo.
 
@@ -547,6 +548,27 @@ Cada bloco novo traz **duas peças que qualquer herói pode vestir**, com o tema
 | Um cajado | Secreto | Um quinto espaço de poder |
 | Um manto | Secreto | Uma vez por partida, a morte não é o fim |
 | Um par de luvas | Secreto | A primeira fusão não gasta os elementos |
+
+#### Peças novas da segunda leva **[N]** (construída, falta o seu teste)
+
+Quatro Míticas, três Únicas e três Secretas. Todas têm um efeito grande, que aparece na tela.
+
+| Peça | Como se ganha | O que faz |
+|---|---|---|
+| **Cajado Estelar** | Mítica de nascença | **Constelação:** a cada 8 abates, uma estrela nasce onde o inimigo caiu. Com 6, elas se ligam e queimam quem está dentro do desenho. **II:** uma estrela cadente cai em cada ponta |
+| **Manto Desmedido** | Mítica de nascença | **Grande Demais:** com 80 abates, você dobra de tamanho por 6 s, os comuns não ferem você e cada passo treme o chão. **II:** ao encolher, você cai com tudo e joga a horda longe |
+| **Luvas da Sorte** | Mítica de nascença | **Sorte Lançada:** a cada 12 s, um dado rola: vento, gelo, mana, cura, fúria ou, no 6, tudo de uma vez. **II:** rolam dois dados, e iguais valem em dobro |
+| **Manto do Prodígio** | Mítica de nascença | Mana (o que faz você subir de nível) +45%. **Salto de Nível:** cada nível que você sobe puxa toda a mana do chão e solta uma onda que joga a horda longe. **II:** a onda também fere |
+| **Cajado da Goela** | Única: vença o Verme das Minas fazendo ele engolir um Barril Vivo e levando no máximo 3 golpes dele | **Fome de Pedra:** a cada 12 s, uma goela sai do chão sob o maior grupo e engole até 10 comuns. Com a Boca do Vazio, cabem 16 |
+| **Manto do Ninho** | Única: vença a Fênix Negra quebrando o ovo antes que ele choque | **Berço de Cinzas:** com menos de 30% da vida, você vira um ovo por 2 s, choca em fogo e cura 20%. Volta em 60 s, ou em 40 s com a Brasa Eterna |
+| **Luvas do Outro Lado** | Única: vença o Reflexo esquivando no máximo 3 vezes | **Linha do Espelho:** um espelho fica no chão, seu reflexo anda do outro lado, e a luz entre vocês corta a horda. Com o Prisma, ele fica 9 s |
+| Um cajado | Secreta | Uma magia que você não tem luta do seu lado de tempos em tempos |
+| Um manto | Secreta | Parado, o tempo da torre anda mais devagar que o seu |
+| Um par de luvas | Secreta | De tempos em tempos, uma carta recusada vem junto |
+
+As fichas moram em `src/dados/equipamentos.js`; os efeitos, em `PecasMiticas.js`, `PecasUnicas.js` e `PecasSecretas.js`, na pasta `src/entidades`. Cada uma só é criada para quem a veste. Na sala de testes, o botão **Raras** passa pelas duas da Forja, por três Míticas juntas, pelo Manto do Prodígio e por cada Única. As Secretas não aparecem lá.
+
+**Medidas com robôs** (sair do andar 9 com uma magia só e passar de 10 minutos, 41 a 67 subidas por peça): sem peça, de 67% a 78% conforme a rodada. O Manto do Prodígio não mudou quantas subidas deram certo (83%, contra 82% sem peça), mas levou ao nível 44 em 10 minutos, contra 34. Míticas: Sorte 88%, Desmedido 85%, Estelar 77%. Únicas: Ninho 88%, Goela 83%, Outro Lado 82%. Secretas: de 72% a 76%, porque elas mudam uma regra em vez de dar força. A Goela e o Estelar foram reforçados e a Sorte foi contida depois da primeira medida.
 
 Os outros quatro Únicos chegam com os chefes dos próximos blocos.
 
@@ -1144,6 +1166,8 @@ Vale para magias, golpes, habilidades, fusões e técnicas. Só muda o que se v�
 | **Peso** | O corpo cede ao golpe, quem cai solta pedaços da própria cor, e os restos vão para o lado da pancada. O esqueleto que vai virar monte de ossos não voa, porque o monte mostra onde ele levanta. Nos golpes grandes a tela dá um tranco curto. Quando 9 ou mais caem juntos, o jogo segura 40 milésimos, no máximo uma vez a cada 2,2 segundos |
 | **Subida de nível** | Uma coluna de luz cai em você por 0,45 segundo, e só então as cartas abrem. O nível que traz técnica, emblema, traço ou caminho dura 0,65 segundo e ganha uma onda dourada e mana girando. O mundo espera parado: nada fere você e a horda não é empurrada. Níveis com menos de 2 segundos entre um e outro, e o que vem logo depois da queda de um guardião, abrem as cartas direto |
 | **Séquito, Guarda de Pedra e Passo Relâmpago** | O chão se abre num poço roxo e o soldado sobe dele; cada golpe da sombra deixa três riscos. As rochas são maiores, claras e com um veio aceso, e a que rola levanta lajes do chão. O raio deixa um corte claro a cada salto e, quando a corrente acaba, todos os alvos estouram juntos: é só desenho, o dano já entrou em cada salto. As formas finas das três ficam fora do que o contraste clareia |
+| **Rastro da arma** | O cajado, os chutes e o martelo deixam um risco de luz cheio e nítido, que corre de ponta a ponta e se desfia na cauda. Ele vai até onde o golpe alcança, e o contraste não o apaga. O Cajado do Amanhecer e a Lâmina do Amanhecer têm cores próprias; o Cajado Veleiro mantém as velas, e o risco passa por cima delas |
+| **Luz e sombra** | A cena é mais clara em volta de você e escurece nas bordas, com cores próprias em cada andar. O escuro forte fica só no chão: sobre a horda ele é fraco, e os avisos de perigo passam sempre por cima. Cada inimigo faz sombra no chão, e quem voa faz a dela mais longe do corpo. Braseiros, velas, cogumelos, lampiões, cristais e brasas do cenário iluminam em volta |
 | **Queda do guardião** | O tempo para e a tela escurece. O corpo racha em luz por 0,75 segundo e estoura em pedaços do próprio desenho, e uma onda corre dali e leva a horda. As cartas só abrem depois, em 1,75 segundo ao todo. Nada fere você nesse tempo nem no 0,8 segundo seguinte, para dar tempo de sair da lava, e o prêmio já está salvo antes. Enter ou um clique pula a partir de 0,35 segundo. Se ele cair longe, a tela vai até lá e volta. Com outro guardião de pé, a horda fica |
 | **Último nível** | O golpe acende o chão por baixo, 16% maior. Cada magia ganha ainda uma forma só dela |
 

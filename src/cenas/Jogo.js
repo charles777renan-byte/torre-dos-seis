@@ -83,8 +83,11 @@ import { criarEspecial } from '../especiais/index.js';
 import { folhaDe } from '../arte/vestir.js';
 import { prepararAndar } from '../arte/sobDemanda.js';
 import { gerarEfeitosDaForja } from '../arte/efeitosDaForja.js';
+import { gerarEfeitosDasRaras } from '../arte/efeitosDasRaras.js';
+import { comecarAndar } from '../sistemas/feitos.js';
 import { TELA } from '../sistemas/tela.js';
 import { Contraste } from '../sistemas/contraste.js';
+import { Luz } from '../sistemas/luz.js';
 
 const FONTE_DE_ALIADO = 'legiao'; // uma das fusões que as relíquias e os emblemas tratam como aliados
 const RITMO_DE_GUARDAR = 10; // segundos de luta entre uma gravação e outra dos ganhos
@@ -153,6 +156,7 @@ export class Jogo extends Phaser.Scene {
     this.recalcular();
     if (!ponto) this.estado.vida = this.atributos.vidaMax;
     gerarEfeitosDaForja(this);
+    gerarEfeitosDasRaras(this, this.pecas.map((q) => q.modelo));
     prepararAndar(ANDARES[(this.estado.andar - 1) % ANDARES.length]);
     this.cenario = new Cenario(this);
     this.energia = new Energia(this);
@@ -201,6 +205,7 @@ export class Jogo extends Phaser.Scene {
     this.uniao = new Uniao(this);
     this.golpe = criarGolpe(this);
     this.especial = criarEspecial(this, this.idEspecial);
+    this.luz = new Luz(this);
     this.contraste = new Contraste(this);
     this.olho = { x: this.jogador.x, y: this.jogador.y, folga: 0, ceu: 0 }; // para onde a tela olha
     this.morrendo = -1;
@@ -383,6 +388,7 @@ export class Jogo extends Phaser.Scene {
     this.desfecho.terminar(); // quem avança a partida por fora da tela não espera cena nenhuma
     this.celebracao.limpar();
     if (this.morrendo >= 0) { this.avancarMorte(dt); return; }
+    dt *= this.dons.ritmoDoTempo(dt); // Manto da Hora Parada
     const { estado, jogador, horda, especial } = this;
     especial.avancar(dt);
     const congelado = Boolean(this.treino?.congelado);
@@ -422,12 +428,12 @@ export class Jogo extends Phaser.Scene {
     const { acelerado } = this.reliquias;
     // A Pressa Antiga, do Tempo, acelera do mesmo jeito.
     const pressa = Object.values(this.poderes).reduce((s, p) => s + p.pressa(), 0);
-    const vezes = (acelerado ? RELIQUIAS.metronomo.vezes : 1) * (1 + pressa) * especial.pressa;
+    const vezes = (acelerado ? RELIQUIAS.metronomo.vezes : 1) * (1 + pressa) * especial.pressa * this.dons.pressa;
     const rapidos = vezes > 1 ? { ...atuais, recarga: atuais.recarga / vezes } : atuais;
     for (const [id, poder] of Object.entries(this.poderes)) {
       const temEspera = poder.espera !== undefined;
       if (temEspera) poder.espera -= dt * (vezes - 1);
-      const nivel = estado.poderes[id] ?? nivelDaTecnica(estado, id);
+      const nivel = estado.poderes[id] ?? (this.dons.emprestada?.id === id ? this.dons.emprestada.nivel : nivelDaTecnica(estado, id));
       this.efeitos.apice = poder.apice = nivel >= poder.dados.niveis.length;
       poder.caminho = caminhoDe(estado, id);
       const numeros = numerosDe(poder.dados, nivel, poder.caminho);
@@ -468,7 +474,7 @@ export class Jogo extends Phaser.Scene {
     if (estado.vida <= 0) { this.morrer(); return; }
     this.pulsar(dt);
     this.niveisPendentes += subiu;
-    if (subiu > 0) this.reliquias.aoSubir();
+    if (subiu > 0) { this.reliquias.aoSubir(); this.dons.aoSubirDeNivel(); }
     this.resolverNiveis();
     if (this.temEscolha && !this.decidindo) this.abrirCartas();
   }
@@ -509,10 +515,12 @@ export class Jogo extends Phaser.Scene {
 
   /** Cria os poderes que faltam e desfaz os que foram fundidos. */
   sincronizarPoderes() {
+    const { emprestada } = this.dons; // a do Cajado de Mil Nomes não ocupa espaço nem fica na sua lista
     for (const id of Object.keys(this.poderes)) {
-      if (!this.estado.poderes[id] && !this.estado.tecnicas[id]) { this.poderes[id].destruir(); delete this.poderes[id]; }
+      if (!this.estado.poderes[id] && !this.estado.tecnicas[id] && emprestada?.id !== id) { this.poderes[id].destruir(); delete this.poderes[id]; }
     }
     for (const grupo of [this.estado.poderes, this.estado.tecnicas]) for (const id of Object.keys(grupo)) this.poderes[id] ??= criarPoder(this, id);
+    if (emprestada) this.poderes[emprestada.id] ??= criarPoder(this, emprestada.id);
     this.herancas.sincronizar();
     this.seis = uniaoDe(this.estado); // os elementos da União dos Seis, ou null
   }
@@ -936,7 +944,8 @@ export class Jogo extends Phaser.Scene {
     this.especial.aoTrocarDeAndar();
     this.tracos.aoTrocarDeAndar();
     this.dons?.doHeroi?.aoTrocarDeAndar();
-    this.dons?.daForja.limpar();
+    this.dons?.aoTrocarDeAndar();
+    comecarAndar(estado);
     this.uniao.limpar();
     this.efeitos.limpar();
     for (const id in this.poderes) this.poderes[id].aoTrocarDeAndar?.();
@@ -1011,6 +1020,7 @@ export class Jogo extends Phaser.Scene {
     this.efeitos.desenhar();
     this.desfecho.desenhar();
     this.celebracao.desenhar();
+    this.luz.desenhar(this.estado.tempo);
     this.contraste.desenhar(); // por último: ele copia o que os outros já puseram no lugar
   }
 }

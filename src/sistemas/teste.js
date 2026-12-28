@@ -1,4 +1,4 @@
-import { sortearCartas, sortearNaBigorna, sortearIniciais, sortearTracos, sortearEmblemas, aplicarCarta, banirCarta, dadosDoPoder, dicaDeFusao } from './cartas.js';
+import { sortearCartas, sortearNaBigorna, sortearIniciais, sortearTracos, sortearEmblemas, aplicarCarta, levarRecusada, banirCarta, dadosDoPoder, dicaDeFusao } from './cartas.js';
 import { gastarSorteio, sortearDeNovo } from './plano.js';
 import { ELEMENTOS } from '../dados/poderes.js';
 import { FUSOES } from '../dados/fusoes.js';
@@ -189,7 +189,9 @@ export class ModoTeste {
       if (!(cena.niveisPendentes > 0)) break;
       cena.niveisPendentes--;
       const cartas = this.insistir(sortearCartas(cena.estado));
-      aplicarCarta(cena.estado, cartas.find((c) => c.tipo === 'fusao' && this.aceita(c.id)) ?? this.preferida(cartas));
+      const minha = cartas.find((c) => c.tipo === 'fusao' && this.aceita(c.id)) ?? this.preferida(cartas);
+      aplicarCarta(cena.estado, minha);
+      levarRecusada(cena.estado, cartas, cartas.indexOf(minha)); // Luvas da Outra Mão
       versoes();
       cena.recalcular();
       proximo();
