@@ -187,6 +187,25 @@ export function pano(g, x, y, l, a = 22) {
   }
 }
 
+/** As cores do pergaminho da Guilda. */
+export const PAPEL = { folha: 0xece2c6, sombra: 0xcdb98a, borda: 0x8a6a44, tinta: 0x3c2630, fraca: 0x7a5a48, lacre: 0x8c2340, feito: 0x2f6a3c };
+/** Folha antiga, com um rolo em cima e outro embaixo. */
+export function pergaminho(g, x, y, l, a) {
+  ret(g, x + 5, y + 5, l - 4, a - 2, 0x05050c, 0.4);
+  ret(g, x + 2, y + 3, l - 4, a - 6, PAPEL.borda);
+  ret(g, x + 3, y + 3, l - 6, a - 6, PAPEL.folha);
+  for (const lado of [x + 3, x + l - 5]) ret(g, lado, y + 3, 2, a - 6, PAPEL.sombra);
+  for (let i = 0; i * 23 < a - 24; i++) { ret(g, x + 2, y + 12 + i * 23, 2, 3, PAPEL.borda); ret(g, x + l - 4, y + 20 + i * 23, 2, 3, PAPEL.borda); } // beiradas gastas
+  for (const topo of [y, y + a - 7]) {
+    ret(g, x - 2, topo, l + 4, 7, PAPEL.borda);
+    ret(g, x - 1, topo + 1, l + 2, 5, PAPEL.sombra);
+    ret(g, x - 1, topo + 1, l + 2, 2, 0xffffff, 0.55);
+    for (const ponta of [x - 4, x + l + 1]) { ret(g, ponta, topo, 3, 7, PEDRA.funda); ret(g, ponta, topo + 1, 3, 5, PEDRA.bronze); }
+  }
+}
+/** Sinal de feito. */
+export const visto = (g, x, y, cor) => [[0, 3], [1, 4], [2, 5], [3, 4], [4, 3], [5, 2], [6, 1], [7, 0]].forEach(([dx, dy]) => ret(g, x + dx, y + dy, 1, 3, cor));
+
 /** Um cadeado pequeno. Sobre uma peça, ganha contorno escuro e cor clara, para aparecer em qualquer moldura. */
 export function cadeado(g, x, y, sobrePeca = false) {
   if (sobrePeca) { ret(g, x - 5, y - 6, 10, 6, PEDRA.funda); ret(g, x - 6, y - 1, 12, 9, PEDRA.funda); }

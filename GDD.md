@@ -1119,7 +1119,7 @@ Uma conquista nova é uma linha em `src/dados/conquistas.js`: nome, texto, ícon
 
 ### 10.3 Missões da Guilda e Andar do Dia
 
-- **Missões:** mudam a cada subida, para não repetir as conquistas, que saem uma vez só. Ficam para a etapa 16, com o número e o prêmio decididos lá.
+- **Missões** *(existem, falta o seu teste)*: três por subida, num pergaminho da Guilda, uma de fusão e duas de estilo, sorteadas entre 30. Cada uma vale 15 moedas, pagas no fim mesmo com a queda. Depois da subida chegam outras três, para não repetir as conquistas, que saem uma vez só. A lista, as medidas e as escolhas estão em `docs/missoes-da-guilda.md`.
 - **Andar do Dia:** uma partida com bloco, herói e 2 regras definidos pela data, com os mesmos sorteios em todas as tentativas. Perder um dia não custa nada.
 
 ---
@@ -1153,6 +1153,7 @@ Todas as telas usam o mesmo estilo, aprovado por você em desenho antes de ser c
 | **Luta** *(existe)* | Vida e coleção à esquerda, relógio no alto, radar e fusão seguida à direita, habilidades embaixo |
 | **Escolhas** *(existe)* | Três opções empilhadas. À esquerda, o que está com você: as magias pelo nome, com níveis e Ruptura, as relíquias e, embaixo, a fusão ou os quatro níveis da Ruptura da carta em foco; à direita, os atributos com a prévia |
 | **Fusão** *(existe)* | Os dois elementos se chocam, e o nome da fusão surge numa faixa |
+| **Missões** *(existe)* | O pergaminho da Guilda com as três da próxima subida ou, vindo da Pausa, as desta, com quanto falta |
 | **Pausa** *(existe)* | A ficha da build: poderes com nível e parte do dano, coleção, atributos, fusões ao alcance e a explicação do item em foco. Cada magia é uma linha com nome, níveis em blocos dourados e a Ruptura em cristais logo depois; o fundo da linha enche conforme o dano, e a que mais fere enche inteira. Embaixo, seis grupos de ícones em duas colunas (Técnicas e Peças, Traços e Relíquias, Amuletos e Pactos), em casas sempre quadradas, com o nível em blocos embaixo do desenho |
 | **Arsenal** *(existe)* | Vestir. O herói no meio, com a skin dele e os três espaços ao lado; à direita, só as peças que cabem ali, e o que muda ao trocar, em verde e vermelho. "Equipar melhores" veste as mais fortes sem desmontar o conjunto dele. Olhar outro herói não muda quem vai subir |
 | **Melhorar peças** *(existe)* | Aberta pelo Arsenal: subir de nível, forjar, vender e trancar, com o próximo nível e a forja desenhada |
@@ -1651,7 +1652,7 @@ O robô joga sem peças nem melhorias da loja.
 
 ### Etapa 16: para voltar sempre
 
-**Entra:** Torre Infinita, 10 Provações, 30 missões, Andar do Dia e balanceamento final.
+**Entra:** Torre Infinita, 10 Provações, 30 missões *(no jogo, falta o seu teste)*, Andar do Dia e balanceamento final.
 
 **Pergunta para você:** o jogo ainda surpreende depois de 20 partidas?
 

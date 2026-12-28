@@ -77,7 +77,7 @@ test('toda subida guardada na torre de 10 andares continua de onde parou, com tu
     const e = voltarEstado(ponto);
     for (const k of ['andar', 'nivel', 'vida', 'poderes', 'abates', 'tempo', 'chefes', 'comeco', 'heroi', 'lumes', 'vencidos', 'rupturas', 'bigornaEm', 'fusoesFeitas', 'blocoDesde']) assert.deepEqual(e[k], era[k], `${caso}: ${k}`);
     // O tempo parado ninguém contava ainda: vale como perdido, para não virar "não parou".
-    assert.deepEqual(e.conta, { parado: 9999, ...era.conta }, caso);
+    assert.deepEqual(e.conta, { parado: 9999, elites: 0, cristais: 0, semGolpeDele: 0, ...era.conta }, caso);
     // No 11 e no 12, onde a torre dava a volta, agora há andares de verdade: a subida volta a ter um fim. Do 13 em diante, segue sem fim.
     const novo = era.andar === 11 || era.andar === 12;
     assert.equal(e.semFim, era.andar > 12, caso);

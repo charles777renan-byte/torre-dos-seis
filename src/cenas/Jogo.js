@@ -63,6 +63,7 @@ import { Bigorna } from '../entidades/Bigorna.js';
 import { Escadaria } from '../entidades/Escadaria.js';
 import { Ossadas } from '../entidades/Ossadas.js';
 import { carregar, registrarAndar, registrarPartida, registrarProvacao, libertar, cenaPorVer, travarProgresso, conferirConquistas } from '../sistemas/salvamento.js';
+import { conferirMissoes, levarMissoes } from '../sistemas/missoes.js';
 import { anunciar, calarAvisos } from '../sistemas/conquistas.js';
 import { fotografar, guardarSubida, largarSubida, voltarEstado } from '../sistemas/subida.js';
 import { Mundo } from '../sistemas/mundo.js';
@@ -139,6 +140,8 @@ export class Jogo extends Phaser.Scene {
     this.semGuardar = 0;
     this.melhores = ponto?.melhores ?? null;
     this.tempoDoBloco = ponto?.tempoDoBloco ?? null;
+    if (!ponto && !TESTE && !treino) this.estado.missoes = levarMissoes(salvo.missoes.ids);
+    this.missoesAgora = []; // as que acabaram de sair, para o pergaminho mostrar
     this.estado.id ??= Date.now(); // não deixa a mesma subida ser paga duas vezes, se o jogo estiver aberto em duas abas
     if (!ponto) { this.vestir(); this.comecar(); }
     if (treino) { montarTreino(this.estado, treino); this.faltaMagia = false; }
@@ -274,6 +277,7 @@ export class Jogo extends Phaser.Scene {
     // Pedir duas vezes não paga duas vezes.
     if (this.encerrada) return this.resultado;
     this.encerrada = true;
+    this.verMissoes();
     largarSubida();
     return this.resultado = registrarPartida(this.estado, this.idEspecial);
   }
@@ -473,6 +477,7 @@ export class Jogo extends Phaser.Scene {
     this.efeitos.avancar(dt);
     const subiu = ganharEnergia(estado, this.energia.avancar(dt, this.atributos.coleta) * energiaDoFrenesi(estado.frenesi) * (1 + manaExtra(estado)) + this.energiaExtra);
     this.energiaExtra = 0;
+    estado.conta.cristais += this.energia.colhidos;
     if (this.energia.colhidos) contarCristais(estado.tracos, this.energia.colhidos);
 
     if (estado.vida <= 0 && this.treino?.imortal) estado.vida = this.atributos.vidaMax;
@@ -730,6 +735,7 @@ export class Jogo extends Phaser.Scene {
     if (monte) { this.reliquias.aoCair(e); this.poderes.pira?.aoAbater(e); return; }
     this.estado.abates++;
     contarQueda(this.estado, fonte, this.quedas ??= []);
+    if (e.elite) this.estado.conta.elites++;
     if (e.tipo.placa) this.chao?.porPlaca(e.x, e.y); // o Slime Glacial congela a neve onde cai
     contarAbate(this.estado.tracos);
     contarNoFrenesi(this.estado.frenesi);
@@ -879,9 +885,12 @@ export class Jogo extends Phaser.Scene {
     if (this.temEscolha) this.abrirCartas();
   }
 
+  verMissoes() { this.missoesAgora.push(...conferirMissoes(this.estado)); }
+
   /** Vê se alguma conquista saiu e avisa. "vitoria" é o bloco que acabou de ser vencido, ou false. */
   verConquistas(vitoria = false) {
     this.semConferir = 0;
+    this.verMissoes();
     if (this.teste && !this.treino?.caderno) return;
     // Se o navegador não deixar salvar, a mesma conquista volta como nova: ela só avisa uma vez.
     const { conquistas } = this.estado;

@@ -10,6 +10,7 @@ import { calcularAtributos } from '../sistemas/atributos.js';
 import { criarEstado } from '../sistemas/estado.js';
 import { descreverPeca, descreverConjunto, grausAdiante, pecaDe, equipadas, bonusDe, valoresDaPeca, resumoDoValor } from '../sistemas/equipamentos.js';
 import { skinVestida, temSkin } from '../sistemas/skins.js';
+import { MISSOES, PREMIO } from '../dados/missoes.js';
 import { SKINS } from '../dados/skins.js';
 import { PRATOS } from '../dados/vila.js';
 import { COR_DA_PROVACAO, MOEDAS_POR_PROVACAO, PROVACOES } from '../dados/provacoes.js';
@@ -79,7 +80,8 @@ export class Preparo extends Phaser.Scene {
     this.itens.push(
       botao(this, 12, 314, 94, { tecla: 'Esc', nome: 'Voltar', sobre: 'Volta ao início sem começar.', usar: () => this.voltar() }),
       botao(this, 114, 314, 94, { tecla: 'C', nome: 'Arsenal', sobre: 'Troque as peças de cada herói. De lá também se melhora, forja e vende.', usar: () => this.arsenal('cajado') }),
-      botao(this, 273, 332, 94, { a: 20, tecla: 'V', nome: 'Skins', sobre: `Outras roupas para ${HEROIS[heroi].nome}. Mudam só a aparência.`, usar: () => this.skins() }),
+      botao(this, 222, 332, 94, { a: 20, tecla: 'G', nome: 'Missões', titulo: `Missões da Guilda: ${PREMIO} moedas cada`, sobre: salvo.missoes.ids.map((id) => MISSOES[id].texto).join('\n'), usar: () => this.abrir('Missoes') }),
+      botao(this, 324, 332, 94, { a: 20, tecla: 'V', nome: 'Skins', sobre: `Outras roupas para ${HEROIS[heroi].nome}. Mudam só a aparência.`, usar: () => this.skins() }),
       this.botaoSubir = botao(this, 432, 312, 196, { a: 32, escala: 2, nome: 'Subir', tom: 'azul', titulo: 'Tudo pronto', sobre: deOndeSobe(comeco), usar: () => this.subir() }),
     );
     // O que está em foco se explica entre os painéis, acima do herói.
@@ -91,7 +93,7 @@ export class Preparo extends Phaser.Scene {
     if (chegou) { this.corpo.setY(pisa - 8); this.tweens.add({ targets: this.corpo, y: pisa, duration: 160, ease: 'Quad.in' }); }
     aoTeclar(this, {
       ...Object.fromEntries(this.casas.flatMap((_, i) => ['Digit', 'Numpad'].map((t) => [`${t}${i + 1}`, () => this.escolher(this.casas[i].especial)]))),
-      ...nav.teclas, KeyC: () => this.arsenal('cajado'), KeyV: () => this.skins(), Escape: () => this.voltar(),
+      ...nav.teclas, KeyC: () => this.arsenal('cajado'), KeyV: () => this.skins(), KeyG: () => this.abrir('Missoes'), Escape: () => this.voltar(),
     });
   }
 
