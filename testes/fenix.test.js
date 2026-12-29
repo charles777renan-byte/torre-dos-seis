@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Horda } from '../src/entidades/Horda.js';
 import { DICAS } from '../src/dados/dicas.js';
+import { vidaEmNumero } from '../src/cenas/ui.js';
 import { fereEm } from '../src/sistemas/perigo.js';
 import { DT, F, PES, TAU, fogos, futuro, girarMare, luta, noOvo, sorte } from './apoio-da-fenix.js';
 
@@ -94,6 +95,23 @@ test('sem quebrar, ela volta uma vez com 40% da vida, sem segundo ovo', () => {
   assert.equal(e.vivo, false);
   assert.equal(cena.quedas, 1);
   assert.equal(e.visual.morte, fenix.visualDeAve.morte, 'na segunda, quem cai é ela');
+});
+
+test('o número da barra já é o do ovo enquanto ele se forma, e volta a ser o dela quando ele choca', () => {
+  const { cena, fenix, e } = luta();
+  assert.equal(vidaEmNumero(fenix), '1.000 / 1.000');
+  cena.danificar(e, 1e9, 'fogo');
+  while (fenix.forma !== 'ovo') {
+    cena.quadro();
+    if (fenix.forma === 'cai' && fenix.t > 0) assert.equal(fenix.vidaDaBarra, fenix.vidaDoOvo);
+  }
+  assert.equal(fenix.vidaDaBarra, e.vidaMax);
+  cena.jogador.x += 60;
+  cena.correr(F.ovo.tempo + 0.02);
+  assert.equal(fenix.forma, 'nasce');
+  assert.equal(fenix.vidaDaBarra, 1000);
+  cena.correr(F.nasce.tempo + 0.1);
+  assert.equal(vidaEmNumero(fenix), '400 / 1.000');
 });
 
 test('o ovo cai perto, na tela, e há chão seco de você até ele a contagem inteira', () => {

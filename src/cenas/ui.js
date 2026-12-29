@@ -17,6 +17,12 @@ export function relogio(segundos) {
 
 export const milhar = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.');
 
+/** "12.450 / 30.000" na barra do chefe. Arredonda para cima: com ele de pé, nunca se lê zero. */
+export function vidaEmNumero({ parteDaVida, vidaDaBarra }) {
+  const cheia = Math.ceil(vidaDaBarra);
+  return `${milhar(Math.min(cheia, Math.ceil(Math.max(0, parteDaVida) * vidaDaBarra - 1e-6)))} / ${milhar(cheia)}`;
+}
+
 /** O item mais perto na direção pedida, ou -1. O desvio lateral pesa mais que a distância. */
 export function vizinho(itens, foco, dx, dy) {
   const a = itens[foco];

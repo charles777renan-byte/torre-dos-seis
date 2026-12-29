@@ -11,6 +11,7 @@ import { INIMIGOS } from '../src/dados/inimigos.js';
 import { FAIXAS_DO_FORTE } from '../src/entidades/MomentosDoForte.js';
 import { FAIXAS_DO_NINHO } from '../src/entidades/Ninho.js';
 import { DICAS } from '../src/dados/dicas.js';
+import { vidaEmNumero } from '../src/cenas/ui.js';
 import { quebrar } from '../src/sistemas/mudancas.js';
 
 const lugares = TAMANHOS.map(({ nome, escala }) => ({ nome, ...lugaresDaInterface(TELA.width / escala, TELA.height / escala) }));
@@ -85,4 +86,18 @@ test('o tremor anda os mesmos pontos nos três tamanhos', () => {
 test('em Normal e em Pequena, a coluna cheia termina antes da faixa', () => {
   const fim = 75 + 30 + 25 + 25 + 25 + 1 + 18; // técnicas, relíquias, regras, alvo e missão
   assert.ok(fim <= lugares[0].faixa && fim <= lugares[1].faixa);
+});
+
+test('a barra do chefe diz a vida em número, sem zero com ele de pé, sem negativo e sem passar da cheia', () => {
+  const ler = (vida, vidaMax) => vidaEmNumero({ parteDaVida: vida / vidaMax, vidaDaBarra: vidaMax });
+  assert.equal(ler(30000, 30000), '30.000 / 30.000');
+  assert.equal(ler(12449.2, 30000), '12.450 / 30.000');
+  assert.equal(ler(0.2, 30000), '1 / 30.000');
+  assert.equal(ler(-900, 30000), '0 / 30.000');
+  assert.equal(ler(9100.4, 9100.4), '9.101 / 9.101');
+  for (let v = 1; v < 3000; v++) assert.equal(ler(v, 2999.5), `${v < 1000 ? v : `${Math.floor(v / 1000)}.${String(v % 1000).padStart(3, '0')}`} / 3.000`);
+});
+
+test('o número da vida cabe na barra em todo tamanho, até na casa dos bilhões', () => {
+  for (const u of lugares) assert.ok(larguraDe('9.999.999.999 / 9.999.999.999') <= u.barraDoChefe * 2 - 12, u.nome);
 });

@@ -50,6 +50,9 @@ export class Chefe {
 
   get parteDaVida() { return this.e.vida / this.e.vidaMax; }
 
+  /** De quanto é a barra cheia, para o número escrito nela. */
+  get vidaDaBarra() { return this.e.vidaMax; }
+
   /** Cria um perigo deste chefe, com dano e aviso já ajustados. */
   perigo(p) {
     return this.cena.perigos.criar({
