@@ -11,7 +11,8 @@ import { INIMIGOS } from '../src/dados/inimigos.js';
 import { FAIXAS_DO_FORTE } from '../src/entidades/MomentosDoForte.js';
 import { FAIXAS_DO_NINHO } from '../src/entidades/Ninho.js';
 import { DICAS } from '../src/dados/dicas.js';
-import { abreviado, vidaEmNumero } from '../src/cenas/ui.js';
+import { vidaEmNumero } from '../src/cenas/ui.js';
+import { abreviado, danoEmNumero } from '../src/sistemas/numeros.js';
 import { quebrar } from '../src/sistemas/mudancas.js';
 
 const lugares = TAMANHOS.map(({ nome, escala }) => ({ nome, ...lugaresDaInterface(TELA.width / escala, TELA.height / escala) }));
@@ -109,7 +110,7 @@ test('a partir de 100 mil a vida é abreviada, cada lado no seu tamanho', () => 
   assert.equal(ler(3, 2.5e12), '3 / 2,5 tri');
   assert.equal(ler(999999, 999999), '1 mi / 1 mi', 'nunca 1.000 mil');
   assert.equal(ler(999999, 1e6), '999,9 mil / 1 mi');
-  assert.equal(abreviado(999999999, Math.ceil), '1 bi');
+  assert.equal(abreviado(999999999, 1e5, Math.ceil), '1 bi');
 });
 
 test('ferido nunca parece cheio, vivo nunca é zero, e a vida que desce nunca sobe no número', () => {
@@ -129,4 +130,9 @@ test('ferido nunca parece cheio, vivo nunca é zero, e a vida que desce nunca so
 
 test('o número da vida cabe na barra em todo tamanho, inteiro ou abreviado', () => {
   for (const u of lugares) for (const n of ['99.999 / 99.999', '999,9 mil / 999,9 mil', '9.999,9 tri / 9.999,9 tri']) assert.ok(larguraDe(n) <= u.barraDoChefe * 2 - 12, u.nome);
+});
+
+test('o dano da luta abrevia a partir de 10 mil, e o da tela de fim a partir de 100 mil', () => {
+  assert.deepEqual([0.6, 84.4, 9999.4, 9999.6, 12345, 100000, 999999, 1234567, 5.55e9].map(danoEmNumero), ['1', '84', '9.999', '10 mil', '12,3 mil', '100 mil', '999,9 mil', '1,2 mi', '5,5 bi']);
+  assert.deepEqual([12345, 99999, 100000, 1234567].map((n) => abreviado(n)), ['12.345', '99.999', '100 mil', '1,2 mi']);
 });
