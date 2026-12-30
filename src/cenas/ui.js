@@ -17,10 +17,23 @@ export function relogio(segundos) {
 
 export const milhar = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.');
 
-/** "12.450 / 30.000" na barra do chefe. Arredonda para cima: com ele de pé, nunca se lê zero. */
+const GRANDES = [[1e12, 'tri'], [1e9, 'bi'], [1e6, 'mi'], [1e3, 'mil']];
+/** Inteiro até 99.999; daí em diante, "189,7 mil", "612 mi", "7,6 bi". "arredondar" é Math.floor ou Math.ceil. */
+export function abreviado(n, arredondar = Math.floor) {
+  if (n < 1e5) return milhar(n);
+  const [casa] = GRANDES.find(([c]) => n >= c);
+  const redondo = arredondar(n / (casa / 10)) * (casa / 10); // arredondado antes de escolher o nome: 999.999 para cima é 1 mi
+  const [c, nome] = GRANDES.find(([g]) => redondo >= g);
+  const decimos = Math.round(redondo / (c / 10));
+  return `${milhar(Math.floor(decimos / 10))}${decimos % 10 ? `,${decimos % 10}` : ''} ${nome}`;
+}
+
+/** "12.450 / 30.000" na barra do chefe. Com ele de pé, nunca se lê zero; ferido, nunca parece cheio, porque a atual desce e a cheia sobe. */
 export function vidaEmNumero({ parteDaVida, vidaDaBarra }) {
   const cheia = Math.ceil(vidaDaBarra);
-  return `${milhar(Math.min(cheia, Math.ceil(Math.max(0, parteDaVida) * vidaDaBarra - 1e-6)))} / ${milhar(cheia)}`;
+  const atual = Math.min(cheia, Math.ceil(Math.max(0, parteDaVida) * vidaDaBarra * (1 - 1e-15) - 1e-6));
+  const total = abreviado(cheia, Math.ceil);
+  return `${atual >= cheia ? total : abreviado(atual)} / ${total}`;
 }
 
 /** O item mais perto na direção pedida, ou -1. O desvio lateral pesa mais que a distância. */

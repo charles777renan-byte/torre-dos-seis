@@ -1154,7 +1154,7 @@ Todas as telas usam o mesmo estilo, aprovado por você em desenho antes de ser c
 | **Taverna** e **Ateliê** *(existem)* | Os três pratos de Berta; os três trajes de cada herói, com as peças, a habilidade e a skin. Na Preparação, o prato e os trajes ficam à mão |
 | **Mapa da torre** *(existe)* | A torre em corte, com as janelas acesas nos andares vencidos, e a ficha do andar em foco: chefe, inimigos, melhor tempo e quem está preso ali |
 | **Preparação** *(existe)* | Os seis heróis, a habilidade especial, as três peças e as skins. As últimas escolhas ficam lembradas |
-| **Luta** *(existe)* | Vida e coleção à esquerda, relógio no alto, a barra do chefe com a vida em número (atual / total) embaixo dele, radar e fusão seguida à direita, habilidades embaixo |
+| **Luta** *(existe)* | Vida e coleção à esquerda, relógio no alto, a barra do chefe com a vida em número (atual / total, abreviada a partir de 100 mil: 189,7 mil, 612 mi, 7,6 bi) embaixo dele, radar e fusão seguida à direita, habilidades embaixo |
 | **Escolhas** *(existe)* | Três opções empilhadas. À esquerda, o que está com você: as magias pelo nome, com níveis e Ruptura, as relíquias e, embaixo, a fusão ou os quatro níveis da Ruptura da carta em foco; à direita, os atributos com a prévia |
 | **Fusão** *(existe)* | Os dois elementos se chocam, e o nome da fusão surge numa faixa |
 | **Andar do Dia** *(existe)* | Quem sobe hoje, o bloco e os andares dele, as duas regras, as tentativas, o melhor tempo e o prêmio |
