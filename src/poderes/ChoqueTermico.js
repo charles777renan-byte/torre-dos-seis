@@ -46,18 +46,21 @@ export class ChoqueTermico extends Poder {
     const { x, y } = jogador;
     const agora = cena.estado.tempo;
     const pontos = [];
+    let estouraram = 0;
     efeitos.anim('giro_fogo', 6, x, y, { escala: alcance / 60, angulo, duracao: 0.28, seguir: jogador });
     jogador.posar('corte_1', 0.16);
     tocar('fogo');
     horda.noCirculo(x, y, alcance, (e) => {
       if (e.frioAte > agora) {
         e.frioAte = 0;
+        estouraram++;
         if (e.tipo.chefe) cena.danificar(e, n.vapor * dados.vaporNoChefe * atributos.dano, 'choque', x, y, 0);
         if (pontos.length < dados.vapores) pontos.push({ x: e.x, y: e.y });
       }
       cena.danificar(e, n.dano[1] * atributos.dano, 'choque', x, y, 60);
     });
     if (!pontos.length) return;
+    this.provar(estouraram);
     // Vapores vizinhos se somam, mas só até um limite por inimigo.
     const raio = dados.raioVapor * atributos.area;
     const vezes = new Map();

@@ -29,6 +29,8 @@ export class SentencaCeleste extends Poder {
     }
   }
 
+  aoAbater(e, fonte) { if (e.elite && fonte === 'sentenca') this.provar(1); }
+
   /** Os mais fortes à vista primeiro. Chefes e elites recebem os pilares que sobrarem. */
   julgar(n, quantos) {
     const { dados } = this;

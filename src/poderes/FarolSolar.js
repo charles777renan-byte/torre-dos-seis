@@ -21,6 +21,7 @@ export class FarolSolar extends Poder {
     const alvo = jogador.parada ? dados.giroParada : dados.giro;
     const muda = dados.aceleracao * dt;
     this.giro += Math.max(-muda, Math.min(muda, alvo - this.giro));
+    if (this.medidor() >= 0.98) this.provar(dt);
     const passo = (this.giro / Math.max(0.4, atributos.recarga)) * dt;
     this.angulo += passo;
     this.volta += passo;

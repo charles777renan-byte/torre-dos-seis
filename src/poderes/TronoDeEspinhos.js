@@ -11,6 +11,7 @@ export class TronoDeEspinhos extends Poder {
     this.golpe = 0.3;
     this.nivel = dados.niveis[0];
     this.revide = false;
+    this.caidos = 0; // sem você sair do lugar
     this.x = 0;
     this.y = 0;
     this.espinhos = [];
@@ -26,6 +27,8 @@ export class TronoDeEspinhos extends Poder {
 
   medidor() { return this.forca / this.nivel.aneis; }
 
+  aoAbater(_e, fonte) { if (fonte === 'trono') this.provar(++this.caidos); }
+
   /** O golpe faz os espinhos avançarem; de pé, eles seguram parte dele. */
   amortecer(dano) {
     if (dano <= 0) return dano;
@@ -38,7 +41,7 @@ export class TronoDeEspinhos extends Poder {
     const { jogador, horda } = cena;
     this.nivel = n;
     if (jogador.parada) {
-      if (this.forca <= 0 || Math.hypot(jogador.x - this.x, jogador.y - this.y) > 6) { this.x = jogador.x; this.y = jogador.y; }
+      if (this.forca <= 0 || Math.hypot(jogador.x - this.x, jogador.y - this.y) > 6) { this.x = jogador.x; this.y = jogador.y; this.caidos = 0; }
       const antes = Math.floor(this.forca);
       this.forca = Math.min(n.aneis, this.forca + dt / (dados.cresce * atributos.recarga));
       if (Math.floor(this.forca) > antes) tocar('trono');

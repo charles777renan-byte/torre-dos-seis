@@ -44,9 +44,11 @@ export class MeioDia extends Poder {
       efeitos.tremer(4, 260);
       efeitos.luz.explode(40, jogador.x, jogador.y);
       tocar('meioDia');
+      let pegos = 0;
       for (const e of horda.vivos) {
-        if (e.vivo && Math.abs(e.x - jogador.x) < 330 && Math.abs(e.y - jogador.y) < 195) cena.danificar(e, n.clarao * atributos.dano, 'meioDia', jogador.x, jogador.y, 90);
+        if (e.vivo && Math.abs(e.x - jogador.x) < 330 && Math.abs(e.y - jogador.y) < 195 && ++pegos) cena.danificar(e, n.clarao * atributos.dano, 'meioDia', jogador.x, jogador.y, 90);
       }
+      this.provar(pegos);
     }
     if (this.hora >= 1) { this.hora -= 1; this.clareou = false; }
     if ((this.golpe -= dt) > 0) return;

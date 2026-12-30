@@ -10,6 +10,7 @@ export class TrovaoAdiado extends Poder {
     super(cena, dados);
     this.espera = 0.3;
     this.marcas = new Map(); // inimigo → { serie, t, soma, i }
+    this.caidos = 0; // nesta leva
     this.livres = Array.from({ length: 20 }, () => this.imagem('relogio_marca', 0, nitida));
   }
 
@@ -19,6 +20,8 @@ export class TrovaoAdiado extends Poder {
     const m = this.marcas.get(e);
     if (m && m.serie === e.serie && fonte !== 'adiado') m.soma += dano;
   }
+
+  aoAbater(_e, fonte) { if (fonte === 'adiado') this.provar(++this.caidos); }
 
   avancar(dt, n, atributos) {
     const { cena, dados } = this;
@@ -48,6 +51,7 @@ export class TrovaoAdiado extends Poder {
     }
     if (!quedas.length) return;
     efeitos.tremer(2, 140);
+    this.caidos = 0;
     for (const [e, m] of quedas) {
       const torto = (Math.random() - 0.5) * 0.16;
       efeitos.anim('relogio_raio', 6, m.x, m.y, { escala: (dados.raio * atributos.area) / 27, duracao: 0.5, camada: fundo, eco: false });

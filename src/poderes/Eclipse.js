@@ -75,6 +75,7 @@ export class Eclipse extends Poder {
       const a = this.giro + (i / n.feixes) * Math.PI * 2;
       cena.horda.naFaixa(this.x, this.y, this.x + Math.cos(a) * this.comprimento, this.y + Math.sin(a) * this.comprimento, dados.largura, (e) => atingidos.add(e));
     }
+    this.provar(atingidos.size);
     for (const e of atingidos) cena.danificar(e, n.explosao * atributos.dano, 'eclipse', this.x, this.y, 170);
     cena.efeitos.luz.explode(24, this.x, this.y);
   }

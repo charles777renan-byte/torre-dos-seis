@@ -33,6 +33,7 @@ export class EraDePedra extends Poder {
           if (!horda.suspender(e)) return;
           e.cor = PEDRA;
           e.pedra = true;
+          this.provar(1);
           e.quadroFixo = e.quadro || null;
           this.estatuas.push({ e, serie: e.serie, x: e.x, y: e.y, t: dados.dura * atributos.efeitos + i * dados.entre });
         });

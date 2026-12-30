@@ -52,10 +52,13 @@ export class CoroaDeGranizo extends Poder {
     efeitos.anim('estouro_vento', 6, jogador.x, jogador.y, { escala: raio / 36, duracao: 0.4, camada: 9 });
     efeitos.tremer(3, 180);
     tocar('selo');
+    let pegos = 0;
     horda.noCirculo(jogador.x, jogador.y, raio, (e) => {
+      pegos++;
       horda.prender(e, dados.congela, n.explosao * 0.35 * atributos.dano, 'coroa');
       cena.danificar(e, n.explosao * (e.tipo.chefe ? 2.5 : 1) * atributos.dano, 'coroa', jogador.x, jogador.y, 0);
     });
+    this.provar(pegos);
   }
 
   desenhar(tempo) {

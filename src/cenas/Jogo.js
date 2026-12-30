@@ -62,7 +62,7 @@ import { Santuarios } from '../entidades/Santuarios.js';
 import { Bigorna } from '../entidades/Bigorna.js';
 import { Escadaria } from '../entidades/Escadaria.js';
 import { Ossadas } from '../entidades/Ossadas.js';
-import { carregar, comecarDia, registrarAndar, registrarPartida, registrarProvacao, libertar, cenaPorVer, travarProgresso, conferirConquistas } from '../sistemas/salvamento.js';
+import { carregar, comecarDia, registrarDesperta, registrarAndar, registrarPartida, registrarProvacao, libertar, cenaPorVer, travarProgresso, conferirConquistas } from '../sistemas/salvamento.js';
 import { especialDoDia, hoje, levarDia } from '../sistemas/dia.js';
 import { REGRAS } from '../dados/dia.js';
 import { conferirMissoes, levarMissoes } from '../sistemas/missoes.js';
@@ -83,6 +83,9 @@ import { Pedras } from '../entidades/Pedras.js';
 import { Projeteis } from '../entidades/Projeteis.js';
 import { Energia } from '../entidades/Energia.js';
 import { criarPoder } from '../poderes/index.js';
+import { AO_DESPERTAR, DESPERTAS } from '../dados/despertas.js';
+import { FUSOES } from '../dados/fusoes.js';
+import { contarProva, desperta, provaDe } from '../sistemas/despertas.js';
 import { criarEspecial } from '../especiais/index.js';
 import { folhaDe } from '../arte/vestir.js';
 import { prepararAndar } from '../arte/sobDemanda.js';
@@ -536,10 +539,39 @@ export class Jogo extends Phaser.Scene {
     for (const id of Object.keys(this.poderes)) {
       if (!this.estado.poderes[id] && !this.estado.tecnicas[id] && emprestada?.id !== id) { this.poderes[id].destruir(); delete this.poderes[id]; }
     }
-    for (const grupo of [this.estado.poderes, this.estado.tecnicas]) for (const id of Object.keys(grupo)) this.poderes[id] ??= criarPoder(this, id);
+    for (const id of Object.keys(this.estado.poderes)) {
+      const acordada = desperta(this.estado, id);
+      const mudou = Boolean(this.poderes[id]) && Boolean(this.poderes[id].acordada) !== acordada;
+      if (mudou) { this.poderes[id].destruir(); delete this.poderes[id]; }
+      this.poderes[id] ??= criarPoder(this, id, acordada);
+      if (mudou && acordada) this.festejar(id);
+      if (id in this.estado.provas || !provaDe(this.estado, id)) continue;
+      this.estado.provas[id] = 0;
+      if (!this.treino) this.mundo.esperar({ titulo: 'Prova da fusão', texto: DESPERTAS[id].prova.texto, cor: FUSOES[id].cor, falta: 4 });
+    }
+    for (const id of Object.keys(this.estado.tecnicas)) this.poderes[id] ??= criarPoder(this, id);
     if (emprestada) this.poderes[emprestada.id] ??= criarPoder(this, emprestada.id);
     this.herancas.sincronizar();
     this.seis = uniaoDe(this.estado); // os elementos da União dos Seis, ou null
+  }
+
+  /** A forma acabou de acordar: ela o cura e abre espaço em volta. */
+  festejar(id) {
+    const { x, y } = this.jogador;
+    this.curar(AO_DESPERTAR.cura);
+    this.horda.noCirculo(x, y, AO_DESPERTAR.raio, (e) => { this.horda.tontear(e, AO_DESPERTAR.tonto); this.danificar(e, 1, id, x, y, AO_DESPERTAR.empurrao, true); });
+  }
+
+  /** Uma fusão avançou na prova dela. A forma nova entra no quadro seguinte, em sincronizarPoderes: aqui um golpe ainda pode estar no meio. */
+  provar(id, quanto) {
+    if (!contarProva(this.estado, id, quanto)) return;
+    const { x, y } = this.jogador;
+    const { nome, cor } = DESPERTAS[id];
+    if (!TESTE && !this.treino) registrarDesperta(id);
+    this.mundo.avisar(nome, `${FUSOES[id].nome} despertou`, cor, 4);
+    this.efeitos.ondaDeMagia(x, y, 0.5);
+    this.efeitos.congelar(120);
+    tocar('fusao', { par: FUSOES[id].par });
   }
 
   /** Grupos chegam juntos e "pagam" os próximos surgimentos, para o ritmo não mudar. */
@@ -759,7 +791,7 @@ export class Jogo extends Phaser.Scene {
     if (e.tipo.divide && !e.engolido && !parte) this.nascimentos.push({ x: e.x, y: e.y, ...e.tipo.divide });
     this.efeitos.quebrar(e);
     this.herancas.aoAbater(e, fonte);
-    for (const p of Object.values(this.poderes)) p.aoAbater(e);
+    for (const p of Object.values(this.poderes)) p.aoAbater(e, fonte);
     tocar(e.tipo.chefe ? e.tipo.queda ?? 'chefeCai' : `abate_${e.tipo.som}`, e);
     if (e.elite) tocar('abateElite', e);
   }

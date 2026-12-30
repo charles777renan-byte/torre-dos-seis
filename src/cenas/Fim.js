@@ -1,3 +1,4 @@
+import { comForma } from '../sistemas/despertas.js';
 import { PACTOS } from '../dados/pactos.js';
 import { UNIAO } from '../dados/uniao.js';
 import { FUSOES } from '../dados/fusoes.js';
@@ -27,7 +28,7 @@ import { TESTE } from '../sistemas/teste.js';
 import { tocar } from '../sistemas/som.js';
 import { aoTeclar } from '../sistemas/teclado.js';
 import { andarDe } from '../sistemas/torre.js';
-import { texto, relogio, milhar } from './ui.js';
+import { texto, relogio, milhar, abreviado } from './ui.js';
 import { PEDRA, ret, painelDePedra, vaga, barra, pano, botao, navegar, fundoDaCor, casaDePeca } from './pecas.js';
 import { festa } from './festa.js';
 import { TELA } from '../sistemas/tela.js';
@@ -57,6 +58,7 @@ export const OUTRAS_FONTES = {
   torreta: { nome: 'Torretas', cor: 0xffa050, icone: 'icone_torreta' },
 };
 const FONTES = 6;
+const FIM_DO_DANO = 414; // à esquerda do lugar de "100%", para as duas colunas ficarem retas
 
 /** De onde vieram as moedas, só o que rendeu algo. Cabem seis linhas: com mais que isso, o que se arriscou vira uma, e depois o que a torre pagou. */
 export function linhasDosGanhos(g) {
@@ -159,12 +161,13 @@ export class Fim extends Phaser.Scene {
     const { lista, dePecas } = danoDaPartida(estado, pecas, FONTES);
     if (!lista.length) texto(this, 334, 150, 'Nenhum dano desta vez', { origem: 0.5, cor: PEDRA.fraco });
     lista.forEach(([id, v], i) => {
-      const p = dadosDoPoder(id) ?? OUTRAS_FONTES[id];
+      const p = comForma(estado, id, dadosDoPoder(id) ?? OUTRAS_FONTES[id]);
       const y = 90 + i * 29;
       vaga(this.g, 223, y, 26, p.cor, fundoDaCor(p.cor));
       this.add.image(236, y + 13, 'arte', p.icone);
       texto(this, 256, y + 1, p.nome, { cor: p.cor });
-      texto(this, 444, y + 1, `${milhar(v)}   ${Math.round((100 * v) / total)}%`, { origem: 1, cor: PEDRA.texto });
+      texto(this, 444, y + 1, `${Math.round((100 * v) / total)}%`, { origem: 1, cor: PEDRA.texto });
+      texto(this, FIM_DO_DANO, y + 1, abreviado(v), { origem: 1, cor: PEDRA.texto });
       barra(this.g, 256, y + 17, 187, 6, v / lista[0][1], p.cor, 0xffffff);
     });
     if (!dePecas.length) return;

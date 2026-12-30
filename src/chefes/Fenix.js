@@ -72,6 +72,9 @@ export class Fenix extends Fera {
     return this.forma === 'cai' && this.t > 0 ? min(1, this.t / ovo.cai) : this.forma === 'nasce' ? nasce.vida * min(1, this.t / nasce.tempo) : super.parteDaVida;
   }
 
+  /** Enquanto a barra se enche, o número já é o de quem vem aí: o ovo ou a ave. A vida de verdade só troca no fim. */
+  get vidaDaBarra() { return this.forma === 'cai' && this.t > 0 ? this.vidaDoOvo : this.forma === 'nasce' ? this.vidaCheia : super.vidaDaBarra; }
+
   /** O nome da barra muda com ela. */
   get rotulo() { return this.forma === 'ave' || this.forma === 'nasce' ? this.dados : ROTULO_DO_OVO; }
 

@@ -1,3 +1,4 @@
+import { comForma } from '../sistemas/despertas.js';
 import { HEROIS } from '../dados/herois.js';
 import { MODELOS, RARIDADES, EPICO, LENDARIO, MITICO, SECRETO } from '../dados/equipamentos.js';
 import { carregar, registrarFusao, mudarColecao } from '../sistemas/salvamento.js';
@@ -451,7 +452,7 @@ export class Cartas extends Phaser.Scene {
         t(41, y + a / 2 - 7, 'Espaço livre', { cor: PEDRA.pedra });
         continue;
       }
-      const d = dadosDoPoder(id);
+      const d = comForma(estado, id, dadosDoPoder(id));
       const rompe = carta.tipo === 'ruptura' && carta.magia === id;
       const muda = rompe || (carta.tipo === 'poder' && carta.id === id) || (carta.tipo === 'fusao' && FUSOES[carta.id].par.includes(id));
       ret(g, 16, y, 134, a, muda ? PEDRA.aceso : PEDRA.faixa);

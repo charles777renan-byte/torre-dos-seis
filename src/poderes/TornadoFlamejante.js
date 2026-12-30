@@ -19,6 +19,7 @@ export class TornadoFlamejante extends Poder {
   avancar(dt, n, atributos) {
     const { cena, dados } = this;
     const { jogador, horda } = cena;
+    if (this.tornados.some((t) => t.vivo && t.forca >= 1)) this.provar(dt);
     this.tornados.forEach((t, i) => {
       if (i >= n.quantidade) return;
       if (!t.vivo) {

@@ -17,7 +17,7 @@ export class CoracaoDeMagma extends Poder {
   }
 
   aoAbater(e) {
-    for (const v of this.vulcoes) if (v.t > 0 && Math.hypot(e.x - v.x, e.y - v.y) < this.dados.perto) v.mortos++;
+    for (const v of this.vulcoes) if (v.t > 0 && Math.hypot(e.x - v.x, e.y - v.y) < this.dados.perto) this.provar(++v.mortos);
   }
 
   avancar(dt, n, atributos) {

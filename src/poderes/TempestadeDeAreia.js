@@ -19,6 +19,7 @@ export class TempestadeDeAreia extends Poder {
     const { cena, dados } = this;
     const { jogador, horda } = cena;
     this.forca = Math.max(0, Math.min(1, this.forca + (jogador.parada ? -dt / dados.esvaziar : dt / dados.encher)));
+    if (this.forca >= 0.98) this.provar(dt);
     this.raio = n.raio * atributos.area * (dados.minimo + (1 - dados.minimo) * this.forca);
     // A areia gira a horda em volta de Asahi, em vez de só empurrar.
     horda.noCirculo(jogador.x, jogador.y, this.raio, (e) => {

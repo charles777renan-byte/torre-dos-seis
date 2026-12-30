@@ -19,9 +19,9 @@ export class Martirio extends Poder {
 
   medidor() { return Math.min(1, this.pontos / this.dados.guarda); }
 
-  aoPerderVida(pontos) { this.guardar(pontos); }
+  aoPerderVida(pontos) { this.guardar(pontos); this.provar(pontos); }
 
-  aoCurar(entrou) { this.guardar(entrou); }
+  aoCurar(entrou) { this.guardar(entrou); this.provar(entrou); }
 
   guardar(pontos) { this.pontos = Math.min(this.dados.guarda, this.pontos + pontos); }
 

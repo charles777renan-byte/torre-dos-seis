@@ -54,6 +54,7 @@ export class Glaciar extends Poder {
     const raio = (dados.fim + 16) * Math.min(1.4, atributos.area);
     let dentro = 0;
     horda.noCirculo(c.x, c.y, raio, () => { dentro++; });
+    this.provar(dentro);
     const dano = n.dano * (1 + dados.porPreso * Math.min(dados.limite, dentro)) * atributos.dano;
     cena.efeitos.anim('nova_gelo', 7, c.x, c.y, { escala: (raio + 14) / 80, duracao: 0.45, camada: 12 });
     cena.efeitos.pedacos.explode(12, c.x, c.y);

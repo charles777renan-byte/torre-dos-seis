@@ -8,6 +8,7 @@ import { EVENTOS } from '../dados/eventos.js';
 import { RELIQUIAS } from '../dados/reliquias.js';
 import { RUPTURAS } from '../dados/rupturas.js';
 import { BIGORNA } from '../dados/bigorna.js';
+import { comForma, desperta, parteDaProva } from '../sistemas/despertas.js';
 import { rupturaDe } from '../sistemas/rupturas.js';
 import { FRENESI } from '../dados/frenesi.js';
 import { AGENDA } from '../dados/chefes.js';
@@ -26,7 +27,7 @@ import { PRATOS } from '../dados/vila.js';
 import { FUSOES } from '../dados/fusoes.js';
 import { fusoesProntas } from '../sistemas/treino.js';
 import { alvoAtual, caminho } from '../sistemas/plano.js';
-import { texto, relogio, milhar } from './ui.js';
+import { texto, relogio, milhar, vidaEmNumero } from './ui.js';
 import { AvisoDaGuilda } from './avisoDaGuilda.js';
 import { PEDRA, TOM, VIDA, ret, vaga, bloco, barra, caveira } from './pecas.js';
 import { RADAR, pontosDoRadar, pontoDaSeta } from './radar.js';
@@ -105,6 +106,7 @@ export class Interface extends Phaser.Scene {
     this.tempo = t(width / 2, 7, { origem: 0.5, escala: 2 });
     this.andar = t(width / 2, 34, { origem: 0.5 });
     this.chefes = [0, 1].map((i) => t(width / 2, 33 + i * 30, { origem: 0.5 }).setVisible(false));
+    this.vidasDosChefes = [0, 1].map((i) => t(width / 2, 47 + i * 30, { origem: 0.5 }).setVisible(false));
 
     // Direita: o que vem de fora
     this.nivel = t(DIREITA, 7, { origem: 1, escala: 2 });
@@ -199,14 +201,18 @@ export class Interface extends Phaser.Scene {
     const total = Math.max(espacosDePoder(estado), ids.length);
     this.espacos.forEach((e, i) => {
       const id = ids[i];
-      const dados = id && dadosDoPoder(id);
+      const dados = id && comForma(estado, id, dadosDoPoder(id));
       const x = X + i * PASSO;
       this.encher(e, 45, dados?.icone, id ? String(estado.poderes[id]) : '');
       if (i >= total) return;
       if (!id) { ret(g, x, 45, 22, 22, PEDRA.junta, 0.6); ret(g, x + 1, 46, 20, 20, PEDRA.funda, 0.6); return; }
       if (this.jogo.mundo.bonus(id) > 1) ret(g, x - 1, 44, 24, 24, PEDRA.ouro);
       vaga(g, x, 45, 22, dados.cor);
+      if (desperta(estado, id)) for (const [cx, cy] of [[0, 0], [19, 0], [0, 19], [19, 19]]) ret(g, x + cx, 45 + cy, 3, 3, PEDRA.brilho); // quinas de luz: a forma acordou
       marcasDaRuptura(g, x, 45, 22, rupturaDe(estado, id));
+      // A prova da fusão enche de baixo para cima, na beira direita da casa.
+      const prova = parteDaProva(estado, id);
+      if (prova > 0) { const alto = Math.max(1, Math.round(20 * prova)); ret(g, x + 21, 45, 4, 22, PEDRA.funda); ret(g, x + 22, 66 - alto, 2, alto, PEDRA.ouro); }
       const m = this.jogo.poderes[id]?.medidor() ?? null;
       if (m === null) return;
       ret(g, x, 68, 22, 4, PEDRA.funda);
@@ -343,10 +349,14 @@ export class Interface extends Phaser.Scene {
     const { veu } = this;
     this.chefes.forEach((t, i) => {
       const c = chefes[i];
+      const vida = this.vidasDosChefes[i];
       t.setVisible(Boolean(c));
+      vida.setVisible(Boolean(c));
       if (!c) return;
       t.setAlpha(Math.min(1, veu + 0.25)); // o nome continua legível
       const y = 48 + i * 30;
+      vida.setAlpha(Math.min(1, veu + 0.5)); // pequeno e em cima da cor, ele some antes do nome
+      this.escrever(vida, vidaEmNumero(c));
       // Onde o título não cabe, fica só o nome.
       const quem = c.rotulo ?? c.dados; // a Fênix troca o nome da barra pelo do ovo
       if (t.chefe !== quem) { t.chefe = quem; t.setText(`${quem.nome}, ${quem.titulo}`); if (t.width > m * 2 + 12) t.setText(quem.nome); }

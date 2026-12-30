@@ -69,6 +69,7 @@ export class MareRubra extends Poder {
       cena.danificar(e, n.dano * atributos.dano, 'mareRubra', e.x - o.s * 20, e.y, dados.empurrao);
     }
     this.varrendo = false;
+    this.provar(o.feridos.size);
     if (o.d > MEIA_TELA) this.onda = null;
   }
 

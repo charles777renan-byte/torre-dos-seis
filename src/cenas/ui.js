@@ -1,4 +1,7 @@
 import { COR } from '../arte/paleta.js';
+import { abreviado, milhar } from '../sistemas/numeros.js';
+
+export { abreviado, milhar };
 
 /** Texto na fonte do jogo. origem: 0 esquerda, 0.5 centro, 1 direita. */
 export function texto(cena, x, y, conteudo, { cor = COR.texto, escala = 1, origem = 0, contorno = false, largura = 0, alinhar = 0 } = {}) {
@@ -15,7 +18,13 @@ export function relogio(segundos) {
   return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }
 
-export const milhar = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.');
+/** "12.450 / 30.000" na barra do chefe. Com ele de pé, nunca se lê zero; ferido, nunca parece cheio, porque a atual desce e a cheia sobe. */
+export function vidaEmNumero({ parteDaVida, vidaDaBarra }) {
+  const cheia = Math.ceil(vidaDaBarra);
+  const atual = Math.min(cheia, Math.ceil(Math.max(0, parteDaVida) * vidaDaBarra * (1 - 1e-15) - 1e-6));
+  const total = abreviado(cheia, 1e5, Math.ceil);
+  return `${atual >= cheia ? total : abreviado(atual)} / ${total}`;
+}
 
 /** O item mais perto na direção pedida, ou -1. O desvio lateral pesa mais que a distância. */
 export function vizinho(itens, foco, dx, dy) {

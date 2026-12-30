@@ -39,6 +39,7 @@ export class InstanteZero extends Poder {
       e.foraDoTempo = true;
       this.presos.set(e, e.serie);
     });
+    this.provar(this.presos.size);
     // Os projéteis andam depois daqui: recuar o passo deles os deixa parados no ar.
     for (const p of cena.projeteis.ativos) {
       if (Math.hypot(p.x - this.x, p.y - this.y) > this.raio) continue;

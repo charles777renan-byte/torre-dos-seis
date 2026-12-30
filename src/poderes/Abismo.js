@@ -65,6 +65,7 @@ export class Abismo extends Poder {
       horda.prender(e, dados.trava);
       cena.danificar(e, afunda ? e.vida * 2 + 1 : n.dano * atributos.dano, 'abismo', p.x, p.y, 0);
       if (e.vivo) continue;
+      if (afunda) this.provar(1);
       p.t = Math.min(dados.dura, p.t + dados.porAfogado);
       cena.efeitos.anim('respingo', 5, e.x, e.y, { duracao: 0.25, camada: 12 });
     }

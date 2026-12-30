@@ -1,6 +1,7 @@
 import { COR } from '../arte/paleta.js';
 import { opcoes } from './opcoes.js';
 import { tremorDe } from './tela.js';
+import { danoEmNumero } from './numeros.js';
 import { CONTRASTE } from '../dados/contraste.js';
 import { Impacto } from './impacto.js';
 import { Restos } from './restos.js';
@@ -89,7 +90,7 @@ export class Efeitos {
     n.vida = 0.55;
     const fonte = n.critico ? 'fonteContorno2' : 'fonteContorno';
     if (n.texto.font !== fonte) n.texto.setFont(fonte);
-    n.texto.setText(String(Math.round(n.valor))).setTint(n.critico ? COR.ouro : cor).setVisible(true);
+    n.texto.setText(danoEmNumero(n.valor)).setTint(n.critico ? COR.ouro : cor).setVisible(true);
   }
 
   explosao(x, y, raio, treme = true) {

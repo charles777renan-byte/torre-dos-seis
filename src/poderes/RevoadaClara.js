@@ -78,7 +78,9 @@ export class RevoadaClara extends Poder {
       efeitos.anim('penas_claras', 6, v.x, v.y, { escala: (dados.estouro * atributos.area) / 18, duracao: 0.34, camada: nitida, eco: false });
       if (this.folga >= 1) {
         this.folga -= 1;
+        const antes = cena.estado.vida;
         cena.curarPontos(dados.cura);
+        this.provar(Math.max(0, cena.estado.vida - antes));
       }
     }
     if (bateu || v.t <= 0) { v.ativa = false; v.sprite.setVisible(false); }

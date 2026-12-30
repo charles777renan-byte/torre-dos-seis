@@ -19,6 +19,7 @@ export class GolemTumular extends Poder {
     const g = this.golem;
     if (!g.vivo) return;
     g.almas++;
+    this.provar(++g.juntou);
     g.vida += this.dados.porAlma;
     this.cheia = Math.max(this.cheia, g.vida);
   }
@@ -26,7 +27,7 @@ export class GolemTumular extends Poder {
   erguer(n) {
     const { jogador, aliados, efeitos } = this.cena;
     const g = this.golem;
-    Object.assign(g, { vivo: true, x: jogador.x + jogador.olhar * 40, y: jogador.y, vida: n.vida * this.cena.atributos.aliados, almas: 0, golpe: 0.5, nasce: 0.4, soco: 0, alvo: null, busca: 0 });
+    Object.assign(g, { vivo: true, x: jogador.x + jogador.olhar * 40, y: jogador.y, vida: n.vida * this.cena.atributos.aliados, almas: 0, juntou: 0, golpe: 0.5, nasce: 0.4, soco: 0, alvo: null, busca: 0 });
     if (this.cena.estado.equipamento.efeitos.coracao) { g.almas = this.dados.almas; g.vida += this.dados.porAlma * this.dados.almas * 0.5; } // Coração do Golem
     this.cheia = g.vida;
     g.sprite.setVisible(true);

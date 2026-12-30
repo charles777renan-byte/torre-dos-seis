@@ -91,10 +91,13 @@ export class GuardaAbissal extends Poder {
     efeitos.sombras.explode(10, g.x, g.y);
     efeitos.tremer(2, 130);
     tocar('selo', { x: g.x, y: g.y });
+    let gelados = 0;
     horda.noCirculo(g.x, g.y, raio, (e) => {
+      gelados++;
       horda.prender(e, dados.congela, n.explosao * 0.3 * atributos.dano, 'guarda');
       cena.danificar(e, n.explosao * (e.tipo.chefe ? 2 : 1) * atributos.dano, 'guarda', g.x, g.y, 0);
     });
+    this.provar(gelados);
   }
 
   desenhar(tempo) {

@@ -31,6 +31,7 @@ export class Batimento extends Poder {
     this.ritmo = (dados.calmo + (dados.aflito - dados.calmo) * cena.ferida) * atributos.recarga;
     this.espera = this.ritmo;
     this.pulso = 0.22;
+    if (cena.estado.vida < cena.atributos.vidaMax * 0.8) this.provar(1);
     const { x, y } = jogador;
     efeitos.anim('onda_coracao', 6, x, y, { escala: (n.alcance * atributos.area) / 84, duracao: 0.42, camada: fundo, seguir: jogador, eco: false });
     tocar('batimento');

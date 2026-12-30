@@ -38,6 +38,7 @@ export class BosqueFaminto extends Poder {
     const { cena, dados } = this;
     const { jogador, horda } = cena;
     this.nivel = n;
+    if (this.vivas >= 12) this.provar(dt);
     // Sem mortos, como num duelo, Asahi planta a semente ao lado do inimigo.
     if ((this.espera -= dt) <= 0) {
       this.espera = dados.espera * atributos.recarga;

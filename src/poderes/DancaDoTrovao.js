@@ -27,7 +27,7 @@ export class DancaDoTrovao extends Poder {
     if (!this.falta && this.espera <= 0 && horda.maisProximos(jogador.x, jogador.y, dados.alcance, 1).length) {
       const cheio = this.folego >= dados.folegoMaximo;
       this.falta = n.cortes * (cheio ? 2 : 1);
-      if (cheio) this.folego = -1; // esta sequência já devolve 1
+      if (cheio) { this.folego = -1; this.provar(1); } // esta sequência já devolve 1
       this.perdeu = false;
       this.t = 0;
       this.espera = dados.recarga * atributos.recarga;

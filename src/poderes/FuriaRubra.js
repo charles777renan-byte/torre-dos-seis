@@ -19,6 +19,7 @@ export class FuriaRubra extends Poder {
       this.conta = 0.5;
       this.acesos = 0;
       for (const e of horda.vivos) if (e.vivo && e.queima > 0 && e.fonteQueima === 'furia') this.acesos++;
+      this.provar(this.acesos);
       if (this.acesos) cena.curarPontos(Math.min(dados.devolveMaximo, this.acesos * dados.devolve) * 0.5);
     }
     this.espera -= dt;

@@ -74,10 +74,13 @@ export class FerroMagnetico extends Poder {
     const dano = n.dano * (1 + p.dist * dados.porPixel) * atributos.dano;
     efeitos.anim('batida_ferro', 6, p.mx, p.my, { duracao: 0.36, camada: nitida, escala: atributos.area });
     tocar('ferro', { x: p.x, y: p.y });
+    let bateu = 0;
     horda.noCirculo(p.mx, p.my, dados.raioBatida * atributos.area, (e) => {
+      bateu++;
       horda.prender(e, n.trava);
       cena.danificar(e, e === p.a || e === p.b ? dano : dano * 0.6, 'ferro', p.mx, p.my, 60);
     });
+    this.provar(bateu);
   }
 
   largar(p) {

@@ -817,6 +817,10 @@ O golpe é uma onda que sai de você e fere cada inimigo da tela uma vez. Contra
 
 **Como você sabe que está pronta:** a carta de fusão avisa antes, uma faixa anuncia quando os seis se juntam, o botão do Despertar troca de ícone, e a Pausa explica.
 
+### 6.5 Fusões Despertas *(as 45 existem, falta o seu teste)*
+
+Cada fusão no nível 3 ganha uma **prova** própria, ligada ao jeito de jogar dela. Quem cumpre **desperta** a forma final até o fim da subida, com golpe e visual novos. O progresso aparece no quadro da fusão durante a luta, na Pausa e no Grimório. As 45 fusões despertam. Ao despertar, a forma cura 30% da vida e joga a horda para longe. A lista, as medidas e as escolhas estão em `docs/fusoes-despertas.md`.
+
 ---
 
 ## 7. Diferencial 2: a torre que muda
@@ -1150,7 +1154,7 @@ Todas as telas usam o mesmo estilo, aprovado por você em desenho antes de ser c
 | **Taverna** e **Ateliê** *(existem)* | Os três pratos de Berta; os três trajes de cada herói, com as peças, a habilidade e a skin. Na Preparação, o prato e os trajes ficam à mão |
 | **Mapa da torre** *(existe)* | A torre em corte, com as janelas acesas nos andares vencidos, e a ficha do andar em foco: chefe, inimigos, melhor tempo e quem está preso ali |
 | **Preparação** *(existe)* | Os seis heróis, a habilidade especial, as três peças e as skins. As últimas escolhas ficam lembradas |
-| **Luta** *(existe)* | Vida e coleção à esquerda, relógio no alto, radar e fusão seguida à direita, habilidades embaixo |
+| **Luta** *(existe)* | Vida e coleção à esquerda, relógio no alto, a barra do chefe com a vida em número embaixo dele, radar e fusão seguida à direita, habilidades embaixo. A vida do chefe e o dano da tela de fim abreviam a partir de 100 mil (189,7 mil, 612 mi, 7,6 bi), e o dano que salta na luta, a partir de 10 mil |
 | **Escolhas** *(existe)* | Três opções empilhadas. À esquerda, o que está com você: as magias pelo nome, com níveis e Ruptura, as relíquias e, embaixo, a fusão ou os quatro níveis da Ruptura da carta em foco; à direita, os atributos com a prévia |
 | **Fusão** *(existe)* | Os dois elementos se chocam, e o nome da fusão surge numa faixa |
 | **Andar do Dia** *(existe)* | Quem sobe hoje, o bloco e os andares dele, as duas regras, as tentativas, o melhor tempo e o prêmio |

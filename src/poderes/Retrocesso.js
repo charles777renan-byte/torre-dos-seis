@@ -58,6 +58,7 @@ export class Retrocesso extends Poder {
       if (!horda.suspender(e)) continue;
       this.voltando.push({ e, serie: e.serie, pontos, total, t: 0 });
     }
+    this.provar(this.voltando.length);
   }
 
   desandar(dt, n, atributos) {

@@ -19,6 +19,7 @@ import { contaNova, contaPerdida } from './conta.js';
 import { voltarDia } from './dia.js';
 import { voltarMissoes } from './missoes.js';
 import { lerCrescimento } from './rupturas.js';
+import { lerDespertas } from './despertas.js';
 import { MOSTRUARIO, registrarPartida, progressoTravado } from './salvamento.js';
 
 /**
@@ -136,6 +137,7 @@ export function voltarEstado(ponto) {
   voltarComeco(e, ponto.estado);
   e.blocoDesde = blocoDesdeDe(e, ponto.estado);
   lerCrescimento(e, ponto.estado, Boolean(ponto.escadaria));
+  lerDespertas(e, ponto.estado);
   return e;
 }
 

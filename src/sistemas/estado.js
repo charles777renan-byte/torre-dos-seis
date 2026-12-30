@@ -34,6 +34,8 @@ export function criarEstado(heroi = HEROI_PADRAO) {
     tracos: {}, // id → o que o traço lembra; ver sistemas/tracos.js
     reliquias: {}, // id → o que a relíquia lembra; ver sistemas/reliquias.js
     rupturas: {}, // magia → { id, nivel, outra: a segunda, se há }; ver sistemas/rupturas.js
+    provas: {}, // fusão → quanto da prova dela já saiu; ver sistemas/despertas.js
+    despertas: {}, // fusão → 1, as que acordaram nesta subida
     bigornaEm: 0, // o último andar em que você usou a Bigorna; ver entidades/Bigorna.js
     creditoDeRuptura: {}, // fusão → o nível com que a próxima Ruptura dela já vem
     lumes: 0, // a luz dos guardiões, do 4º em diante
