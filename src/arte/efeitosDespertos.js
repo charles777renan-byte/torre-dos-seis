@@ -1,6 +1,6 @@
 // Desenhos das formas despertas: cada uma com silhueta e cor que a fusão comum não tem. Nascem quando a forma acorda.
 import { PALETA as P } from './paleta.js';
-import { folha } from './efeitosDePoder.js';
+import { adiar, folha } from './efeitosDePoder.js';
 import { capsula, elipse, poligono } from './boneco.js';
 import { pintar } from './efeitosDeRai.js';
 import { PINTURAS_2 } from './efeitosDespertos2.js';
@@ -310,14 +310,23 @@ const PINTURAS = {
 };
 export const DESENHADAS = Object.keys(PINTURAS);
 
-const prontas = new WeakMap();
+const prontas = new WeakMap(); // texturas do jogo → forma → as folhas que faltam
 
-/** Pinta as folhas da forma desta fusão, uma vez só por jogo aberto. */
-export function prepararDesperta(cena, id) {
-  if (!PINTURAS[id] || !cena.textures?.createCanvas) return;
-  if (!prontas.has(cena.textures)) prontas.set(cena.textures, new Set());
-  const feitas = prontas.get(cena.textures);
-  if (feitas.has(id)) return;
-  feitas.add(id);
-  PINTURAS[id](cena);
+function folhasDe(cena, id) {
+  if (!PINTURAS[id] || !cena.textures?.createCanvas) return null;
+  if (!prontas.has(cena.textures)) prontas.set(cena.textures, new Map());
+  const formas = prontas.get(cena.textures);
+  if (!formas.has(id)) formas.set(id, adiar(() => PINTURAS[id](cena)));
+  return formas.get(id);
 }
+
+/** Pinta um pouco da forma por quadro, com a prova em andamento: tudo de uma vez travava o jogo no instante em que ela acordava. */
+export function adiantarDesperta(cena, id, ms = 2) {
+  const faltam = folhasDe(cena, id);
+  if (!faltam?.length) return;
+  const ate = performance.now() + ms;
+  while (faltam.length && performance.now() < ate) if (faltam[0].next().done) faltam.shift();
+}
+
+/** Termina as folhas da forma desta fusão, uma vez só por jogo aberto. */
+export function prepararDesperta(cena, id) { adiantarDesperta(cena, id, Infinity); }

@@ -13,6 +13,11 @@ function canais(cor) {
 
 /** Cria uma textura com N quadros lado a lado. pintar(q, dx, dy) devolve a cor ou null. */
 export function folha(cena, chave, quadros, larg, alt, pintar) {
+  const linhas = porLinha(cena, chave, quadros, larg, alt, pintar);
+  if (adiadas) adiadas.push(linhas); else for (const _ of linhas);
+}
+
+function* porLinha(cena, chave, quadros, larg, alt, pintar) {
   const tex = cena.textures.createCanvas(chave, larg * quadros, alt);
   const ctx = tex.getContext();
   const imagem = ctx.createImageData(larg * quadros, alt);
@@ -22,11 +27,19 @@ export function folha(cena, chave, quadros, larg, alt, pintar) {
         const cor = pintar(q, x - larg / 2 + 0.5, y - alt / 2 + 0.5);
         if (cor) imagem.data.set(canais(cor), (y * larg * quadros + q * larg + x) * 4);
       }
+      yield;
     }
     tex.add(q, 0, q * larg, 0, larg, alt);
   }
   ctx.putImageData(imagem, 0, 0);
   tex.refresh();
+}
+
+let adiadas = null;
+/** Junta as folhas que "desenhar" pediria, sem pintar nenhuma: cada uma vem pronta para andar linha por linha. */
+export function adiar(desenhar) {
+  adiadas = [];
+  try { desenhar(); return adiadas; } finally { adiadas = null; }
 }
 
 /** Corte em meia-lua, de raio 60, apontado para a direita. abertura em radianos. */

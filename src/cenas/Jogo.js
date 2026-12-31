@@ -86,6 +86,7 @@ import { criarPoder } from '../poderes/index.js';
 import { AO_DESPERTAR, DESPERTAS } from '../dados/despertas.js';
 import { FUSOES } from '../dados/fusoes.js';
 import { contarProva, desperta, provaDe } from '../sistemas/despertas.js';
+import { adiantarDesperta } from '../arte/efeitosDespertos.js';
 import { criarEspecial } from '../especiais/index.js';
 import { folhaDe } from '../arte/vestir.js';
 import { prepararAndar } from '../arte/sobDemanda.js';
@@ -545,6 +546,7 @@ export class Jogo extends Phaser.Scene {
       if (mudou) { this.poderes[id].destruir(); delete this.poderes[id]; }
       this.poderes[id] ??= criarPoder(this, id, acordada);
       if (mudou && acordada) this.festejar(id);
+      if (!acordada && id in this.estado.provas) adiantarDesperta(this, id);
       if (id in this.estado.provas || !provaDe(this.estado, id)) continue;
       this.estado.provas[id] = 0;
       if (!this.treino) this.mundo.esperar({ titulo: 'Prova da fusão', texto: DESPERTAS[id].prova.texto, cor: FUSOES[id].cor, falta: 4 });

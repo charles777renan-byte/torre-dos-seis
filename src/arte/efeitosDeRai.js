@@ -12,8 +12,9 @@ const TINTA = { ...P, K: '#2a1c14' };
 
 /** Pinta uma folha quadro a quadro numa Tela de letras, com contorno. */
 export function pintar(cena, nome, quadros, l, a, montar) {
-  const telas = Array.from({ length: quadros }, (_, q) => { const t = new Tela(l, a); montar(t, q); return contornado(t.m); });
-  folha(cena, nome, quadros, l, a, (q, dx, dy) => TINTA[telas[q][floor(dy + a / 2)][floor(dx + l / 2)]]);
+  const telas = []; // cada quadro só é montado quando a vez dele chega
+  const tela = (q) => { const t = new Tela(l, a); montar(t, q); return contornado(t.m); };
+  folha(cena, nome, quadros, l, a, (q, dx, dy) => TINTA[(telas[q] ??= tela(q))[floor(dy + a / 2)][floor(dx + l / 2)]]);
 }
 
 /** Zigue-zague de a até b, grosso no começo e fino na ponta. */

@@ -41,7 +41,9 @@ export function lerDespertas(e, antigo) {
   const vale = (id) => Object.hasOwn(DESPERTAS, id) && (e.poderes[id] ?? 0) >= NIVEL_MAX_FUSAO;
   const pares = (grupo) => Object.entries(grupo && typeof grupo === 'object' ? grupo : {}).filter(([id]) => vale(id));
   e.despertas = Object.fromEntries(pares(antigo.despertas).filter(([, n]) => n === 1));
-  e.provas = Object.fromEntries(pares(antigo.provas).filter(([id, n]) => Number.isFinite(n) && n >= 0 && n <= DESPERTAS[id].prova.meta));
+  // Uma meta que baixou não apaga o que já estava feito: quem passou da nova desperta no próximo avanço. Mais que o triplo já é número estragado.
+  const daProva = pares(antigo.provas).filter(([id, n]) => Number.isFinite(n) && n >= 0 && n <= DESPERTAS[id].prova.meta * 3);
+  e.provas = Object.fromEntries(daProva.map(([id, n]) => [id, Math.min(n, DESPERTAS[id].prova.meta)]));
 }
 
 /** Sala de testes: 1, 2, 3, desperta e fora. Devolve true se a fusão acabou de despertar. */

@@ -19,7 +19,6 @@ export class FuriaRubra extends Poder {
       this.conta = 0.5;
       this.acesos = 0;
       for (const e of horda.vivos) if (e.vivo && e.queima > 0 && e.fonteQueima === 'furia') this.acesos++;
-      this.provar(this.acesos);
       if (this.acesos) cena.curarPontos(Math.min(dados.devolveMaximo, this.acesos * dados.devolve) * 0.5);
     }
     this.espera -= dt;
@@ -32,9 +31,13 @@ export class FuriaRubra extends Poder {
     efeitos.fogo.explode(14, jogador.x, jogador.y);
     efeitos.tremer(1.5, 90);
     tocar('furia');
+    let novos = 0; // só conta quem não ardia e ficou de pé para arder
     horda.noCirculo(jogador.x, jogador.y, raio, (e) => {
+      const ardia = e.queima > 0 && e.fonteQueima === 'furia';
       horda.queimar(e, dados.tempoQueima, n.queima * forca, 'furia');
       cena.danificar(e, n.dano * forca, 'furia', jogador.x, jogador.y, 110);
+      if (e.vivo && !ardia) novos++;
     });
+    this.provar(novos);
   }
 }

@@ -19,15 +19,15 @@ Cada um dos dez elementos aparece duas vezes.
 | Fusão | Prova | Forma | O que muda |
 |---|---|---|---|
 | Tornado Flamejante | Tornado no tamanho máximo por 12 s, somando | **Coração do Incêndio** | Um funil só, azul, leva a horda no giro e cospe todos em chamas a cada 3 s |
-| Choque Térmico | 5 congelados estourados num só giro | **Solstício** | Gelo e fogo batem juntos, um de cada lado, e trocam. O vapor fica no ar |
+| Choque Térmico | 3 congelados estourados num só giro | **Solstício** | Gelo e fogo batem juntos, um de cada lado, e trocam. O vapor fica no ar |
 | Enguias de Raio | 8 filhotes vivos por 20 s, somando | **Leviatã** | Uma serpente enorme: o corpo todo fere e a mordida solta raios |
-| Sentença Celeste | 3 elites derrubados pelos pilares | **Juízo Final** | Um pilar enorme caminha do mais forte ao próximo e termina em cruz. Parado, vêm dois |
+| Sentença Celeste | 2 elites derrubados pelos pilares | **Juízo Final** | Um pilar enorme caminha do mais forte ao próximo e termina em cruz. Parado, vêm dois |
 | Boca do Vazio | Um buraco fechado com 20 mortos dentro | **Horizonte Final** | O buraco não fecha, segue a horda, engole quem está no fim e implode a cada 25 mortos |
 | Golem Tumular | 450 abates com o mesmo golem de pé | **Rei dos Túmulos** | O golem é coroado, os socos erguem lápides, e ele se levanta logo depois de cair |
 | Instante Zero | 20 inimigos presos de uma vez | **Hora Partida** | Ao soltar, o círculo se parte em três menores |
-| Martírio | Perder e recuperar, somando, 100 de vida | **Cem Velas** | As lanças ficam fincadas e queimam. Com 12, todas voltam para você |
-| Trono de Espinhos | 30 derrubados pelos espinhos sem sair do lugar | **Jardim do Rei** | Quando você sai, os espinhos ficam lutando por 9 s. Até dois jardins |
-| Rio Circular | 20 inimigos dando meia volta no rio | **Dois Rios** | Um rio dourado corre ao contrário por fora. A cada 5 s os dois transbordam |
+| Martírio | Perder e recuperar, somando, 200 de vida. A cura que sobra conta | **Cem Velas** | As lanças ficam fincadas e queimam. Com 12, todas voltam para você |
+| Trono de Espinhos | 24 derrubados pelos espinhos sem sair do lugar | **Jardim do Rei** | Quando você sai, os espinhos ficam lutando por 9 s. Até dois jardins |
+| Rio Circular | 60 inimigos levados por um quarto de volta | **Dois Rios** | Um rio dourado corre ao contrário por fora. A cada 5 s os dois transbordam |
 
 ## As dez da parte 2
 
@@ -35,16 +35,16 @@ De novo, cada elemento aparece duas vezes.
 
 | Fusão | Prova | Forma | O que muda |
 |---|---|---|---|
-| Coração de Magma | 18 mortos perto de um só vulcão | **Caldeira Viva** | O vulcão não apaga, solta cinco rios de lava e explode a cada 14 mortos por perto |
+| Coração de Magma | 14 mortos perto de um só vulcão | **Caldeira Viva** | O vulcão não apaga, solta cinco rios de lava e explode a cada 14 mortos por perto |
 | Bosque Faminto | 12 vinhas de pé por 60 s, somando | **Mãe da Mata** | Uma árvore com boca: as raízes arrastam os mais fortes, e farta ela atira frutos |
 | Mar Congelado | Quebrar o gelo 25 vezes encostando na ponta | **Inverno Inteiro** | Seis faixas de gelo de uma vez, em floco, que se quebram de fora para dentro |
 | Cerca Supercondutora | 16 presos numa só cerca | **Teia Polar** | As lâminas ficam e se ligam entre si. Com dez, a teia toda descarrega |
 | Trovão Adiado | 12 mortos numa só leva de raios | **Último Trovão** | Um orbe guarda parte do dano da luta e cai no mais forte, com até 14 galhos |
 | Exército de Ontem | 24 mortos erguidos de uma vez | **Carga dos Séculos** | Os mortos voltam a cavalo, em duas fileiras para lados opostos |
-| Eclipse | 16 acertos num só clarão | **Eclipse Total** | A lua arrasta, o sol queima, e quando se cobrem vem um clarão enorme |
-| Revoada Clara | 40 de vida recuperada pelas aves | **Ave da Alvorada** | Uma ave só, enorme, cruza a horda e deixa cair penas acesas |
-| Dança das Foices | 200 foices pegas na volta | **Luas Ceifadoras** | Três luas de lâmina rondam você e a cada 15 mortes ceifam a tela |
-| Fúria Rubra | 10 inimigos em chamas ao mesmo tempo | **Inferno Rubro** | Duas a cinco ondas por labareda, mais com pouca vida. Quem cai em chamas explode |
+| Eclipse | 13 acertos num só clarão | **Eclipse Total** | A lua arrasta, o sol queima, e quando se cobrem vem um clarão enorme |
+| Revoada Clara | 600 de vida trazida pelas aves, mesmo com a vida cheia | **Ave da Alvorada** | Uma ave só, enorme, cruza a horda e deixa cair penas acesas |
+| Dança das Foices | 400 foices pegas na volta | **Luas Ceifadoras** | Três luas de lâmina rondam você e a cada 15 mortes ceifam a tela |
+| Fúria Rubra | 30 inimigos deixados em chamas, somando | **Inferno Rubro** | Duas a cinco ondas por labareda, mais com pouca vida. Quem cai em chamas explode |
 
 ## As dez da parte 3
 
@@ -52,13 +52,13 @@ De novo, cada elemento aparece duas vezes. As 15 que faltam usam cada um três v
 
 | Fusão | Prova | Forma | O que muda |
 |---|---|---|---|
-| Farol Solar | Feixes no giro máximo por 15 s, somando | **Costa em Chamas** | Três faróis de pedra varrem o chão e, a cada 5 s, miram juntos no mais forte, que explode |
-| Gêiser | 12 inimigos no ar ao mesmo tempo | **Fenda Fervente** | O chão racha para dois lados, e cada jato joga a horda para o seguinte até todos desabarem |
-| Glaciar | 10 esmagados num só cerco | **Garganta Branca** | Dois paredões se fecham com a horda no meio, viram uma serra e estouram |
+| Farol Solar | Feixes no giro máximo por 8 s, somando | **Costa em Chamas** | Três faróis de pedra varrem o chão e, a cada 5 s, miram juntos no mais forte, que explode |
+| Gêiser | 10 inimigos no ar ao mesmo tempo | **Fenda Fervente** | O chão racha para dois lados, e cada jato joga a horda para o seguinte até todos desabarem |
+| Glaciar | 8 esmagados num só cerco | **Garganta Branca** | Dois paredões se fecham com a horda no meio, viram uma serra e estouram |
 | Guarda Abissal | 120 congelados pela queda dos guardas | **Nau dos Afogados** | Um navio de gelo navega sobre a horda, atira dos dois lados e atrai todo mundo |
 | Ferro Magnético | 8 acertados numa só batida | **Estrela de Ferro** | Uma esfera de ímã gruda quem encosta, inverte os polos e atira todos |
-| Batimento | 30 batidas com menos de 80% da vida | **Linha da Vida** | Cada batida é um traço que cruza a tela e salta em cada inimigo. Com pouca vida, dois |
-| Monção | 14 inimigos debaixo da nuvem | **Céu Fechado** | Três nuvens, uma para cada grupo. A cada 5 s se juntam numa tromba de água |
+| Batimento | 12 batidas sem estar com a vida cheia | **Linha da Vida** | Cada batida é um traço que cruza a tela e salta em cada inimigo. Com pouca vida, dois |
+| Monção | 10 inimigos debaixo da nuvem | **Céu Fechado** | Três nuvens, uma para cada grupo. A cada 5 s se juntam numa tromba de água |
 | Retrocesso | 20 desandando de uma vez | **Eterno Retorno** | Quem entra no círculo à sua volta é mandado de volta, e o vulto que fica estoura |
 | Bando Noturno | 6 filhotes voando por 45 s, somando | **Noite sem Fim** | Quem morre mordido vira morcego. Com 26, todos mergulham juntos e trazem vida |
 | Meio-Dia | 36 acertados num só meio-dia | **Relógio do Sol** | Cada batida queima uma hora do relógio e prende a do outro lado. Às doze, queima tudo |
@@ -68,8 +68,8 @@ De novo, cada elemento aparece duas vezes. As 15 que faltam usam cada um três v
 | Fusão | Prova | Forma | O que muda |
 |---|---|---|---|
 | Relâmpago em Brasa | 25 sequências com o fôlego cheio | **Mil Cortes** | Riscos ficam no ar e cortam todos juntos. Onde se cruzam, dói mais |
-| Fogo-Fátuo | 28 inimigos com a chama acesa ao mesmo tempo | **Caveira Errante** | Um crânio enorme sopra fogo roxo. A cada 18 mortos em chamas, todos os acesos explodem |
-| Coroa de Granizo | 20 acertados numa só explosão do selo | **Pião do Inverno** | Um pião de gelo ricocheteia pela horda e se parte em doze lanças |
+| Fogo-Fátuo | 18 inimigos com a chama acesa ao mesmo tempo | **Caveira Errante** | Um crânio enorme sopra fogo roxo. A cada 18 mortos em chamas, todos os acesos explodem |
+| Coroa de Granizo | 14 acertados numa só explosão do selo | **Pião do Inverno** | Um pião de gelo ricocheteia pela horda e se parte em doze lanças |
 | Prisma | 15 acertados num só pulso | **Casa dos Espelhos** | O feixe salta entre seis espelhos, fecha uma estrela e dispara para fora |
 | Passo do Trovão | 500 clones deixados pelo caminho | **Matilha do Trovão** | Três lobos de raio atravessam a horda. A cada 4 s uivam e caem raios |
 | Legião Voltaica | 16 acertados numa só troca de lugar | **General sem Rosto** | Um gigante surge no meio da horda girando a alabarda, e o vulto dele repete o golpe |
@@ -89,9 +89,73 @@ De novo, cada elemento aparece duas vezes. As 15 que faltam usam cada um três v
 - **Magia emprestada não faz prova.**
 - **O que arremessa, arremessa para longe do herói.** No primeiro teste, o Coração do Incêndio cuspia parte da horda em cima dele.
 - **O rosa segue só para o perigo.** Nenhuma forma usa essa cor.
-- Os desenhos só são pintados quando a forma desperta, para não pesar na abertura.
+- Os desenhos são pintados aos poucos enquanto a prova está em andamento: 2 milésimos de segundo por quadro. Assim não pesam na abertura nem no instante de despertar.
 
-## Medidas
+## Ajuste de 31/12/2026
+
+As medidas das quatro partes, mais abaixo, são de **antes** deste ajuste. As tabelas de provas acima já trazem as metas de agora.
+
+### Provas
+
+Robô cuidadoso, subindo a partir do andar 5. O tempo é o do meio, e a subida que não cumpriu conta como a mais longa.
+
+| Fusão | Meta | Saiu, antes | Tempo, antes | Saiu, agora | Tempo, agora |
+|---|---|---|---|---|---|
+| Fúria Rubra | 10 juntos → 30 somando | 13 de 16 | 18:29 | 16 de 16 | 6:54 |
+| Rio Circular | 20 meias voltas → 60 quartos de volta | 15 de 16 | 16:40 | 16 de 16 | 4:46 |
+| Fogo-Fátuo | 28 → 18 | 13 de 16 | 15:22 | 16 de 16 | 9:26 |
+| Choque Térmico | 5 → 3 | 12 de 16 | 13:08 | 16 de 17 | 8:54 |
+| Monção | 14 → 10 | 13 de 16 | 12:50 | 16 de 16 | 9:48 |
+| Coroa de Granizo | 20 → 14 | 14 de 16 | 12:35 | 14 de 16 | 9:27 |
+| Sentença Celeste | 3 → 2 | 14 de 16 | 11:41 | 16 de 16 | 2:36 |
+| Gêiser | 12 → 10 | 16 de 16 | 11:41 | 16 de 16 | 8:23 |
+| Glaciar | 10 → 8 | 16 de 16 | 10:14 | 16 de 16 | 8:04 |
+| Eclipse | 16 → 13 | 15 de 16 | 10:04 | 16 de 16 | 9:06 |
+| Coração de Magma | 18 → 14 | 15 de 16 | 10:01 | 16 de 16 | 8:45 |
+| Trono de Espinhos | 30 → 24 | 12 de 16 | 8:06 | 15 de 16 | 2:12 |
+| Martírio | 100 → 200, e a cura que sobra conta | 9 de 16 | 23:49 | 15 de 16 | 8:54 |
+| Revoada Clara | 40 → 600, e a cura que sobra conta | 8 de 16 | não saiu no meio | 16 de 16 | 4:41 |
+| Batimento | 30 abaixo de 80% → 12 sem a vida cheia | 10 de 16 | 10:07 | 53 de 61 | 8:50 |
+| Farol Solar | 15 s → 8 s | 15 de 16 | 3:37 | 16 de 16 | 3:11 |
+| Dança das Foices | 200 → 400 | 16 de 16 | 1:52 | 16 de 16 | 3:43 |
+
+- Martírio, Revoada e Batimento pediam apanhar, e quem joga bem quase não apanha. Agora quem joga bem também cumpre.
+- O distraído cumpriu o Farol em 1 de 22: ele nunca fica parado, e a prova pede isso. Uma pessoa pode parar quando quiser.
+- Uma subida guardada no meio de uma prova continua dela. Quem já tinha passado da meta nova desperta no próximo avanço.
+
+### Força
+
+Vitórias do robô distraído, que é quem sente a diferença, e o dano comparado com o do meio das formas:
+
+| Forma | O que mudou | Vitórias, antes | Vitórias, agora | Horda | Chefe |
+|---|---|---|---|---|---|
+| Balança de Sangue | Menos dano em chefe, menos cura, a dívida volta maior | 161 de 406 (40%) | 41 de 167 (25%) | 0,7× | 0,9× |
+| Luas Ceifadoras | Mais dano | 5 de 41 (12%) | 15 de 61 (25%) | 1,0× | 0,9× |
+| Inverno Inteiro | Mais dano | 2 de 40 (5%) | 12 de 61 (20%) | 0,9× | 0,9× |
+| Eterno Retorno | Mais dano | 4 de 40 (10%) | 19 de 119 (16%) | 1,1× | 1,0× |
+| Carga dos Séculos | Mais dano | 4 de 41 (10%) | 9 de 61 (15%) | 0,6× | 0,8× |
+| Teia Polar | Mais dano | 6 de 40 (15%) | 9 de 61 (15%) | 0,9× | 0,8× |
+| Último Trovão | Mais dano na horda | 9 de 41 (22%) | 11 de 61 (18%) | 0,9× | 1,3× |
+| Estrela de Ferro | Mais dano em chefe | 4 de 40 (10%) | 7 de 60 (12%) | 1,0× | 0,8× |
+| Garganta Branca | Menos dano na horda | 6 de 40 (15%) | 11 de 60 (18%) | 3,1× | 1,5× |
+| Verme das Dunas | Nada mais rápido, boca maior, descansa menos | 3 de 41 (7%) | 5 de 60 (8%) | 1,9× | 1,5× |
+
+O Olhar da Medusa, os Passos do Titã e o Pião do Inverno ganharam só um pouco de dano em chefe.
+
+- **Fica em aberto o Verme das Dunas.** A fusão comum atordoa quem chega perto do herói, e o Verme caça longe. Por isso o distraído vence menos com ele (8%) do que com a Tempestade comum (19%), por mais dano que ele dê. Dano, tamanho, velocidade e distância da caça foram testados, e nada disso resolveu. Só mudando o jeito dele.
+- **A Garganta Branca** ainda é a mais forte na horda, mas quem joga com ela não vence mais do que com as outras.
+- **Linha da Vida, Noite sem Fim, Kraken, General sem Rosto, Caveira Errante e Mar de Tubarões ficaram como estavam.** Eles apareciam muito acima ou abaixo porque a fusão comum rende pouco, ou muito, na medida antiga. Comparados com as outras formas, estão no meio. Um reforço no Bando chegou a ser testado e foi desfeito: passou para 24 vitórias em 41.
+- O cuidadoso venceu 71 de 73 com as formas mudadas.
+
+### Engasgo ao despertar
+
+A causa era do jogo: a forma inteira era pintada no quadro em que despertava. Agora ela é pintada durante a prova. Pior quadro ao despertar, sem contar o desenho na tela: **de 80 a 127 milésimos de segundo antes, de 3 a 5 agora**, em duas medidas das 45 formas. Os desenhos saem idênticos, ponto por ponto.
+
+### Como foi medido
+
+9.471 subidas inteiras de robôs, contando as de antes, as de depois e as dos testes de cada número. Com 40 a 60 subidas por forma, uma diferença de até uns 15 pontos ainda pode ser sorte. O desenho na tela só dá para conferir num computador com placa de vídeo.
+
+## Medidas de antes do ajuste
 
 **A força foi aumentada em 28/12/2026.** Na primeira versão os robôs venciam quase o mesmo com e sem a forma, e o prêmio da prova não se sentia. Dano por segundo da forma contra a fusão no nível 3:
 

@@ -21,7 +21,8 @@ export class Martirio extends Poder {
 
   aoPerderVida(pontos) { this.guardar(pontos); this.provar(pontos); }
 
-  aoCurar(entrou) { this.guardar(entrou); this.provar(entrou); }
+  /** A cura que sobra não vira lança, mas conta na prova: quem quase não apanha também a cumpre. */
+  aoCurar(entrou, sobrou = 0) { this.guardar(entrou); this.provar(entrou + sobrou); }
 
   guardar(pontos) { this.pontos = Math.min(this.dados.guarda, this.pontos + pontos); }
 

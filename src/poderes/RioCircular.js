@@ -41,7 +41,7 @@ export class RioCircular extends Poder {
       const passo = dados.giro * dt;
       const antes = l.giro;
       l.giro += (passo * (1 - e.firmeza)) / VOLTA;
-      if (antes < 0.5 && l.giro >= 0.5) this.provar(1);
+      if (antes < 0.25 && l.giro >= 0.25) this.provar(1);
       // Leva em curva e segura no leito: quem quer sair precisa vencer a correnteza.
       const leito = Math.sign(this.raio - d) * Math.min(Math.abs(this.raio - d), dados.segura * dt);
       horda.deslocar(e, (-dy / d) * d * passo + (dx / d) * leito, (dx / d) * d * passo + (dy / d) * leito);

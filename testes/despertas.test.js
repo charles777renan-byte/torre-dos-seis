@@ -14,7 +14,7 @@ const { comForma, contarProva, desperta, despertarNaSala, lerDespertas, parteDaP
 const { girarMagia, montarTreino } = await import('../src/sistemas/treino.js');
 const { carregar, registrarDesperta } = await import('../src/sistemas/salvamento.js');
 const { FORMAS } = await import('../src/despertas/index.js');
-const { DESENHADAS, prepararDesperta } = await import('../src/arte/efeitosDespertos.js');
+const { DESENHADAS, adiantarDesperta, prepararDesperta } = await import('../src/arte/efeitosDespertos.js');
 const { quebrar } = await import('../src/sistemas/mudancas.js');
 const { larguraDe } = await import('../src/arte/fonte.js');
 const IDS = Object.keys(DESPERTAS);
@@ -57,6 +57,18 @@ test('a subida guardada traz a forma e a prova; número estragado sai sozinho', 
   assert.deepEqual([e.despertas, e.provas], [{ tornado: 1 }, { choque: 3 }]);
   lerDespertas(e, {}); // de antes das formas
   assert.deepEqual([e.despertas, e.provas], [{}, {}]);
+});
+
+test('uma subida guardada no meio de uma prova continua dela, também quando a meta baixou', () => {
+  const metasDeAntes = { choque: 5, sentenca: 3, martirio: 100, trono: 30, rio: 20, magma: 18, eclipse: 16, revoada: 40, foices: 200, furia: 10, farol: 15, geiser: 12, glaciar: 10, batimento: 30, moncao: 14, pira: 28, coroa: 20 };
+  for (const [id, antes] of Object.entries(metasDeAntes)) {
+    const { meta } = DESPERTAS[id].prova;
+    const e = com({ [id]: 3 });
+    lerDespertas(e, JSON.parse(JSON.stringify({ despertas: {}, provas: { [id]: antes - 1 } })));
+    assert.equal(e.provas[id], Math.min(antes - 1, meta), id);
+    assert.equal(desperta(e, id), false);
+    if (antes - 1 >= meta) assert.equal(contarProva(e, id, 1), true, `${id} desperta no próximo avanço`);
+  }
 });
 
 test('o Grimório lembra quantas vezes cada uma despertou', () => {
@@ -109,4 +121,39 @@ test('os desenhos são de uma forma só, nenhum quadro nasce vazio e o rosa fica
       assert.ok(cheios.every((q) => q > 20) && a > 0, `${nome}: ${cheios}`);
     }
   }
+});
+
+test('a forma pintada aos poucos durante a prova sai igual à pintada de uma vez, e adiantar de novo não refaz nada', () => {
+  const pintar = (id, aosPoucos) => {
+    const folhas = {};
+    const textures = { createCanvas(k) { assert.ok(!folhas[k], `${k} de novo`); const f = folhas[k] = { n: 0, prontas: 0 }; return { getContext: () => ({ createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }), putImageData: (i) => { f.px = Buffer.from(i.data); } }), add() { f.n++; }, refresh() { f.prontas++; } }; } };
+    const cena = { textures };
+    let passos = 0;
+    if (aosPoucos) { while (passos < 40) { adiantarDesperta(cena, id, 0.05); passos++; } }
+    prepararDesperta(cena, id); // despertou com a pintura no meio: termina o que falta
+    adiantarDesperta(cena, id);
+    return folhas;
+  };
+  for (const id of ['tornado', 'enguias', 'brasaEterna', 'arcoIris']) assert.deepEqual(pintar(id, true), pintar(id, false), id);
+  adiantarDesperta({}, 'tornado'); // sem tela, não faz nada
+});
+
+test('quem quase não apanha também cumpre a prova do Martírio, e a da Fúria conta quem ficou ardendo', async () => {
+  const { Martirio } = await import('../src/poderes/Martirio.js');
+  const { FuriaRubra } = await import('../src/poderes/FuriaRubra.js');
+  const feito = [];
+  const m = Object.assign(Object.create(Martirio.prototype), { pontos: 0, dados: FUSOES.martirio, provar: (n) => feito.push(n) });
+  m.aoCurar(0, 3);
+  assert.deepEqual([feito, m.pontos], [[3], 0], 'a cura que sobra conta, mas não vira lança');
+  const nada = () => {};
+  const horda = [{ vivo: true, queima: 0, vida: 99 }, { vivo: true, queima: 0, vida: 1 }, { vivo: true, queima: 2, fonteQueima: 'furia', vida: 99 }, { vivo: true, queima: 2, fonteQueima: 'farol', vida: 99 }];
+  const contou = [];
+  const cena = {
+    ferida: 0, jogador: { x: 0, y: 0 }, pagarVida: nada, curarPontos: nada, efeitos: { anim: nada, tremer: nada, fogo: { explode: nada } },
+    horda: { vivos: horda, maisProximos: () => horda, noCirculo: (_x, _y, _r, f) => horda.forEach(f), queimar(e, t, d, fonte) { e.queima = t; e.fonteQueima = fonte; } },
+    danificar(e, dano) { if ((e.vida -= Math.min(dano, 50)) <= 0) e.vivo = false; },
+  };
+  const f = Object.assign(Object.create(FuriaRubra.prototype), { cena, dados: FUSOES.furia, espera: 0, conta: 9, acesos: 0, provar: (n) => contou.push(n) });
+  f.avancar(0.01, FUSOES.furia.niveis[2], { area: 1, dano: 1, recarga: 1 });
+  assert.deepEqual(contou, [2], 'quem caiu e quem já ardia ficam de fora');
 });
