@@ -11,6 +11,7 @@ const { Horda } = await import('../src/entidades/Horda.js');
 const { Perigos } = await import('../src/entidades/Perigos.js');
 const { FUSOES } = await import('../src/dados/fusoes.js');
 const { FORMAS } = await import('../src/despertas/index.js');
+const { DESPERTAS } = await import('../src/dados/despertas.js');
 const PARTES_3_E_4 = ['farol', 'geiser', 'glaciar', 'guarda', 'ferro', 'batimento', 'moncao', 'retrocesso', 'bando', 'meioDia', 'dancaTrovao', 'pira', 'coroa', 'prisma', 'passoTrovao', 'legiao', 'areia', 'obelisco', 'abismo', 'arcoIris', 'rosa', 'mareRubra', 'brasaEterna', 'eraDePedra', 'divida'];
 const DT = 1 / 60;
 
@@ -60,3 +61,22 @@ for (const id of PARTES_3_E_4) {
     assert.ok(cena.golpes >= 5, `só ${cena.golpes} golpes no chefe`);
   });
 }
+
+test('a cauda do Verme atordoa quem chega, apara um golpe inteiro e só apara outro depois de crescer de novo', () => {
+  const { cena, poder } = luta('areia');
+  const { cauda, refaz } = poder.forma;
+  assert.equal(poder.amortecer(20), 20, 'antes de nascer, não protege');
+  cena.passar(1);
+  const perto = cena.horda.vivos.find((e) => e.vivo && !e.tipo.chefe);
+  Object.assign(perto, { x: cena.jogador.x + cauda * 0.7, y: cena.jogador.y, tonto: 0 });
+  cena.passar(0.5);
+  assert.ok(perto.tonto > 0 || !perto.vivo, 'quem chega fica tonto');
+  assert.equal(poder.amortecer(0), 0);
+  assert.equal(poder.amortecer(20), 0, 'apara');
+  assert.equal(poder.amortecer(20), 20, 'desfeita, deixa passar');
+  cena.passar(refaz - 0.5);
+  assert.equal(poder.amortecer(20), 20);
+  cena.passar(0.6);
+  assert.equal(poder.amortecer(20), 0, 'inteira de novo');
+  assert.ok(DESPERTAS.areia.resumo.includes(`a cada ${refaz} s`), 'o texto diz o tempo certo');
+});

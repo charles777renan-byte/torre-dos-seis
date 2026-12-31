@@ -230,8 +230,8 @@ export const DESPERTAS = {
   areia: {
     nome: 'Verme das Dunas', cor: 0xf0d090,
     prova: { texto: 'Mantenha a areia no tamanho máximo por 180 s, somando tudo.', curto: 'no máximo', meta: 180, sufixo: ' s' },
-    resumo: 'Algo enorme nada debaixo da areia. Ele fareja o maior grupo, suga todos para um ponto e sobe com a boca aberta.',
-    forca: 4.5, noChefe: 0.32, nada: 210, correndo: 120, avisa: 0.35, fica: 0.75, ritmo: 0.22, raio: 72, suga: 200, sobe: 2.2, mastiga: 0.7, descanso: 0.15, ajuda: 0.08,
+    resumo: 'Um verme enorme caça debaixo da areia, suga o maior grupo e sobe com a boca aberta. A cauda dele dá a volta em você, atordoa quem chega e apara um golpe a cada 18 s.',
+    forca: 3.6, noChefe: 0.32, nada: 210, correndo: 120, avisa: 0.35, fica: 0.75, ritmo: 0.22, raio: 72, suga: 200, sobe: 2.2, mastiga: 0.7, descanso: 0.15, ajuda: 0.08, cauda: 76, rodeia: 1.6, chicote: 0.4, raspa: 0.15, refaz: 18,
   },
   obelisco: {
     nome: 'Queda dos Gigantes', cor: 0xffeca0,

@@ -157,6 +157,12 @@ export const PINTURAS_4 = {
       const anel = mod(h, 13) / 13; const l = 17 + (h / alto) * 6 + sin(anel * PI) * 3.4; const x = dx - curva(h); if (abs(x) > l) { const esp = mod(h, 13); return esp > 4 && esp < 8 && abs(x) < l + 5 - abs(esp - 6) * 2 ? P.K : null; } if (abs(x) > l - 1.6 || anel < 0.12) return P.K;
       const luz = -x / l + (anel - 0.4) * 0.5; return luz > 0.62 ? AREIA[4] : luz > 0.18 ? AREIA[3] : luz > -0.35 ? AREIA[2] : AREIA[1];
     });
+    folha(cena, 'verme_cauda', 3, 38, 30, (q, dx, dy) => { // uma placa da cauda, andando para a direita. 0: meio enterrada; 1: por cima da areia; 2: a ponta
+      if (q === 2) { const l = 9 * (1 - (15 - dx) / 32); if (dx > 15 || l < 0 || abs(dy) > l) return null; return abs(dy) > l - 1.5 || dx > 13.6 ? P.K : dy < -l * 0.3 ? AREIA[4] : dy < l * 0.35 ? AREIA[3] : AREIA[1]; }
+      const l = (q ? 11.5 : 8.5) * Math.sqrt(max(0, 1 - (dx / 17) ** 4)); const y = abs(dy); // o casco
+      if (y > l) { const e = hypot(dx / 18, dy / (l + 4)); if (abs(dx) < 4 && y < l + 3 - abs(dx) * 0.6 && q) return P.K; return e < 1 && grao(dx / 2, dy / 2) > (q ? 0.62 : 0.35) ? AREIA[2] : null; }
+      if (y > l - 1.5 || dx > 15.4 || abs(dx + 5 + y * 0.3) < 0.9) return P.K; const luz = -dy / l + (dx > -5 ? 0.25 : 0); return luz > 0.7 ? AREIA[4] : luz > 0.05 ? AREIA[3] : luz > -0.5 ? AREIA[2] : AREIA[1];
+    });
     folha(cena, 'duna_estoura', 6, 152, 152, (q, dx, dy) => { // raio 62: jatos de areia para fora
       const r = hypot(dx, dy); const a = atan2(dy, dx); const n = floor((a / TAU) * 18); const R = [24, 44, 58, 66, 71, 74][q] * (0.74 + 0.28 * grao(n, 3)); const oco = [0, 6, 20, 36, 50, 60][q]; if (r > R || r < oco) return null;
       const k = abs(mod((a / TAU) * 18, 1) - 0.5) * 2; if (k > 1.05 - (r / R) * 0.55) return null; if (q > 3 && grao(dx / 3, dy / 3) < (q - 3) * 0.28) return null; const u = (r - oco) / (R - oco); return u > 0.82 ? AREIA[4] : u > 0.5 ? AREIA[3] : u > 0.22 ? AREIA[2] : AREIA[1];

@@ -5,16 +5,19 @@ import { tocar } from '../sistemas/som.js';
 import { forma } from './Forma.js';
 
 const { fundo } = CONTRASTE;
+const ANEIS = 15; // as placas da cauda, da mais grossa à ponta
+const PASSO = 0.37; // de uma placa à outra: a cauda dá quase a volta toda
 
-/** Tempestade de Areia desperta: um verme nada por baixo do chão, suga o maior grupo para um ponto e sobe de boca aberta. */
+/** Tempestade de Areia desperta: um verme nada por baixo do chão, suga o maior grupo para um ponto e sobe de boca aberta. A cauda fica em volta do herói: atordoa quem chega e apara um golpe. */
 export class VermeDasDunas extends forma(Poder, 'areia') {
   constructor(cena, dados) {
     super(cena, dados);
     this.montes = Array.from({ length: 6 }, () => this.imagem('duna_monte', 0, 3.9));
     this.poco = this.imagem('duna_poco', 0, 3.8);
     this.verme = this.imagem('verme_dunas', 0, fundo).setOrigin(0.5, 0.9);
+    this.cauda = Array.from({ length: ANEIS }, () => this.imagem('verme_cauda', 0, 3.7));
     this.rastro = [];
-    Object.assign(this, { x: null, y: 0, fase: 'nada', t: 0, tique: 0, busca: 0, alvo: null, forca: 0.4, vira: false });
+    Object.assign(this, { x: null, y: 0, fase: 'nada', t: 0, tique: 0, busca: 0, alvo: null, forca: 0.4, vira: false, volta: 0, chicote: 0, refaz: 0 });
   }
 
   velocidade() { return this.forma.ajuda; }
@@ -30,6 +33,7 @@ export class VermeDasDunas extends forma(Poder, 'areia') {
     this.t -= dt;
     const raio = f.raio * atributos.area;
     this.raio = raio;
+    this.guardar(dt, n, atributos);
     if (this.fase === 'nada') { this.nadar(dt); return; }
     if (this.fase === 'suga') {
       horda.noCirculo(this.x, this.y, raio * 1.7, (e) => horda.puxar(e, this.x, this.y, f.suga, dt));
@@ -52,6 +56,33 @@ export class VermeDasDunas extends forma(Poder, 'areia') {
     }
   }
 
+  /** A cauda inteira apara o golpe e se desfaz na areia. Quase todo dano vem de longe, marcado no chão: só atordoar quem chega não protegia. */
+  amortecer(dano) {
+    if (this.refaz > 0 || !(this.cerca > 0) || dano <= 0) return dano;
+    const { efeitos, jogador: { x, y } } = this.cena;
+    this.refaz = this.forma.refaz;
+    efeitos.anim('duna_estoura', 6, x, y + 6, { escala: this.cerca / 66, duracao: 0.4, camada: 9, eco: false });
+    efeitos.pedacos.explode(12, x, y);
+    tocar('escudoQuebra');
+    return 0;
+  }
+
+  guardar(dt, n, atributos) {
+    const { cena, dados, forma: f } = this;
+    const { jogador, horda } = cena;
+    this.volta += f.rodeia * dt;
+    this.refaz = Math.max(0, this.refaz - dt);
+    this.cerca = f.cauda * atributos.area;
+    horda.noCirculo(jogador.x, jogador.y, this.cerca, (e) => {
+      const [dx, dy] = [e.x - jogador.x, e.y - jogador.y];
+      const v = (dados.giro * dt) / (Math.hypot(dx, dy) || 1);
+      horda.deslocar(e, -dy * v, dx * v);
+    });
+    if ((this.chicote -= dt) > 0) return;
+    this.chicote = f.chicote * atributos.recarga;
+    horda.noCirculo(jogador.x, jogador.y, this.cerca, (e) => { horda.tontear(e, n.tonteia); this.ferir(e, n.dano * f.raspa, atributos, jogador.x, jogador.y, 0); });
+  }
+
   nadar(dt) {
     const { cena, forma: f } = this;
     const { jogador, horda } = cena;
@@ -69,10 +100,22 @@ export class VermeDasDunas extends forma(Poder, 'areia') {
     tocar('areia');
   }
 
+  desenharCauda(tempo) {
+    const { x, y } = this.cena.jogador;
+    const inteiras = ANEIS * (1 - this.refaz / this.forma.refaz); // desfeita, ela volta placa por placa
+    this.cauda.forEach((s, i) => {
+      const a = this.volta - i * PASSO;
+      const onda = Math.sin(tempo * 5 - i * 0.9);
+      s.setVisible(this.cerca > 0 && i < inteiras).setFrame(i === ANEIS - 1 ? 2 : onda > 0 ? 1 : 0).setRotation(a + Math.PI / 2).setScale(1.15 - i * 0.045).setAlpha(0.95)
+        .setPosition(Math.round(x + Math.cos(a) * (this.cerca * 0.9 + onda * 2)), Math.round(y + 6 + Math.sin(a) * (this.cerca * 0.9 + onda * 2)));
+    });
+  }
+
   desenhar(tempo) {
     if (this.x === null) return;
     const { forma: f } = this;
     const [x, y] = [Math.round(this.x), Math.round(this.y)];
+    this.desenharCauda(tempo);
     const nada = this.fase === 'nada';
     if (nada) lembrar(this.rastro, x, y, 40);
     this.montes.forEach((m, i) => {

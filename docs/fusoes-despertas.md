@@ -73,7 +73,7 @@ De novo, cada elemento aparece duas vezes. As 15 que faltam usam cada um três v
 | Prisma | 15 acertados num só pulso | **Casa dos Espelhos** | O feixe salta entre seis espelhos, fecha uma estrela e dispara para fora |
 | Passo do Trovão | 500 clones deixados pelo caminho | **Matilha do Trovão** | Três lobos de raio atravessam a horda. A cada 4 s uivam e caem raios |
 | Legião Voltaica | 16 acertados numa só troca de lugar | **General sem Rosto** | Um gigante surge no meio da horda girando a alabarda, e o vulto dele repete o golpe |
-| Tempestade de Areia | Areia no tamanho máximo por 180 s, somando | **Verme das Dunas** | Um verme nada por baixo do chão, suga o maior grupo e sobe de boca aberta |
+| Tempestade de Areia | Areia no tamanho máximo por 180 s, somando | **Verme das Dunas** | Um verme nada por baixo do chão, suga o maior grupo e sobe de boca aberta. A cauda fica em volta de você, atordoa quem chega e apara um golpe a cada 18 s |
 | Obelisco | 120 s dentro do círculo, somando | **Queda dos Gigantes** | Obeliscos tombam em fila sobre a horda. O círculo que protege anda com você |
 | Abismo | 100 inimigos afundados de vez | **Kraken** | Os braços batem no chão um a um e afundam quem está quase sem vida |
 | Arco-Íris | 25 acertados num só arco | **Sete Céus** | Sete anéis, cada cor com o seu efeito. Ao se fecharem, punem cada efeito |
@@ -138,14 +138,14 @@ Vitórias do robô distraído, que é quem sente a diferença, e o dano comparad
 | Último Trovão | Mais dano na horda | 9 de 41 (22%) | 11 de 61 (18%) | 0,9× | 1,3× |
 | Estrela de Ferro | Mais dano em chefe | 4 de 40 (10%) | 7 de 60 (12%) | 1,0× | 0,8× |
 | Garganta Branca | Menos dano na horda | 6 de 40 (15%) | 11 de 60 (18%) | 3,1× | 1,5× |
-| Verme das Dunas | Nada mais rápido, boca maior, descansa menos | 3 de 41 (7%) | 5 de 60 (8%) | 1,9× | 1,5× |
+| Verme das Dunas | Ganhou a cauda que protege (veja abaixo) | 3 de 41 (7%) | 60 de 182 (33%) | 1,5× | 1,6× |
 
 O Olhar da Medusa, os Passos do Titã e o Pião do Inverno ganharam só um pouco de dano em chefe.
 
-- **Fica em aberto o Verme das Dunas.** A fusão comum atordoa quem chega perto do herói, e o Verme caça longe. Por isso o distraído vence menos com ele (8%) do que com a Tempestade comum (19%), por mais dano que ele dê. Dano, tamanho, velocidade e distância da caça foram testados, e nada disso resolveu. Só mudando o jeito dele.
+- **O Verme das Dunas mudou de jeito.** Ele vencia menos (8%) do que a Tempestade comum (56 de 300, 19%), por mais dano que desse. Medindo de onde vem a dor, quase nada era de encostar: uns 60% vêm de golpes marcados no chão, lançados de longe, e quase todo o resto é dos chefes. Por isso atordoar ou empurrar quem chega não bastou (12% a 19%). Agora a cauda dele dá a volta no herói e apara um golpe inteiro. Ela se desfaz na areia e cresce de novo, placa por placa, em 18 s. Com 9 s, o distraído vencia 54%, e era demais. O dano dele baixou um quinto.
 - **A Garganta Branca** ainda é a mais forte na horda, mas quem joga com ela não vence mais do que com as outras.
 - **Linha da Vida, Noite sem Fim, Kraken, General sem Rosto, Caveira Errante e Mar de Tubarões ficaram como estavam.** Eles apareciam muito acima ou abaixo porque a fusão comum rende pouco, ou muito, na medida antiga. Comparados com as outras formas, estão no meio. Um reforço no Bando chegou a ser testado e foi desfeito: passou para 24 vitórias em 41.
-- O cuidadoso venceu 71 de 73 com as formas mudadas.
+- O cuidadoso venceu 71 de 73 com as formas mudadas, e 13 de 13 com o Verme novo.
 
 ### Engasgo ao despertar
 
@@ -153,7 +153,7 @@ A causa era do jogo: a forma inteira era pintada no quadro em que despertava. Ag
 
 ### Como foi medido
 
-9.471 subidas inteiras de robôs, contando as de antes, as de depois e as dos testes de cada número. Com 40 a 60 subidas por forma, uma diferença de até uns 15 pontos ainda pode ser sorte. O desenho na tela só dá para conferir num computador com placa de vídeo.
+11.310 subidas inteiras de robôs, contando as de antes, as de depois e as dos testes de cada número. Com 40 a 60 subidas por forma, uma diferença de até uns 15 pontos ainda pode ser sorte. O desenho na tela só dá para conferir num computador com placa de vídeo.
 
 ## Medidas de antes do ajuste
 
